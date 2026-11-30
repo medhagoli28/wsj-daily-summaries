@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Deep Digest — November 30, 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <style>
+  :root { --paper:#f6f1e6; --outer:#e5e1d6; --panel:#efe8d8; --ink:#1c1a15;
+          --body:#413d33; --mut:#5a554a; --mut2:#7c7568; --faint:#a49b86;
+          --rule:#d8cfbd; --rule2:#d3c9b4; --brown:#8a5a2b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--outer); color:var(--ink);
+         font-family:'Newsreader',Georgia,'Times New Roman',serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  ::selection { background:#e9d9bf; }
+  .sans { font-family:system-ui,-apple-system,'Segoe UI',sans-serif; }
+  .paper { max-width:1000px; margin:0 auto; background:var(--paper); min-height:100vh;
+           box-shadow:0 0 40px rgba(0,0,0,.12); }
+
+  /* masthead */
+  .mast { padding:26px 44px 20px; text-align:center; border-bottom:2px solid var(--ink); }
+  .mast-top { display:flex; justify-content:space-between; align-items:center;
+              font:500 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--brown); }
+  .mast-title { font-weight:600; font-size:56px; letter-spacing:-.01em; margin:14px 0 9px; }
+  .mast-sub { font:400 12px/1.5 system-ui,sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--mut); }
+
+  /* nav / search bar */
+  .navbar { display:flex; align-items:center; justify-content:space-between; padding:11px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); gap:12px; flex-wrap:wrap; }
+  .navtabs { display:flex; gap:22px; font:500 12px/1 system-ui,sans-serif; }
+  .navtabs span { color:var(--mut2); }
+  .navtabs .on { color:var(--ink); border-bottom:2px solid var(--ink); padding-bottom:3px; }
+  .searchbox { display:flex; align-items:center; gap:8px; border:1px solid #c9bfa8; border-radius:2px;
+               padding:6px 11px; background:var(--paper); font:400 12px system-ui,sans-serif; color:#8a8375;
+               min-width:210px; }
+  .searchbox input { border:0; background:transparent; font:inherit; color:var(--ink); width:100%; outline:none; }
+
+  /* lead + also-inside */
+  .lead-grid { display:grid; grid-template-columns:1.55fr 1fr; }
+  .lead { padding:30px 38px 32px; border-right:1px solid var(--rule); }
+  .kicker { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--brown); margin-bottom:12px; }
+  .lead-title { font-weight:700; font-size:40px; line-height:1.04; letter-spacing:-.015em; margin-bottom:14px; }
+  .lead-sum { font-size:17px; line-height:1.5; color:var(--body); }
+  .lead-btn { display:inline-flex; gap:8px; margin-top:18px; font:600 10px/1 system-ui,sans-serif;
+              letter-spacing:.1em; text-transform:uppercase; padding:9px 13px; background:var(--ink); color:var(--paper); }
+  .lead-btn:hover { text-decoration:none; opacity:.92; }
+  .also { padding:28px 32px; }
+  .also-h { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--mut); margin-bottom:14px; }
+  .also-item { border-top:1px solid var(--rule); padding-top:11px; margin-bottom:13px; display:block; }
+  .also-cat { font:600 9px/1 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+  .also-title { font-size:17px; line-height:1.2; font-weight:600; margin-top:3px; }
+
+  /* archive calendar */
+  .archive { padding:24px 44px 18px; border-top:2px solid var(--ink); background:var(--panel); }
+  .archive + .archive { border-top:1px solid var(--rule); }
+  .archive-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; }
+  .archive-title { font-weight:600; font-size:23px; }
+  .archive-meta { font:400 11px system-ui,sans-serif; color:var(--mut2); letter-spacing:.04em; }
+  .weekhead { display:grid; grid-template-columns:repeat(7,1fr); gap:2px 8px; text-align:center;
+              font:600 10px/1 system-ui,sans-serif; letter-spacing:.1em; text-transform:uppercase;
+              color:var(--faint); margin-bottom:7px; }
+  .caldays { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+  .cell { min-height:60px; padding-top:5px; }
+  .cell .cnum { font-size:14px; }
+  .cell .chead { font:500 10.5px/1.2 system-ui,sans-serif; color:#4a4638; margin-top:3px; }
+  .cell.blank { border-top:1px solid var(--rule2); color:#c3b9a3; }
+  .cell.has { border-top:1.5px solid var(--ink); }
+  .cell.has .cnum { font-weight:600; }
+  .cell.lead { border-top:2.5px solid var(--brown); background:var(--paper); }
+  .cell.lead .cnum { font-weight:700; color:var(--brown); }
+  .cell.lead .chead { color:var(--ink); font-weight:600; }
+  .cell a { display:block; }
+  .cell a:hover { text-decoration:none; }
+  .cell a:hover .chead { text-decoration:underline; }
+
+  /* recurring threads (landing) */
+  .threads { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:16px 0 6px;
+             border-top:1px solid var(--rule); margin-top:12px; }
+  .threads-label { font:600 10px/1 system-ui,sans-serif; letter-spacing:.12em; text-transform:uppercase;
+                   color:var(--mut2); margin-right:4px; }
+  .thread { font-style:italic; font-size:15px; border-bottom:1px solid var(--brown); }
+
+  /* issue page */
+  .crumb { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+           border-bottom:1px solid var(--rule); font:500 11px/1 system-ui,sans-serif;
+           letter-spacing:.04em; color:var(--mut2); gap:10px; }
+  .crumb a { color:var(--brown); }
+  .crumb .mid { letter-spacing:.16em; text-transform:uppercase; }
+  .issue-mast { padding:34px 44px 22px; text-align:center; border-bottom:2px solid var(--ink); }
+  .issue-kicker { font:500 11px/1 system-ui,sans-serif; letter-spacing:.22em; text-transform:uppercase;
+                  color:var(--brown); margin-bottom:14px; }
+  .issue-date { font-weight:700; font-size:60px; line-height:.98; letter-spacing:-.02em; }
+  .issue-sub { font-style:italic; font-size:18px; color:var(--mut); margin-top:12px; }
+  .tabbar { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); position:sticky; top:0; z-index:5;
+            gap:12px; flex-wrap:wrap; }
+  .tabs { display:flex; gap:8px; font:500 12px/1 system-ui,sans-serif; }
+  .tab { cursor:pointer; padding:6px 12px; border-radius:2px; border:1px solid #c9bfa8; background:transparent; color:var(--ink); }
+  .tab.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .issue-grid { display:grid; grid-template-columns:1.7fr 1fr; }
+  .articles { padding:30px 38px 34px; border-right:1px solid var(--rule); }
+  .article { padding:0 0 22px; margin-bottom:22px; border-bottom:1px solid var(--rule); }
+  .article:last-child { border-bottom:0; margin-bottom:0; }
+  .art-cat { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; margin-bottom:8px; }
+  .art-title { font-weight:700; font-size:25px; line-height:1.1; margin-bottom:9px; }
+  .art-title a:hover { text-decoration:underline; }
+  .art-sum { font-size:15.5px; line-height:1.56; color:var(--body); }
+  .art-kicker { font-style:italic; color:var(--mut); }
+  .sidebar { padding:30px; background:var(--panel); }
+  .sidebar-sticky { position:sticky; top:72px; }
+  .side-h { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase;
+            color:var(--mut2); margin-bottom:14px; }
+  .toc { display:flex; flex-direction:column; gap:9px; margin-bottom:26px; }
+  .toc-item { display:flex; gap:9px; align-items:baseline; border-bottom:1px solid var(--rule2); padding-bottom:8px; }
+  .toc-n { font:600 10px system-ui,sans-serif; width:14px; flex:none; }
+  .toc-t { font-size:14px; line-height:1.25; color:var(--body); flex:1; }
+  .side-threads-h { padding-top:20px; border-top:2px solid var(--ink); }
+  .thread-row { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:11px; }
+  .thread-name { font-style:italic; font-size:16px; border-bottom:1px solid var(--brown); }
+  .thread-days { font:400 11px system-ui,sans-serif; color:var(--faint); }
+  .issue-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:20px 44px;
+                border-top:2px solid var(--ink); background:var(--panel); font:500 12px/1.4 system-ui,sans-serif; }
+  .issue-foot .older { color:var(--brown); }
+  .issue-foot .home { color:var(--faint); }
+
+  @media (max-width:760px) {
+    .mast, .archive { padding-left:20px; padding-right:20px; }
+    .navbar, .crumb, .tabbar, .issue-mast, .issue-foot { padding-left:20px; padding-right:20px; }
+    .mast-title { font-size:38px; } .issue-date { font-size:40px; }
+    .lead-grid, .issue-grid { grid-template-columns:1fr; }
+    .lead, .articles { border-right:0; border-bottom:1px solid var(--rule); }
+    .cell .chead { display:none; } .cell { min-height:44px; }
+    .searchbox { min-width:0; width:100%; }
+  }
+</style>
+</head>
+<body>
+<div class="paper">
+  <div class="crumb">
+    <a href="index.html">← The Archive</a>
+    <span class="mid">The Deep Digest</span>
+    <span><a href="digest-2026-11-29.html">‹ Nov 29</a></span>
+  </div>
+  <header class="issue-mast">
+    <div class="issue-kicker">Monday Issue · No. 140</div>
+    <div class="issue-date">November 30, 2026</div>
+    <div class="issue-sub">8 stories across tech, markets &amp; finance — a 6-minute read.</div>
+  </header>
+  <div class="tabbar"><div class="tabs"><span class="tab on" data-key="all">All · 8</span><span class="tab" data-key="tech">Tech · 4</span><span class="tab" data-key="markets">Markets · 2</span><span class="tab" data-key="finance">Finance · 2</span></div><form class="searchbox" action="search.html" method="get" role="search"><span>⌕</span><input name="q" placeholder="Search the archive…" aria-label="Search the archive"></form></div>
+  <div class="issue-grid">
+    <div class="articles">
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">The Week That Will Show Washington’s AI Party Is Over</div>
+        <div class="art-sum">Nvidia CEO Jensen Huang faces three congressional sessions starting December 1, 2026, including a closed-door transcribed interview with three House committees, before testifying publicly under oath at a Senate Banking Committee hearing on December 3 at 10 a.m. ET titled &quot;Protecting America&#x27;s AI Advantage: Oversight of U.S. Export Controls&quot;; the sessions follow Huang&#x27;s brief resignation and reinstatement as CEO after disclosing an affair with Alice Huang, an executive at Singapore-based Megaspeed who U.S. officials suspect of working for Chinese intelligence, and will probe whether restricted AI chips reached China via Megaspeed. The hearings land in the same week as Nvidia&#x27;s GTC DC conference, where Huang had been set to deliver a keynote on new products, creating a split-screen moment between the company&#x27;s commercial push and intensifying congressional scrutiny of chip export controls. The convergence follows a broader shift in Washington, where newly elected state AI-law architects like Scott Wiener and Manny Rutinel are separately pushing for federal AI regulation and a possible House AI select committee, even as the National Governors Association on November 22 urged Congress not to preempt state AI laws.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Does the Thought of Deleting Photos Give You Anxiety? You May Be a Digital Hoarder</div>
+        <div class="art-sum">A HighSpeedInternet.com survey of 1,000 Americans found that two-thirds report feeling stressed or anxious about the sheer volume of digital files they&#x27;ve accumulated, with 47% specifically anxious about deleting files and 42% citing fear they might need a deleted item later; only about 10% said they feel confident when deleting files, even though 95% admit to purging files at some point to keep devices running. Separate survey data cited by outlets covering &quot;digital hoarding&quot; found more than half of Americans avoid deletion altogether out of worry they&#x27;ll need the item in the future, with procrastination (36%) as another major driver of the behavior. The pattern mirrors traits long studied in physical hoarding research, and mental-health researchers have linked digital hoarding tendencies to broader anxiety and stress symptoms. The trend has prompted coverage of &quot;digital decluttering&quot; or &quot;data detox&quot; practices as a way to manage photo and file backlogs that build up on phones and in the cloud.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Biology Is Outsmarting Investors Betting Billions on AI Drugs</div>
+        <div class="art-sum">BenevolentAI&#x27;s lead asset BEN-2293, a topical pan-Trk inhibitor for eczema, failed its Phase 2a trial, and Verge Genomics&#x27; ALS candidate VRG50635 missed its primary efficacy endpoint in a completed Phase 1b study, underscoring that AI-discovered molecules are hitting the same clinical-stage attrition as conventional drugs. As of 2026, no AI-designed drug has won regulatory approval; the furthest along is Insilico Medicine&#x27;s rentosertib, which posted positive Phase 2a results published in Nature Medicine in 2025 and entered a Phase III trial enrolling 320 patients across 47 centers in China in July 2026. Investors are still piling in regardless — Isomorphic Labs, the Alphabet-backed drug-design spinout, raised a $2.1 billion Series B in May 2026 led by Thrive Capital even though it had not yet dosed a single patient in a clinical trial. Industry analyses note that of the roughly $2.6 billion average cost to bring a drug to market, the bulk comes from clinical trials rather than discovery, and AI has so far done little to improve those failure rates because the core bottleneck remains incomplete understanding of human biology.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Artificial Intelligence - Latest AI News and Analysis</div>
+        <div class="art-sum">This isn&#x27;t an actual news headline — it&#x27;s the generic title/tag of WSJ&#x27;s &quot;Artificial Intelligence&quot; topic page (the section front that aggregates all their AI coverage), not a specific story with reportable facts, dates, or figures. There&#x27;s no single event here to verify against other outlets. SOURCES: none</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">AI Stocks Look Cheap, But Skeptics Say It’s a Mirage</div>
+        <div class="art-sum">I have enough concrete data to write the brief now. Nvidia&#x27;s forward price-to-earnings ratio has fallen to around 11-12 times projected 2027 earnings, its lowest level in roughly 15 years, while peers like Microsoft (about 23.7x), Broadcom (17.2x) and AMD (33.2x) trade at comparable or higher multiples on the same 2027 estimates, prompting bulls to argue the AI trade looks statistically cheap relative to earnings growth. Skeptics counter that those earnings themselves may be inflated: investor Michael Burry has argued hyperscalers are understating depreciation by extending the assumed useful life of GPUs and servers beyond their realistic two-to-three-year replacement cycle, a move he estimates could understate industry-wide depreciation by roughly $176 billion between 2026 and 2028 and overstate Oracle&#x27;s and Meta&#x27;s profits by about 27% and 21%, respectively, by 2028. CNBC reported on November 11, 2025 that Burry made these &quot;artificially boosting earnings&quot; accusations publicly, and the debate has resurfaced through 2026 as Microsoft&#x27;s own capex and depreciation disclosures drew renewed scrutiny in November 2026. The disagreement boils down to whether &quot;cheap&quot; forward multiples reflect real value or a mirage built on optimistic earnings assumptions that could unravel if capital spending or useful-life assumptions prove wrong.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Opinion | Zohran Mamdani Has a Nvidia Revelation</div>
+        <div class="art-sum">New York City Mayor Zohran Mamdani seized on reports of a rumored $81 billion divorce settlement for Nvidia CEO Jensen Huang, arguing around November 25-26, 2026 that the sum would be enough to fund universal childcare for every three- and four-year-old in the United States for a full year. Mamdani used the episode — which also involved reports of affairs that briefly jeopardized Huang&#x27;s position before his reinstatement as CEO — to argue that ordinary Americans&#x27; pensions and retirement savings are too dependent on Nvidia&#x27;s stock and, by extension, on one executive&#x27;s personal life, saying &quot;I do not think that working people across the country signed up for their pensions being tied to the question of Jensen Huang&#x27;s fidelity to his marriage.&quot; No divorce has actually been announced; Mamdani was using the hypothetical figure to make a broader point about wealth concentration and the AI sector&#x27;s outsized influence on the economy.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">JPMorgan Plans a Private Club for Well-Heeled Clients in a 1930s Branch</div>
+        <div class="art-sum">JPMorgan Chase is converting a three-story, 1930s-era former Bank of Manhattan branch at Madison Avenue and East 64th Street in Manhattan into an exclusive members&#x27; club for its wealthiest private-banking clients, those with roughly $10 million or more in investable assets. The project, internally code-named &quot;Project Ruby,&quot; has been under renovation for more than a year and carries an estimated cost of about $19 million, with public filings describing the space as an &quot;eating &amp; drinking establishment&quot; featuring a full kitchen, bar, formal dining room, and multiple lounges for client entertaining. The move is part of JPMorgan&#x27;s broader push to build out high-end amenities for ultra-wealthy clients, a strategy that accelerated after the bank absorbed First Republic&#x27;s wealth-management business in 2023.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Stocks Pare Losses as Anthropic Shares Swing Higher</div>
+        <div class="art-sum">Stocks trimmed steep intraday losses on Wednesday, November 25, 2026, with the Nasdaq Composite recovering from a drop of more than 4% earlier in the session to close down less than 1%, as tech shares including Anthropic, Apple, and Meta turned higher into the close. Anthropic (NASDAQ: ANT) swung roughly 14.7% from its session low to high, reversing an early slide to finish up about 1%, near $82.79, just below its $83 IPO price from its November 18 Nasdaq debut. The rebound came amid reports that Cathie Wood&#x27;s ARK Invest had been adding to its Anthropic stake, including roughly $62 million in purchases on November 24 when shares traded below the IPO price. The stock&#x27;s volatility that week followed a post-IPO slump that had pushed shares as low as $75.61 on November 24, before a broader AI-stock rally lifted Anthropic further, up nearly 11% to $91.88 by that Friday, November 27.</div>
+      </article>
+    </div>
+    <aside class="sidebar"><div class="sidebar-sticky">
+      <div class="side-h">In this issue · 8 stories</div>
+      <div class="toc"><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">1</span><span class="toc-t">The Week That Will Show Washington’s AI Party Is Over</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">2</span><span class="toc-t">Does the Thought of Deleting Photos Give You Anxiety? You May Be a Digital Hoarder</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">3</span><span class="toc-t">Biology Is Outsmarting Investors Betting Billions on AI Drugs</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">4</span><span class="toc-t">Artificial Intelligence - Latest AI News and Analysis</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">5</span><span class="toc-t">AI Stocks Look Cheap, But Skeptics Say It’s a Mirage</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">6</span><span class="toc-t">Opinion | Zohran Mamdani Has a Nvidia Revelation</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">7</span><span class="toc-t">JPMorgan Plans a Private Club for Well-Heeled Clients in a 1930s Branch</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">8</span><span class="toc-t">Stocks Pare Losses as Anthropic Shares Swing Higher</span></div></div>
+      <div class="side-h side-threads-h">Recurring threads</div>
+<div class="thread-row"><span class="thread-name">AI boom</span><span class="thread-days">133 days</span></div><div class="thread-row"><span class="thread-name">Chips</span><span class="thread-days">115 days</span></div><div class="thread-row"><span class="thread-name">IPOs &amp; listings</span><span class="thread-days">88 days</span></div>
+    </div></aside>
+  </div>
+  <div class="issue-foot">
+    <span><a class="older" href="digest-2026-11-29.html">← Older · November 29, 2026 · The AI Boom Looks Alive and Well in Asia</a></span>
+    <a class="home" href="index.html">Back to The Archive</a>
+  </div>
+</div>
+<script>(function(){var tabs=document.querySelectorAll('.tab'),arts=document.querySelectorAll('.article');tabs.forEach(function(t){t.addEventListener('click',function(){var k=t.dataset.key;tabs.forEach(function(x){x.classList.toggle('on',x===t)});arts.forEach(function(a){a.style.display=(k==='all'||a.dataset.cat===k)?'':'none'})})})})();</script>
+
+</body>
+</html>
