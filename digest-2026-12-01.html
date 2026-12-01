@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Deep Digest — December 1, 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <style>
+  :root { --paper:#f6f1e6; --outer:#e5e1d6; --panel:#efe8d8; --ink:#1c1a15;
+          --body:#413d33; --mut:#5a554a; --mut2:#7c7568; --faint:#a49b86;
+          --rule:#d8cfbd; --rule2:#d3c9b4; --brown:#8a5a2b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--outer); color:var(--ink);
+         font-family:'Newsreader',Georgia,'Times New Roman',serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  ::selection { background:#e9d9bf; }
+  .sans { font-family:system-ui,-apple-system,'Segoe UI',sans-serif; }
+  .paper { max-width:1000px; margin:0 auto; background:var(--paper); min-height:100vh;
+           box-shadow:0 0 40px rgba(0,0,0,.12); }
+
+  /* masthead */
+  .mast { padding:26px 44px 20px; text-align:center; border-bottom:2px solid var(--ink); }
+  .mast-top { display:flex; justify-content:space-between; align-items:center;
+              font:500 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--brown); }
+  .mast-title { font-weight:600; font-size:56px; letter-spacing:-.01em; margin:14px 0 9px; }
+  .mast-sub { font:400 12px/1.5 system-ui,sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--mut); }
+
+  /* nav / search bar */
+  .navbar { display:flex; align-items:center; justify-content:space-between; padding:11px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); gap:12px; flex-wrap:wrap; }
+  .navtabs { display:flex; gap:22px; font:500 12px/1 system-ui,sans-serif; }
+  .navtabs span { color:var(--mut2); }
+  .navtabs .on { color:var(--ink); border-bottom:2px solid var(--ink); padding-bottom:3px; }
+  .searchbox { display:flex; align-items:center; gap:8px; border:1px solid #c9bfa8; border-radius:2px;
+               padding:6px 11px; background:var(--paper); font:400 12px system-ui,sans-serif; color:#8a8375;
+               min-width:210px; }
+  .searchbox input { border:0; background:transparent; font:inherit; color:var(--ink); width:100%; outline:none; }
+
+  /* lead + also-inside */
+  .lead-grid { display:grid; grid-template-columns:1.55fr 1fr; }
+  .lead { padding:30px 38px 32px; border-right:1px solid var(--rule); }
+  .kicker { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--brown); margin-bottom:12px; }
+  .lead-title { font-weight:700; font-size:40px; line-height:1.04; letter-spacing:-.015em; margin-bottom:14px; }
+  .lead-sum { font-size:17px; line-height:1.5; color:var(--body); }
+  .lead-btn { display:inline-flex; gap:8px; margin-top:18px; font:600 10px/1 system-ui,sans-serif;
+              letter-spacing:.1em; text-transform:uppercase; padding:9px 13px; background:var(--ink); color:var(--paper); }
+  .lead-btn:hover { text-decoration:none; opacity:.92; }
+  .also { padding:28px 32px; }
+  .also-h { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--mut); margin-bottom:14px; }
+  .also-item { border-top:1px solid var(--rule); padding-top:11px; margin-bottom:13px; display:block; }
+  .also-cat { font:600 9px/1 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+  .also-title { font-size:17px; line-height:1.2; font-weight:600; margin-top:3px; }
+
+  /* archive calendar */
+  .archive { padding:24px 44px 18px; border-top:2px solid var(--ink); background:var(--panel); }
+  .archive + .archive { border-top:1px solid var(--rule); }
+  .archive-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; }
+  .archive-title { font-weight:600; font-size:23px; }
+  .archive-meta { font:400 11px system-ui,sans-serif; color:var(--mut2); letter-spacing:.04em; }
+  .weekhead { display:grid; grid-template-columns:repeat(7,1fr); gap:2px 8px; text-align:center;
+              font:600 10px/1 system-ui,sans-serif; letter-spacing:.1em; text-transform:uppercase;
+              color:var(--faint); margin-bottom:7px; }
+  .caldays { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+  .cell { min-height:60px; padding-top:5px; }
+  .cell .cnum { font-size:14px; }
+  .cell .chead { font:500 10.5px/1.2 system-ui,sans-serif; color:#4a4638; margin-top:3px; }
+  .cell.blank { border-top:1px solid var(--rule2); color:#c3b9a3; }
+  .cell.has { border-top:1.5px solid var(--ink); }
+  .cell.has .cnum { font-weight:600; }
+  .cell.lead { border-top:2.5px solid var(--brown); background:var(--paper); }
+  .cell.lead .cnum { font-weight:700; color:var(--brown); }
+  .cell.lead .chead { color:var(--ink); font-weight:600; }
+  .cell a { display:block; }
+  .cell a:hover { text-decoration:none; }
+  .cell a:hover .chead { text-decoration:underline; }
+
+  /* recurring threads (landing) */
+  .threads { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:16px 0 6px;
+             border-top:1px solid var(--rule); margin-top:12px; }
+  .threads-label { font:600 10px/1 system-ui,sans-serif; letter-spacing:.12em; text-transform:uppercase;
+                   color:var(--mut2); margin-right:4px; }
+  .thread { font-style:italic; font-size:15px; border-bottom:1px solid var(--brown); }
+
+  /* issue page */
+  .crumb { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+           border-bottom:1px solid var(--rule); font:500 11px/1 system-ui,sans-serif;
+           letter-spacing:.04em; color:var(--mut2); gap:10px; }
+  .crumb a { color:var(--brown); }
+  .crumb .mid { letter-spacing:.16em; text-transform:uppercase; }
+  .issue-mast { padding:34px 44px 22px; text-align:center; border-bottom:2px solid var(--ink); }
+  .issue-kicker { font:500 11px/1 system-ui,sans-serif; letter-spacing:.22em; text-transform:uppercase;
+                  color:var(--brown); margin-bottom:14px; }
+  .issue-date { font-weight:700; font-size:60px; line-height:.98; letter-spacing:-.02em; }
+  .issue-sub { font-style:italic; font-size:18px; color:var(--mut); margin-top:12px; }
+  .tabbar { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); position:sticky; top:0; z-index:5;
+            gap:12px; flex-wrap:wrap; }
+  .tabs { display:flex; gap:8px; font:500 12px/1 system-ui,sans-serif; }
+  .tab { cursor:pointer; padding:6px 12px; border-radius:2px; border:1px solid #c9bfa8; background:transparent; color:var(--ink); }
+  .tab.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .issue-grid { display:grid; grid-template-columns:1.7fr 1fr; }
+  .articles { padding:30px 38px 34px; border-right:1px solid var(--rule); }
+  .article { padding:0 0 22px; margin-bottom:22px; border-bottom:1px solid var(--rule); }
+  .article:last-child { border-bottom:0; margin-bottom:0; }
+  .art-cat { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; margin-bottom:8px; }
+  .art-title { font-weight:700; font-size:25px; line-height:1.1; margin-bottom:9px; }
+  .art-title a:hover { text-decoration:underline; }
+  .art-sum { font-size:15.5px; line-height:1.56; color:var(--body); }
+  .art-kicker { font-style:italic; color:var(--mut); }
+  .sidebar { padding:30px; background:var(--panel); }
+  .sidebar-sticky { position:sticky; top:72px; }
+  .side-h { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase;
+            color:var(--mut2); margin-bottom:14px; }
+  .toc { display:flex; flex-direction:column; gap:9px; margin-bottom:26px; }
+  .toc-item { display:flex; gap:9px; align-items:baseline; border-bottom:1px solid var(--rule2); padding-bottom:8px; }
+  .toc-n { font:600 10px system-ui,sans-serif; width:14px; flex:none; }
+  .toc-t { font-size:14px; line-height:1.25; color:var(--body); flex:1; }
+  .side-threads-h { padding-top:20px; border-top:2px solid var(--ink); }
+  .thread-row { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:11px; }
+  .thread-name { font-style:italic; font-size:16px; border-bottom:1px solid var(--brown); }
+  .thread-days { font:400 11px system-ui,sans-serif; color:var(--faint); }
+  .issue-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:20px 44px;
+                border-top:2px solid var(--ink); background:var(--panel); font:500 12px/1.4 system-ui,sans-serif; }
+  .issue-foot .older { color:var(--brown); }
+  .issue-foot .home { color:var(--faint); }
+
+  @media (max-width:760px) {
+    .mast, .archive { padding-left:20px; padding-right:20px; }
+    .navbar, .crumb, .tabbar, .issue-mast, .issue-foot { padding-left:20px; padding-right:20px; }
+    .mast-title { font-size:38px; } .issue-date { font-size:40px; }
+    .lead-grid, .issue-grid { grid-template-columns:1fr; }
+    .lead, .articles { border-right:0; border-bottom:1px solid var(--rule); }
+    .cell .chead { display:none; } .cell { min-height:44px; }
+    .searchbox { min-width:0; width:100%; }
+  }
+</style>
+</head>
+<body>
+<div class="paper">
+  <div class="crumb">
+    <a href="index.html">← The Archive</a>
+    <span class="mid">The Deep Digest</span>
+    <span><a href="digest-2026-11-30.html">‹ Nov 30</a></span>
+  </div>
+  <header class="issue-mast">
+    <div class="issue-kicker">Tuesday Issue · No. 141</div>
+    <div class="issue-date">December 1, 2026</div>
+    <div class="issue-sub">18 stories across tech, markets &amp; finance — a 11-minute read.</div>
+  </header>
+  <div class="tabbar"><div class="tabs"><span class="tab on" data-key="all">All · 18</span><span class="tab" data-key="tech">Tech · 6</span><span class="tab" data-key="markets">Markets · 8</span><span class="tab" data-key="finance">Finance · 4</span></div><form class="searchbox" action="search.html" method="get" role="search"><span>⌕</span><input name="q" placeholder="Search the archive…" aria-label="Search the archive"></form></div>
+  <div class="issue-grid">
+    <div class="articles">
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Anthropic’s AI Finds Crack in Quantum-Proof Encryption Standards</div>
+        <div class="art-sum">Anthropic says an internal research version of its Claude AI model discovered a theoretical quantum algorithm capable of attacking lattice-based post-quantum cryptography—the mathematical foundation behind NIST-standardized schemes including ML-KEM, ML-DSA, and Falcon—faster than previously known methods, with AI models also writing a Lean 4 formalization covering 132 theorems supporting the result. The quasi-polynomial quantum algorithm targets structured module lattices and shows that quantum security rises more slowly than cryptographers expected as lattice dimension grows, but cryptographers describe the attack as &quot;galactic,&quot; meaning it only becomes relevant at key sizes far larger than those used in practice today. Anthropic and outside researchers emphasize there is no practical risk: current encryption protecting banking, messaging, and everyday internet traffic (including RSA) remains unaffected, since the vulnerability concerns a mathematical assumption underlying the schemes rather than real-world deployed key sizes. The finding, announced around November 30, 2026, was reported by cryptography researcher Nadim Kobeissi and covered in Anthropic&#x27;s own research publication alongside independent outlets.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">The Board Ties Complicating a Potential SpaceX-Tesla Merger</div>
+        <div class="art-sum">Tesla and SpaceX have each set up special committees of independent directors to evaluate a potential all-stock merger, naming five directors in total — Robyn Denholm, Kathleen Wilson-Thompson, and Jack Hartung for Tesla, and Roelof Botha and Randy Glein for SpaceX — with Elon Musk recusing himself as a conflicted party. Governance experts note the committees still include members with financial ties to Musk, such as Ira Ehrenpreis, who chairs both Tesla&#x27;s compensation and governance committees and joined SpaceX&#x27;s board in February, and Tesla director Kimbal Musk, Elon&#x27;s brother, who has also served on SpaceX&#x27;s board, raising concerns about shareholder lawsuits and judicial scrutiny. Musk called a combination of his companies &quot;a good idea&quot; on SpaceX&#x27;s third-quarter earnings call last month, and the committees have retained advisers — Morgan Stanley and Goldman Sachs for SpaceX, Evercore for Tesla — with Bloomberg reporting an announcement could come as soon as December 2026.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Anthropic Research Suggests Quantum-Proof Encryption Standards Are Less Robust Than Hoped</div>
+        <div class="art-sum">Anthropic disclosed on November 30, 2026 that researchers using its Claude model uncovered mathematical weaknesses in lattice-based post-quantum cryptography, including a quasi-polynomial quantum algorithm targeting structured lattices underlying NIST standards ML-KEM and ML-DSA, as well as a separate attack that significantly weakens the HAWK digital-signature scheme, an undeployed NIST candidate whose authors were notified in June 2026 under coordinated disclosure. Anthropic said a researcher spent several hundred hours validating Claude&#x27;s initial claims before the team prepared the formal paper, titled &quot;Quasi-polynomial quantum algorithms for integral lattices and module lattices of small rank over power-of-two cyclotomic rings.&quot; Outside cryptographers, including signatories among roughly 21 experts cited in follow-up reporting, described the attacks as &quot;galactic&quot; in scale, requiring a quantum computer vastly larger than any built today, and stressed they pose no threat to current encrypted systems like bank apps or Bitcoin. Reuters first reported the disclosure was coming, citing people familiar with the matter, before Anthropic published the research itself.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Meta to Simplify Illegal-Content Flagging on Facebook, Instagram Following EU Probe</div>
+        <div class="art-sum">Meta has agreed to a legally binding commitment with the European Commission to simplify illegal-content reporting on Facebook and Instagram, cutting the process from 11-to-20 clicks down to just two, with changes to be implemented within four months. The EU had charged Meta in October 2025 for failing to adequately address illegal material under the Digital Services Act, which has been in force since 2022; the new pact lets Meta avoid a fine. Under the deal, Meta will pre-fill users&#x27; names and post links, offer predefined categories (fraud, scams, illegal goods) instead of requiring a free-text legal rationale, and remove &quot;manipulative&quot; prompts such as advisories suggesting users consult a lawyer before filing a report.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">He Was Jensen Huang’s ‘Pit Bull’ in D.C. Now He’s Playing Defense.</div>
+        <div class="art-sum">Bruce Andrews, Nvidia&#x27;s chief external affairs officer, was hired in June 2026 to lead the company&#x27;s Washington lobbying push, bringing experience as Intel&#x27;s government affairs chief under CEO Pat Gelsinger and as a deputy U.S. Commerce secretary during the Obama administration. For months he aggressively pushed back against proposed export controls on Nvidia&#x27;s AI chips to China, but after CEO Jensen Huang&#x27;s admission in early November 2026 of a relationship with a suspected Chinese spy, Nvidia&#x27;s lobbying operation was plunged into crisis just as Congress intensified scrutiny of the company. Huang is set to testify before the Senate Banking Committee on December 3, 2026, and before several House committees in closed-door sessions, while Andrews and Nvidia&#x27;s expanded government-affairs team now have to manage the fallout and fend off new chip-export restrictions rather than go on offense. More than 20 outside lobbying, law and consulting firms have reportedly approached Nvidia in recent weeks seeking additional work as the company braces for a prolonged fight on Capitol Hill.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Amodei Calls for ‘Speed Limits’ on Self-Improving AI</div>
+        <div class="art-sum">Anthropic CEO Dario Amodei published a roughly 4,300-word essay on Monday, a follow-up to his September &quot;Pace the Frontier&quot; post, calling for a statutory &quot;speed limit&quot; of 60 to 90 days before companies can use new frontier AI systems for recursive self-improvement (RSI), the process by which models autonomously build more capable successors. He laid out five principles for frontier AI legislation covering pacing the frontier, mandatory risk assessments, testing and auditing, embedded evaluators, and limits that stop AI from reaching full recursive self-improvement. Anthropic itself is adopting a voluntary 14-day waiting period on its own model self-improvement workflows and has pushed back the pretraining schedule for its next frontier model by six weeks.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Japan Exchange Group Weighing Extension of Stock Trading Hours</div>
+        <div class="art-sum">Japan Exchange Group is studying whether to extend trading hours on the Tokyo Stock Exchange, currently 5.5 hours a day, after the exchange lengthened its afternoon session by 30 minutes in November 2024 in its first major hours change in decades. JPX CEO Yuki Yamamichi said the group first needs to study the issues a further extension would pose for market participants and is weighing meetings with brokerages and other market players before settling on any mechanism. The review comes as the New York Stock Exchange and Nasdaq prepare to extend U.S. equity and ETF trading to 23 hours a day, five days a week starting December 6, 2026, raising concern that Asian investors could shift activity toward U.S. stocks during hours when Tokyo is closed. No new schedule or implementation date for Tokyo has been announced, and any expansion would require coordination with brokerages, clearinghouses, and other market infrastructure.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">U.S. Stocks Rise as Tech Stocks Keep Moving Higher</div>
+        <div class="art-sum">U.S. stocks closed higher on Monday, November 30, 2026, capping a volatile month in which the Nasdaq Composite had fallen as much as 3.8% and the S&amp;P 500 and Dow had dropped 3.1% and 1.8%, respectively, for November. The rebound was led by tech and AI-linked shares, with the S&amp;P 500 tech sector surging more than 7% over the prior week, its best weekly performance since May, as chipmakers including Micron and Broadcom posted strong gains. Nvidia was also central to the rally, while Anthropic shares jumped nearly 16% to $106.45 on the month&#x27;s final trading day as the AI trade reignited after sharp swings in AI-related valuations.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Korean Stocks Surge After Multibillion-Dollar Capital Call to Stabilize Markets</div>
+        <div class="art-sum">South Korea&#x27;s KOSPI index jumped 6.21% to close at 5,221.17 on Monday, November 30, 2026, after the Financial Services Commission formally called up capital for the Securities Market Stabilization Fund — the first activation of the emergency backstop since the 2008 financial crisis — and agreed to expand the fund beyond its already-pledged 10.76 trillion won (about $8.1 billion). The rally followed a brutal selloff that had wiped out nearly half the index&#x27;s value from its June peak, and came alongside heavy foreign buying of roughly 2.87 trillion won ($2.16 billion) in main-board shares. Chipmakers led the gains, with SK Hynix surging 11.44% and Samsung Electronics rising 7.04%, while the smaller-cap KOSDAQ added 3.89%.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Asian Stocks Rise as Chips Fuel Tech Rally</div>
+        <div class="art-sum">Asian stocks extended an AI-driven rally on November 30, 2026, with South Korea&#x27;s Kospi jumping 4.81% and Taiwan&#x27;s Taiex climbing 4.61% as chipmakers led the gains following the S&amp;P 500&#x27;s best week since April 2025. SK Hynix surged 8.83%, Samsung Electronics rose 5.03%, and LG Innotek jumped 13.07% in Seoul, while TSMC advanced 4.6% in Taipei and China&#x27;s Star 50 index soared 5.5%. In Japan, chip-equipment makers Advantest and Tokyo Electron gained 4.51% and 2.97% respectively, as Nvidia CEO Jensen Huang&#x27;s return to the spotlight helped revive the broader AI trade across the region.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Americans Have More Riding on the Stock Market Than Ever | The 10-Point for Nov. 28</div>
+        <div class="art-sum">Stocks accounted for a record 48.2% of U.S. household and nonprofit financial assets as of the second quarter of 2026, per Federal Reserve data, surpassing the prior dot-com-era peak of about 38.7% in 2000 and the 2021 high of 41%. Household net worth rose by roughly $12.8 trillion in Q2 2026 to an all-time high near $196 trillion, with households holding about $74 trillion in equities versus roughly $20 trillion in cash and money-market funds. That exposure is heavily concentrated at the top: the wealthiest 10% of households own about 87-88% of all stock holdings, while the bottom half holds roughly 2%. The shift means Americans&#x27; financial well-being is more tied to swings in equity markets, and has a thinner cash cushion, than at any point in decades.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Private-Equity Firms Have a Surprising New Source for Debt: the Nordic Bond Market</div>
+        <div class="art-sum">Private equity sponsors have increasingly turned to the Nordic bond market as an alternative route for leveraged-buyout debt financing, with firms raising deals typically in the $200 million to $600 million range over the past twelve months, drawn by the region&#x27;s faster closing processes and lighter administrative burden compared to the high-yield or private-credit markets. The Nordic corporate bond pool grew 12% in 2025 to almost $150 billion, according to data from Nordic Trustee, while private-equity-owned issuers now make up roughly 35% of the Nordic high-yield market, up from a niche position just a few years ago. Through Q3 2026, Nordic high-yield issuance hit €4.6 billion across 40 deals, pushing year-to-date volume to €17.3 billion and keeping 2026 on pace with 2025&#x27;s record year, with non-Nordic (international) issuers accounting for 60% of volume and €10.4 billion raised — already more than any prior full year. The trend reflects sponsors seeking cheaper, quicker financing as traditional bank and high-yield markets become more constrained or costly for certain sectors like consumer and industrials.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">U.S. Stocks Rise as AI Rebound Continues</div>
+        <div class="art-sum">U.S. stocks closed higher on Monday, November 30, 2026, as a renewed rally in AI and technology shares capped off a volatile month, with the S&amp;P 500 rising about 0.6%, the Nasdaq Composite advancing roughly 0.9–1.45%, and the Dow gaining about 0.3%. Alphabet&#x27;s Class A shares jumped over 7% to lead large-cap tech, while Nvidia rose modestly even as its November decline topped 25%, and storage names like Western Digital and Seagate each gained more than 10%. The late-month bounce followed a sharper rally on Friday, November 28, when the Nasdaq jumped 2.31% and the S&amp;P 500 climbed 1.70%, helping the S&amp;P post its best weekly gain (5.6%) since April 2025. Despite the rebound, persistent worries over AI spending levels and financing costs left both the S&amp;P 500 and Nasdaq with their worst November performance since 2008, with the Nasdaq still down 3.77% for the month.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Xi Jinping Has Made His Government Afraid to Govern</div>
+        <div class="art-sum">Chinese officials have grown so wary of Xi Jinping&#x27;s purges that they are delaying decisions, leaving senior posts vacant, and withholding bad news for fear that any misstep could end their careers; since 2012 roughly 7.2 million Communist Party members have been punished, including at least 632 officials at or above vice-ministerial rank. An October 2026 party plenum removed 33 senior officials and military officers, and many of those vacancies remain unfilled because nominating the wrong candidate is seen as too risky. Nearly one million officials were punished in 2025 alone as the anti-corruption drive continued, and analysts say the resulting culture of political obedience over competence is slowing economic decision-making, personnel appointments, and even routine diplomacy. Local officials are also increasingly avoiding major investment projects, a dynamic observers say could further weigh on China&#x27;s ability to respond to economic shocks.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">He Lost His Wife—Then Devised an Estate-Planning Fix Anyone Can Do</div>
+        <div class="art-sum">No other outlet appears to have independently reported on this story — search results only surface aggregator stubs (e.g., Beloud, Express-Gazette) that repeat the WSJ headline and teaser sentence without any names, dates, or substantive details of the &quot;estate-planning fix,&quot; and a separate &quot;death box&quot; explainer could not be verified as describing this specific WSJ piece rather than a generic concept. Since the underlying facts (who the man is, what happened to his wife, and what the fix actually entails) are only available in the paywalled WSJ article, I can&#x27;t write a factual brief without relying on WSJ text.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Three Risky-but-Legal Moves That Save on Taxes</div>
+        <div class="art-sum">This WSJ piece (published Nov. 27, 2026) appears to be a personal-finance advice column — no other outlet (Reuters, AP, Bloomberg, CNBC, etc.) has independently reported on it. The only other references found are social-media posts quoting the WSJ article directly (e.g., on X), which don&#x27;t count as independent outlet coverage and would risk reproducing WSJ text. This looks like a WSJ-exclusive advice column that other outlets haven&#x27;t independently covered.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">This Game of Tradeoffs Will Test Whether You Can Secure Your Money for Old Age</div>
+        <div class="art-sum">This Wall Street Journal piece is an interactive &quot;game&quot; feature published as part of its 10-part series &quot;The Economics of Growing Old,&quot; which ran through December 1, 2026; it is a WSJ-exclusive interactive tool (sometimes referred to as the &quot;Nest Egg Game&quot;) simulating financial tradeoffs across a working life, built using Census Bureau Current Population Survey earnings data. No other outlet (Reuters, AP, Bloomberg, CNBC, etc.) appears to have independently reported on this specific interactive feature — it&#x27;s a WSJ-produced graphic/tool rather than a breaking news story, so there&#x27;s no non-paywalled coverage to summarize without drawing on WSJ&#x27;s own text.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">The Overwhelming Reality of Caring for Your Ailing Parents While Raising Kids</div>
+        <div class="art-sum">According to AARP&#x27;s 2026 caregiving research, an estimated 17 million Americans—29% of all caregivers for adults—belong to the &quot;sandwich generation,&quot; simultaneously raising a child under 18 and caring for an adult with a disability or complex medical condition. Annual out-of-pocket caregiving costs for this group rose from $7,242 in 2021 to $11,508 in 2026, an increase of nearly 60%, with housing/household expenses (42%, about $4,797/year) and medical costs (29%, about $3,313/year) the largest categories. The financial strain is disproportionate: these caregivers face a 60% higher risk of significant financial hardship than other caregivers, about 40% have stopped saving for retirement, and one in three have fallen behind on bills because of family care costs. Separately, Care.com&#x27;s 2026 Sandwich Generation Report found dual caregiving typically begins at age 34 and consumes about 24 hours a week, with nearly half of adults in their 40s and 50s now caring for an aging parent while also raising children or supporting young adults.</div>
+      </article>
+    </div>
+    <aside class="sidebar"><div class="sidebar-sticky">
+      <div class="side-h">In this issue · 18 stories</div>
+      <div class="toc"><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">1</span><span class="toc-t">Anthropic’s AI Finds Crack in Quantum-Proof Encryption Standards</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">2</span><span class="toc-t">The Board Ties Complicating a Potential SpaceX-Tesla Merger</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">3</span><span class="toc-t">Anthropic Research Suggests Quantum-Proof Encryption Standards Are Less Robust Than Hoped</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">4</span><span class="toc-t">Meta to Simplify Illegal-Content Flagging on Facebook, Instagram Following EU Probe</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">5</span><span class="toc-t">He Was Jensen Huang’s ‘Pit Bull’ in D.C. Now He’s Playing Defense.</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">6</span><span class="toc-t">Amodei Calls for ‘Speed Limits’ on Self-Improving AI</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">7</span><span class="toc-t">Japan Exchange Group Weighing Extension of Stock Trading Hours</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">8</span><span class="toc-t">U.S. Stocks Rise as Tech Stocks Keep Moving Higher</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">9</span><span class="toc-t">Korean Stocks Surge After Multibillion-Dollar Capital Call to Stabilize Markets</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">10</span><span class="toc-t">Asian Stocks Rise as Chips Fuel Tech Rally</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">11</span><span class="toc-t">Americans Have More Riding on the Stock Market Than Ever | The 10-Point for Nov. 28</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">12</span><span class="toc-t">Private-Equity Firms Have a Surprising New Source for Debt: the Nordic Bond Market</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">13</span><span class="toc-t">U.S. Stocks Rise as AI Rebound Continues</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">14</span><span class="toc-t">Xi Jinping Has Made His Government Afraid to Govern</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">15</span><span class="toc-t">He Lost His Wife—Then Devised an Estate-Planning Fix Anyone Can Do</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">16</span><span class="toc-t">Three Risky-but-Legal Moves That Save on Taxes</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">17</span><span class="toc-t">This Game of Tradeoffs Will Test Whether You Can Secure Your Money for Old Age</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">18</span><span class="toc-t">The Overwhelming Reality of Caring for Your Ailing Parents While Raising Kids</span></div></div>
+      <div class="side-h side-threads-h">Recurring threads</div>
+<div class="thread-row"><span class="thread-name">AI boom</span><span class="thread-days">134 days</span></div><div class="thread-row"><span class="thread-name">Chips</span><span class="thread-days">116 days</span></div><div class="thread-row"><span class="thread-name">Fed &amp; rates</span><span class="thread-days">82 days</span></div><div class="thread-row"><span class="thread-name">Deals &amp; M&amp;A</span><span class="thread-days">59 days</span></div><div class="thread-row"><span class="thread-name">Crypto</span><span class="thread-days">50 days</span></div>
+    </div></aside>
+  </div>
+  <div class="issue-foot">
+    <span><a class="older" href="digest-2026-11-30.html">← Older · November 30, 2026 · The Week That Will Show Washington’s AI Party Is Over</a></span>
+    <a class="home" href="index.html">Back to The Archive</a>
+  </div>
+</div>
+<script>(function(){var tabs=document.querySelectorAll('.tab'),arts=document.querySelectorAll('.article');tabs.forEach(function(t){t.addEventListener('click',function(){var k=t.dataset.key;tabs.forEach(function(x){x.classList.toggle('on',x===t)});arts.forEach(function(a){a.style.display=(k==='all'||a.dataset.cat===k)?'':'none'})})})})();</script>
+
+</body>
+</html>
