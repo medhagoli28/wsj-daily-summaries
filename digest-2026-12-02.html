@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Deep Digest — December 2, 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <style>
+  :root { --paper:#f6f1e6; --outer:#e5e1d6; --panel:#efe8d8; --ink:#1c1a15;
+          --body:#413d33; --mut:#5a554a; --mut2:#7c7568; --faint:#a49b86;
+          --rule:#d8cfbd; --rule2:#d3c9b4; --brown:#8a5a2b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--outer); color:var(--ink);
+         font-family:'Newsreader',Georgia,'Times New Roman',serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  ::selection { background:#e9d9bf; }
+  .sans { font-family:system-ui,-apple-system,'Segoe UI',sans-serif; }
+  .paper { max-width:1000px; margin:0 auto; background:var(--paper); min-height:100vh;
+           box-shadow:0 0 40px rgba(0,0,0,.12); }
+
+  /* masthead */
+  .mast { padding:26px 44px 20px; text-align:center; border-bottom:2px solid var(--ink); }
+  .mast-top { display:flex; justify-content:space-between; align-items:center;
+              font:500 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--brown); }
+  .mast-title { font-weight:600; font-size:56px; letter-spacing:-.01em; margin:14px 0 9px; }
+  .mast-sub { font:400 12px/1.5 system-ui,sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--mut); }
+
+  /* nav / search bar */
+  .navbar { display:flex; align-items:center; justify-content:space-between; padding:11px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); gap:12px; flex-wrap:wrap; }
+  .navtabs { display:flex; gap:22px; font:500 12px/1 system-ui,sans-serif; }
+  .navtabs span { color:var(--mut2); }
+  .navtabs .on { color:var(--ink); border-bottom:2px solid var(--ink); padding-bottom:3px; }
+  .searchbox { display:flex; align-items:center; gap:8px; border:1px solid #c9bfa8; border-radius:2px;
+               padding:6px 11px; background:var(--paper); font:400 12px system-ui,sans-serif; color:#8a8375;
+               min-width:210px; }
+  .searchbox input { border:0; background:transparent; font:inherit; color:var(--ink); width:100%; outline:none; }
+
+  /* lead + also-inside */
+  .lead-grid { display:grid; grid-template-columns:1.55fr 1fr; }
+  .lead { padding:30px 38px 32px; border-right:1px solid var(--rule); }
+  .kicker { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--brown); margin-bottom:12px; }
+  .lead-title { font-weight:700; font-size:40px; line-height:1.04; letter-spacing:-.015em; margin-bottom:14px; }
+  .lead-sum { font-size:17px; line-height:1.5; color:var(--body); }
+  .lead-btn { display:inline-flex; gap:8px; margin-top:18px; font:600 10px/1 system-ui,sans-serif;
+              letter-spacing:.1em; text-transform:uppercase; padding:9px 13px; background:var(--ink); color:var(--paper); }
+  .lead-btn:hover { text-decoration:none; opacity:.92; }
+  .also { padding:28px 32px; }
+  .also-h { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--mut); margin-bottom:14px; }
+  .also-item { border-top:1px solid var(--rule); padding-top:11px; margin-bottom:13px; display:block; }
+  .also-cat { font:600 9px/1 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+  .also-title { font-size:17px; line-height:1.2; font-weight:600; margin-top:3px; }
+
+  /* archive calendar */
+  .archive { padding:24px 44px 18px; border-top:2px solid var(--ink); background:var(--panel); }
+  .archive + .archive { border-top:1px solid var(--rule); }
+  .archive-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; }
+  .archive-title { font-weight:600; font-size:23px; }
+  .archive-meta { font:400 11px system-ui,sans-serif; color:var(--mut2); letter-spacing:.04em; }
+  .weekhead { display:grid; grid-template-columns:repeat(7,1fr); gap:2px 8px; text-align:center;
+              font:600 10px/1 system-ui,sans-serif; letter-spacing:.1em; text-transform:uppercase;
+              color:var(--faint); margin-bottom:7px; }
+  .caldays { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+  .cell { min-height:60px; padding-top:5px; }
+  .cell .cnum { font-size:14px; }
+  .cell .chead { font:500 10.5px/1.2 system-ui,sans-serif; color:#4a4638; margin-top:3px; }
+  .cell.blank { border-top:1px solid var(--rule2); color:#c3b9a3; }
+  .cell.has { border-top:1.5px solid var(--ink); }
+  .cell.has .cnum { font-weight:600; }
+  .cell.lead { border-top:2.5px solid var(--brown); background:var(--paper); }
+  .cell.lead .cnum { font-weight:700; color:var(--brown); }
+  .cell.lead .chead { color:var(--ink); font-weight:600; }
+  .cell a { display:block; }
+  .cell a:hover { text-decoration:none; }
+  .cell a:hover .chead { text-decoration:underline; }
+
+  /* recurring threads (landing) */
+  .threads { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:16px 0 6px;
+             border-top:1px solid var(--rule); margin-top:12px; }
+  .threads-label { font:600 10px/1 system-ui,sans-serif; letter-spacing:.12em; text-transform:uppercase;
+                   color:var(--mut2); margin-right:4px; }
+  .thread { font-style:italic; font-size:15px; border-bottom:1px solid var(--brown); }
+
+  /* issue page */
+  .crumb { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+           border-bottom:1px solid var(--rule); font:500 11px/1 system-ui,sans-serif;
+           letter-spacing:.04em; color:var(--mut2); gap:10px; }
+  .crumb a { color:var(--brown); }
+  .crumb .mid { letter-spacing:.16em; text-transform:uppercase; }
+  .issue-mast { padding:34px 44px 22px; text-align:center; border-bottom:2px solid var(--ink); }
+  .issue-kicker { font:500 11px/1 system-ui,sans-serif; letter-spacing:.22em; text-transform:uppercase;
+                  color:var(--brown); margin-bottom:14px; }
+  .issue-date { font-weight:700; font-size:60px; line-height:.98; letter-spacing:-.02em; }
+  .issue-sub { font-style:italic; font-size:18px; color:var(--mut); margin-top:12px; }
+  .tabbar { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); position:sticky; top:0; z-index:5;
+            gap:12px; flex-wrap:wrap; }
+  .tabs { display:flex; gap:8px; font:500 12px/1 system-ui,sans-serif; }
+  .tab { cursor:pointer; padding:6px 12px; border-radius:2px; border:1px solid #c9bfa8; background:transparent; color:var(--ink); }
+  .tab.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .issue-grid { display:grid; grid-template-columns:1.7fr 1fr; }
+  .articles { padding:30px 38px 34px; border-right:1px solid var(--rule); }
+  .article { padding:0 0 22px; margin-bottom:22px; border-bottom:1px solid var(--rule); }
+  .article:last-child { border-bottom:0; margin-bottom:0; }
+  .art-cat { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; margin-bottom:8px; }
+  .art-title { font-weight:700; font-size:25px; line-height:1.1; margin-bottom:9px; }
+  .art-title a:hover { text-decoration:underline; }
+  .art-sum { font-size:15.5px; line-height:1.56; color:var(--body); }
+  .art-kicker { font-style:italic; color:var(--mut); }
+  .sidebar { padding:30px; background:var(--panel); }
+  .sidebar-sticky { position:sticky; top:72px; }
+  .side-h { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase;
+            color:var(--mut2); margin-bottom:14px; }
+  .toc { display:flex; flex-direction:column; gap:9px; margin-bottom:26px; }
+  .toc-item { display:flex; gap:9px; align-items:baseline; border-bottom:1px solid var(--rule2); padding-bottom:8px; }
+  .toc-n { font:600 10px system-ui,sans-serif; width:14px; flex:none; }
+  .toc-t { font-size:14px; line-height:1.25; color:var(--body); flex:1; }
+  .side-threads-h { padding-top:20px; border-top:2px solid var(--ink); }
+  .thread-row { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:11px; }
+  .thread-name { font-style:italic; font-size:16px; border-bottom:1px solid var(--brown); }
+  .thread-days { font:400 11px system-ui,sans-serif; color:var(--faint); }
+  .issue-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:20px 44px;
+                border-top:2px solid var(--ink); background:var(--panel); font:500 12px/1.4 system-ui,sans-serif; }
+  .issue-foot .older { color:var(--brown); }
+  .issue-foot .home { color:var(--faint); }
+
+  @media (max-width:760px) {
+    .mast, .archive { padding-left:20px; padding-right:20px; }
+    .navbar, .crumb, .tabbar, .issue-mast, .issue-foot { padding-left:20px; padding-right:20px; }
+    .mast-title { font-size:38px; } .issue-date { font-size:40px; }
+    .lead-grid, .issue-grid { grid-template-columns:1fr; }
+    .lead, .articles { border-right:0; border-bottom:1px solid var(--rule); }
+    .cell .chead { display:none; } .cell { min-height:44px; }
+    .searchbox { min-width:0; width:100%; }
+  }
+</style>
+</head>
+<body>
+<div class="paper">
+  <div class="crumb">
+    <a href="index.html">← The Archive</a>
+    <span class="mid">The Deep Digest</span>
+    <span><a href="digest-2026-12-01.html">‹ Dec 1</a></span>
+  </div>
+  <header class="issue-mast">
+    <div class="issue-kicker">Wednesday Issue · No. 142</div>
+    <div class="issue-date">December 2, 2026</div>
+    <div class="issue-sub">12 stories across tech, markets &amp; finance — a 7-minute read.</div>
+  </header>
+  <div class="tabbar"><div class="tabs"><span class="tab on" data-key="all">All · 12</span><span class="tab" data-key="tech">Tech · 3</span><span class="tab" data-key="markets">Markets · 5</span><span class="tab" data-key="finance">Finance · 4</span></div><form class="searchbox" action="search.html" method="get" role="search"><span>⌕</span><input name="q" placeholder="Search the archive…" aria-label="Search the archive"></form></div>
+  <div class="issue-grid">
+    <div class="articles">
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">The Silicon Valley Investor Who Knows Absolutely Everyone</div>
+        <div class="art-sum">I was unable to find any non-WSJ outlet that has reported on or named the subject of this specific WSJ profile — searches only surface aggregator posts (like AGI Hunt) that reference the headline&#x27;s existence without naming the investor or summarizing the content, and the article appears too recent (published around December 2, 2026) for other outlets to have picked it up yet. Since I cannot verify or report facts from the WSJ piece itself, and no other outlet covers it, I don&#x27;t have a brief to provide.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Micron CEO Still Sees Memory Crunch Lasting Through 2028</div>
+        <div class="art-sum">Micron CEO Sanjay Mehrotra said the memory-chip shortage driven by AI demand will keep intensifying, with 2027 and 2028 expected to be &quot;even tighter&quot; than 2026, and gave no timeline for supply and demand returning to balance. Micron has already locked in more than 75% of its 2027 output and signed 26 strategic multi-year customer agreements carrying $32 billion in upfront cash and other commitments, with most current customer discussions now centered on 2028 allocations. New capacity, such as Micron&#x27;s Idaho ID2 fab, isn&#x27;t expected to produce its first wafers until late 2028 and will ramp slowly even after opening, meaning near-term supply additions won&#x27;t meaningfully ease the crunch. Shares of Micron rose roughly 6% after Mehrotra called memory a &quot;strategic asset&quot; amid the remarks.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Nvidia to Supply Over 200,000 Chips to Israel as U.S. Expands Mideast Semiconductor Exports</div>
+        <div class="art-sum">Nvidia said it will deploy more than 200,000 of its advanced GPUs — including newest-generation Rubin processors and Blackwell chips — to build out artificial-intelligence data centers in Israel by 2030, working with neocloud partners Crusoe, Nebius Group, Highrise AI and SDS AI. The deal follows Washington&#x27;s broader push to expand advanced semiconductor exports to the Middle East: on November 23, 2026, the U.S. approved 300,000 chips for Qatar, with 200,000 destined for American-owned data centers and the remainder for state-owned QAI, an order that exceeds the up-to-35,000-chip approvals granted to Saudi Arabia and the UAE in 2025. Combined, the Israel and Qatar deals account for roughly half a million AI chips approved for the region as Nvidia CEO Jensen Huang pursues deeper Middle East investment ties.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Warren Buffett, the ‘Oracle of Omaha,’ Dies at 96</div>
+        <div class="art-sum">Warren Buffett, the &quot;Oracle of Omaha&quot; and longtime Berkshire Hathaway chairman, died on December 1, 2026, at age 96, with the company announcing he &quot;passed away peacefully&quot; and no cause of death disclosed. Buffett led Berkshire Hathaway as chairman from 1970, stepping down as CEO at the end of 2025 in favor of Greg Abel and later moving into a chairman emeritus role as his son Howard Buffett took over as chairman. He amassed a fortune of roughly $160 billion through decades of investing and was widely regarded as one of the most successful investors of the late 20th and early 21st centuries. He is survived by his wife, Astrid Menks, and his three children, Susie, Howard, and Peter, from his first marriage to Susan Thompson Buffett, who died in 2004.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">The Fed Could Spoil a Surprisingly Decent Year for Stocks</div>
+        <div class="art-sum">The S&amp;P 500 has climbed roughly 7% in 2026, a far more modest showing than recent double-digit years, as the market&#x27;s trajectory now hinges on the Federal Reserve&#x27;s December 9 meeting; prediction markets and CME FedWatch data put the odds of a quarter-point rate hike to a 4.00%-4.25% range at around 95-99%, a sharp reversal after the Fed&#x27;s September increase to 3.75%-4%. That tightening has already rattled equities, with the S&amp;P 500 briefly erasing its 2026 gains on rate fears before rebounding 5.6% in a holiday week in late November as traders priced in the hike and AI stocks led a rebound toward 7,400. Strategists note that fast Fed tightening cycles have historically produced an average 12-month return of -3.6%, and some, including JPMorgan, flag continued Fed tightening as the chief risk to Wall Street&#x27;s otherwise bullish 2027 outlook of roughly 8,700 on the S&amp;P 500.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Exclusive | Robinhood Plans January Launch of Weekend Trading in Stocks and ETFs</div>
+        <div class="art-sum">Robinhood plans to launch weekend trading in U.S. stocks and ETFs starting in January 2027, according to a report first surfaced via The Wall Street Journal and corroborated by other outlets on December 1, 2026. The new trading window would run from 8:00 p.m. Friday to 4:00 a.m. Monday Eastern time, initially limited to select stocks and ETFs and accepting only limit orders. Robinhood is reportedly partnering with Bruce Markets, an alternative trading system that already received regulatory approval for extended/overnight trading hours, with Bruce&#x27;s own weekend trading system slated to go live December 9, 2026, ahead of Robinhood first testing the feature internally with employees. The plan was first previewed at Robinhood&#x27;s HOOD Summit in September 2026, and shares (HOOD) rose roughly 2% on the news.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Asian Stocks Mixed as Call for AI Development Slowdown Cools Tech Rally</div>
+        <div class="art-sum">Anthropic CEO Dario Amodei published an essay on November 30, 2026, calling for legislation to impose &quot;speed limits&quot; on frontier AI development and announcing that Anthropic is delaying the pre-training of its next flagship model from November to January, partly to strengthen protections around its model weights and bolster alignment work; he also proposed a 14-day waiting period after training any model that &quot;advances the frontier&quot; before it can be used to help develop future systems. The news tempered a rebound in AI-linked tech shares across Asia on Tuesday, December 1, 2026, producing a mixed session: South Korea&#x27;s Kospi still climbed 1.2% to 5,284.58, Japan&#x27;s Nikkei 225 added 0.5% to 60,355.85, but Hong Kong&#x27;s Hang Seng Index fell 0.7% to 22,738.55. The move follows similar warnings from other AI executives earlier in the year that had already triggered a selloff in chip stocks.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Financial Services Roundup: Market Talk</div>
+        <div class="art-sum">This is a recurring WSJ Dow Jones Newswires roundup format (a compilation of brief &quot;Market Talk&quot; items on financial-services companies, published multiple times daily at 4:20, 12:20, and 16:50 ET) rather than a single reportable news story — there&#x27;s no one underlying event with concrete facts to brief, and the actual item-level content is only available behind the WSJ paywall. Since no other outlet independently reports the same specific content as original news (aggregators like Biztoc and Moomoo only mirror the WSJ listing/headline), I can&#x27;t produce a sourced factual brief for this one.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">The Economics of Growing Old</div>
+        <div class="art-sum">Americans aged 50 and older generated $12.5 trillion in economic activity in 2024, and that contribution is projected to roughly double to about $24 trillion—46% of GDP—by 2060, according to AARP&#x27;s 2026 Longevity Economy Outlook. The same report notes that people 65 and older spend roughly 2.5 times more on healthcare per person than working-age adults, while the national median cost of assisted living in 2026 is $5,350 a month (about $64,200 a year), with nursing home care often topping $100,000 annually per Genworth&#x27;s Cost of Care Survey. Social Security&#x27;s trustees project the program&#x27;s trust fund will be depleted around 2033, and the Federal Reserve Bank of Kansas City said in March 2026 that population aging is already a measurable drag on U.S. labor-force growth and the economy&#x27;s long-term potential.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">World Liberty Crypto Token Crashes 50% in Fresh Blow to Trump Venture</div>
+        <div class="art-sum">WLFI, the governance token tied to Trump family-backed World Liberty Financial, plunged more than 50% late Friday into Saturday (November 28-29, 2026), falling from about $0.037 to roughly $0.016 in about two hours after Binance automatically closed out a series of WLFI contracts tied to a loan backed by the token. The crash briefly pushed the token to near a penny before it recovered to around $0.18, leaving it roughly 97% below its all-time high, while World Liberty&#x27;s USD1 stablecoin briefly broke its dollar peg, dipping to about 94 cents. World Liberty Financial sold part of its Ethereum treasury to pay down the debt and blamed Binance for the liquidations, even as a $105 million USD1 lending pool left depositors with less than $10 available to withdraw.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Exclusive | Aschenbrenner’s Situational Awareness Tells Investors It Lost 65% in Third Quarter</div>
+        <div class="art-sum">Leopold Aschenbrenner&#x27;s AI-focused hedge fund, Situational Awareness, lost 65% after fees in the third quarter of 2026 after a sharp July reversal in AI stocks triggered margin calls on its leveraged positions, nearly collapsing the fund. To stabilize, the fund sold most of its public stock holdings to Ken Griffin&#x27;s Citadel and said it had stopped borrowing from banks. Despite the quarterly loss, the fund remained up 88.5% after fees for the year through September, and Aschenbrenner told investors the recent sell-off presents &quot;the highest potential return we have seen in the lifetime of the fund,&quot; reiterating his view that leading AI labs will reach very large revenues by the end of 2027.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Smartglasses Are Coming to Work. Is Your Office Ready?</div>
+        <div class="art-sum">Qualcomm and InSpecs unveiled AI-powered smart glasses aimed at enterprise users at the 2026 Snapdragon Summit, part of a broader wave of workplace-focused wearables that also includes Google&#x27;s push to position smart glasses as hands-free productivity tools and Meta&#x27;s Ray-Ban Display glasses, which launched in December 2025 at $799. Enterprise AR glasses on the market today range from roughly $499 to $2,200 per device, and some companies are already reporting measurable gains — DHL cited a 25% improvement in warehouse picking efficiency after deploying Vuzix smart glasses. As these camera- and microphone-equipped, AI-assistant-enabled devices move from warehouse pilots onto office desks, employers are now having to work out privacy, legal, and security policies, with some organizations banning the devices outright while others draft more nuanced rules for recording and data capture in meetings.</div>
+      </article>
+    </div>
+    <aside class="sidebar"><div class="sidebar-sticky">
+      <div class="side-h">In this issue · 12 stories</div>
+      <div class="toc"><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">1</span><span class="toc-t">The Silicon Valley Investor Who Knows Absolutely Everyone</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">2</span><span class="toc-t">Micron CEO Still Sees Memory Crunch Lasting Through 2028</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">3</span><span class="toc-t">Nvidia to Supply Over 200,000 Chips to Israel as U.S. Expands Mideast Semiconductor Exports</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">4</span><span class="toc-t">Warren Buffett, the ‘Oracle of Omaha,’ Dies at 96</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">5</span><span class="toc-t">The Fed Could Spoil a Surprisingly Decent Year for Stocks</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">6</span><span class="toc-t">Exclusive | Robinhood Plans January Launch of Weekend Trading in Stocks and ETFs</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">7</span><span class="toc-t">Asian Stocks Mixed as Call for AI Development Slowdown Cools Tech Rally</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">8</span><span class="toc-t">Financial Services Roundup: Market Talk</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">9</span><span class="toc-t">The Economics of Growing Old</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">10</span><span class="toc-t">World Liberty Crypto Token Crashes 50% in Fresh Blow to Trump Venture</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">11</span><span class="toc-t">Exclusive | Aschenbrenner’s Situational Awareness Tells Investors It Lost 65% in Third Quarter</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">12</span><span class="toc-t">Smartglasses Are Coming to Work. Is Your Office Ready?</span></div></div>
+      <div class="side-h side-threads-h">Recurring threads</div>
+<div class="thread-row"><span class="thread-name">AI boom</span><span class="thread-days">135 days</span></div><div class="thread-row"><span class="thread-name">Chips</span><span class="thread-days">117 days</span></div><div class="thread-row"><span class="thread-name">Iran &amp; oil</span><span class="thread-days">86 days</span></div><div class="thread-row"><span class="thread-name">Fed &amp; rates</span><span class="thread-days">83 days</span></div><div class="thread-row"><span class="thread-name">Crypto</span><span class="thread-days">51 days</span></div>
+    </div></aside>
+  </div>
+  <div class="issue-foot">
+    <span><a class="older" href="digest-2026-12-01.html">← Older · December 1, 2026 · Anthropic’s AI Finds Crack in Quantum-Proof Encryption Standards</a></span>
+    <a class="home" href="index.html">Back to The Archive</a>
+  </div>
+</div>
+<script>(function(){var tabs=document.querySelectorAll('.tab'),arts=document.querySelectorAll('.article');tabs.forEach(function(t){t.addEventListener('click',function(){var k=t.dataset.key;tabs.forEach(function(x){x.classList.toggle('on',x===t)});arts.forEach(function(a){a.style.display=(k==='all'||a.dataset.cat===k)?'':'none'})})})})();</script>
+
+</body>
+</html>
