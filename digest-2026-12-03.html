@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Deep Digest — December 3, 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <style>
+  :root { --paper:#f6f1e6; --outer:#e5e1d6; --panel:#efe8d8; --ink:#1c1a15;
+          --body:#413d33; --mut:#5a554a; --mut2:#7c7568; --faint:#a49b86;
+          --rule:#d8cfbd; --rule2:#d3c9b4; --brown:#8a5a2b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--outer); color:var(--ink);
+         font-family:'Newsreader',Georgia,'Times New Roman',serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  ::selection { background:#e9d9bf; }
+  .sans { font-family:system-ui,-apple-system,'Segoe UI',sans-serif; }
+  .paper { max-width:1000px; margin:0 auto; background:var(--paper); min-height:100vh;
+           box-shadow:0 0 40px rgba(0,0,0,.12); }
+
+  /* masthead */
+  .mast { padding:26px 44px 20px; text-align:center; border-bottom:2px solid var(--ink); }
+  .mast-top { display:flex; justify-content:space-between; align-items:center;
+              font:500 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--brown); }
+  .mast-title { font-weight:600; font-size:56px; letter-spacing:-.01em; margin:14px 0 9px; }
+  .mast-sub { font:400 12px/1.5 system-ui,sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--mut); }
+
+  /* nav / search bar */
+  .navbar { display:flex; align-items:center; justify-content:space-between; padding:11px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); gap:12px; flex-wrap:wrap; }
+  .navtabs { display:flex; gap:22px; font:500 12px/1 system-ui,sans-serif; }
+  .navtabs span { color:var(--mut2); }
+  .navtabs .on { color:var(--ink); border-bottom:2px solid var(--ink); padding-bottom:3px; }
+  .searchbox { display:flex; align-items:center; gap:8px; border:1px solid #c9bfa8; border-radius:2px;
+               padding:6px 11px; background:var(--paper); font:400 12px system-ui,sans-serif; color:#8a8375;
+               min-width:210px; }
+  .searchbox input { border:0; background:transparent; font:inherit; color:var(--ink); width:100%; outline:none; }
+
+  /* lead + also-inside */
+  .lead-grid { display:grid; grid-template-columns:1.55fr 1fr; }
+  .lead { padding:30px 38px 32px; border-right:1px solid var(--rule); }
+  .kicker { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--brown); margin-bottom:12px; }
+  .lead-title { font-weight:700; font-size:40px; line-height:1.04; letter-spacing:-.015em; margin-bottom:14px; }
+  .lead-sum { font-size:17px; line-height:1.5; color:var(--body); }
+  .lead-btn { display:inline-flex; gap:8px; margin-top:18px; font:600 10px/1 system-ui,sans-serif;
+              letter-spacing:.1em; text-transform:uppercase; padding:9px 13px; background:var(--ink); color:var(--paper); }
+  .lead-btn:hover { text-decoration:none; opacity:.92; }
+  .also { padding:28px 32px; }
+  .also-h { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--mut); margin-bottom:14px; }
+  .also-item { border-top:1px solid var(--rule); padding-top:11px; margin-bottom:13px; display:block; }
+  .also-cat { font:600 9px/1 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+  .also-title { font-size:17px; line-height:1.2; font-weight:600; margin-top:3px; }
+
+  /* archive calendar */
+  .archive { padding:24px 44px 18px; border-top:2px solid var(--ink); background:var(--panel); }
+  .archive + .archive { border-top:1px solid var(--rule); }
+  .archive-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; }
+  .archive-title { font-weight:600; font-size:23px; }
+  .archive-meta { font:400 11px system-ui,sans-serif; color:var(--mut2); letter-spacing:.04em; }
+  .weekhead { display:grid; grid-template-columns:repeat(7,1fr); gap:2px 8px; text-align:center;
+              font:600 10px/1 system-ui,sans-serif; letter-spacing:.1em; text-transform:uppercase;
+              color:var(--faint); margin-bottom:7px; }
+  .caldays { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+  .cell { min-height:60px; padding-top:5px; }
+  .cell .cnum { font-size:14px; }
+  .cell .chead { font:500 10.5px/1.2 system-ui,sans-serif; color:#4a4638; margin-top:3px; }
+  .cell.blank { border-top:1px solid var(--rule2); color:#c3b9a3; }
+  .cell.has { border-top:1.5px solid var(--ink); }
+  .cell.has .cnum { font-weight:600; }
+  .cell.lead { border-top:2.5px solid var(--brown); background:var(--paper); }
+  .cell.lead .cnum { font-weight:700; color:var(--brown); }
+  .cell.lead .chead { color:var(--ink); font-weight:600; }
+  .cell a { display:block; }
+  .cell a:hover { text-decoration:none; }
+  .cell a:hover .chead { text-decoration:underline; }
+
+  /* recurring threads (landing) */
+  .threads { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:16px 0 6px;
+             border-top:1px solid var(--rule); margin-top:12px; }
+  .threads-label { font:600 10px/1 system-ui,sans-serif; letter-spacing:.12em; text-transform:uppercase;
+                   color:var(--mut2); margin-right:4px; }
+  .thread { font-style:italic; font-size:15px; border-bottom:1px solid var(--brown); }
+
+  /* issue page */
+  .crumb { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+           border-bottom:1px solid var(--rule); font:500 11px/1 system-ui,sans-serif;
+           letter-spacing:.04em; color:var(--mut2); gap:10px; }
+  .crumb a { color:var(--brown); }
+  .crumb .mid { letter-spacing:.16em; text-transform:uppercase; }
+  .issue-mast { padding:34px 44px 22px; text-align:center; border-bottom:2px solid var(--ink); }
+  .issue-kicker { font:500 11px/1 system-ui,sans-serif; letter-spacing:.22em; text-transform:uppercase;
+                  color:var(--brown); margin-bottom:14px; }
+  .issue-date { font-weight:700; font-size:60px; line-height:.98; letter-spacing:-.02em; }
+  .issue-sub { font-style:italic; font-size:18px; color:var(--mut); margin-top:12px; }
+  .tabbar { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); position:sticky; top:0; z-index:5;
+            gap:12px; flex-wrap:wrap; }
+  .tabs { display:flex; gap:8px; font:500 12px/1 system-ui,sans-serif; }
+  .tab { cursor:pointer; padding:6px 12px; border-radius:2px; border:1px solid #c9bfa8; background:transparent; color:var(--ink); }
+  .tab.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .issue-grid { display:grid; grid-template-columns:1.7fr 1fr; }
+  .articles { padding:30px 38px 34px; border-right:1px solid var(--rule); }
+  .article { padding:0 0 22px; margin-bottom:22px; border-bottom:1px solid var(--rule); }
+  .article:last-child { border-bottom:0; margin-bottom:0; }
+  .art-cat { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; margin-bottom:8px; }
+  .art-title { font-weight:700; font-size:25px; line-height:1.1; margin-bottom:9px; }
+  .art-title a:hover { text-decoration:underline; }
+  .art-sum { font-size:15.5px; line-height:1.56; color:var(--body); }
+  .art-kicker { font-style:italic; color:var(--mut); }
+  .sidebar { padding:30px; background:var(--panel); }
+  .sidebar-sticky { position:sticky; top:72px; }
+  .side-h { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase;
+            color:var(--mut2); margin-bottom:14px; }
+  .toc { display:flex; flex-direction:column; gap:9px; margin-bottom:26px; }
+  .toc-item { display:flex; gap:9px; align-items:baseline; border-bottom:1px solid var(--rule2); padding-bottom:8px; }
+  .toc-n { font:600 10px system-ui,sans-serif; width:14px; flex:none; }
+  .toc-t { font-size:14px; line-height:1.25; color:var(--body); flex:1; }
+  .side-threads-h { padding-top:20px; border-top:2px solid var(--ink); }
+  .thread-row { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:11px; }
+  .thread-name { font-style:italic; font-size:16px; border-bottom:1px solid var(--brown); }
+  .thread-days { font:400 11px system-ui,sans-serif; color:var(--faint); }
+  .issue-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:20px 44px;
+                border-top:2px solid var(--ink); background:var(--panel); font:500 12px/1.4 system-ui,sans-serif; }
+  .issue-foot .older { color:var(--brown); }
+  .issue-foot .home { color:var(--faint); }
+
+  @media (max-width:760px) {
+    .mast, .archive { padding-left:20px; padding-right:20px; }
+    .navbar, .crumb, .tabbar, .issue-mast, .issue-foot { padding-left:20px; padding-right:20px; }
+    .mast-title { font-size:38px; } .issue-date { font-size:40px; }
+    .lead-grid, .issue-grid { grid-template-columns:1fr; }
+    .lead, .articles { border-right:0; border-bottom:1px solid var(--rule); }
+    .cell .chead { display:none; } .cell { min-height:44px; }
+    .searchbox { min-width:0; width:100%; }
+  }
+</style>
+</head>
+<body>
+<div class="paper">
+  <div class="crumb">
+    <a href="index.html">← The Archive</a>
+    <span class="mid">The Deep Digest</span>
+    <span><a href="digest-2026-12-02.html">‹ Dec 2</a></span>
+  </div>
+  <header class="issue-mast">
+    <div class="issue-kicker">Thursday Issue · No. 143</div>
+    <div class="issue-date">December 3, 2026</div>
+    <div class="issue-sub">14 stories across tech, markets &amp; finance — a 9-minute read.</div>
+  </header>
+  <div class="tabbar"><div class="tabs"><span class="tab on" data-key="all">All · 14</span><span class="tab" data-key="tech">Tech · 1</span><span class="tab" data-key="markets">Markets · 8</span><span class="tab" data-key="finance">Finance · 5</span></div><form class="searchbox" action="search.html" method="get" role="search"><span>⌕</span><input name="q" placeholder="Search the archive…" aria-label="Search the archive"></form></div>
+  <div class="issue-grid">
+    <div class="articles">
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Flock Safety Lays Off 28% of Its Staff</div>
+        <div class="art-sum">Flock Safety is laying off 28% of its staff, equivalent to 391 employees, according to a filing with Georgia labor officials, as the license-plate-reader company faces mounting backlash over police misuse of its technology. The company, which had roughly 1,600 employees before an earlier October round of voluntary separations that cut headcount by about 18%, cited slowing growth and called the past year &quot;the most challenging we&#x27;ve faced.&quot; Nearly 300 state and local governments have canceled or declined to renew contracts with Flock in 2026 amid scrutiny of how law enforcement agencies use its cameras.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Nvidia’s Testimony Continues | Markets P.M. for December 2</div>
+        <div class="art-sum">Nvidia General Counsel Tim Teter testified before House Foreign Affairs and China Select committees on Wednesday, December 2, 2026, a day after CEO Jensen Huang spent nearly 12 hours under closed-door questioning from the same four lawmakers; Teter&#x27;s account of weaknesses in Nvidia&#x27;s customer-audit process reportedly contradicted parts of Huang&#x27;s testimony on export-control compliance. Lawmakers, including House Foreign Affairs Committee Chairman Brian Mast, said advanced Nvidia AI chips had been diverted to China despite U.S. export restrictions, a reversal from Huang&#x27;s 2025 public claim that there was &quot;no evidence of any AI chip diversion.&quot; The hearings also touched on Huang&#x27;s relationship with Alice Huang, a former Megaspeed International executive whom officials suspect of being a Chinese intelligence asset. Huang is scheduled to testify publicly before the Senate Banking Committee on Thursday, December 3, 2026.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">How Warren Buffett Changed Wall Street—and Why His Lessons Still Matter</div>
+        <div class="art-sum">Warren Buffett died on December 1, 2026, at age 96, closing out a roughly 60-year run atop Berkshire Hathaway that turned a failing textile mill into a $1.16 trillion conglomerate; he had already stepped down as CEO on January 1, 2026, handing the role to longtime vice chairman Greg Abel, 62, while remaining chairman. In his final shareholder letter, Buffett tallied 16 uses of the words &quot;mistake&quot; or &quot;error&quot; over the prior five years and offered a parting lesson that &quot;Father Time always wins,&quot; urging investors to buy broadly, keep costs low, and hold quality companies &quot;through thick and thin.&quot; Berkshire shares dipped after Abel took sole control of the company, which Buffett left holding a cash pile of roughly $356.9 billion. Abel now navigates the conglomerate without Buffett&#x27;s guidance for the first time in six decades.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">U.K.-Based Crypto Market Maker Wins New York License in 24/7 Trading Push</div>
+        <div class="art-sum">B2C2, a UK-based crypto market maker backed by Japan&#x27;s SBI Group, has won a New York BitLicense from the state&#x27;s Department of Financial Services, becoming one of fewer than 30 holders of the credential and allowing its U.S. subsidiary to offer over-the-counter crypto trading to Wall Street banks and hedge funds in New York. The approval, announced December 2, 2026, lets large institutions negotiate crypto transactions directly with B2C2 rather than through public exchanges, and comes just as the NYSE prepares to extend trading on its Arca platform to 23 hours a day, five days a week, starting December 6. B2C2, headquartered in London, markets itself as an institutional liquidity provider offering 24/7 liquidity across spot, derivatives, and OTC crypto markets, and the New York nod follows the firm securing a MiCA license from Luxembourg&#x27;s regulator seven months earlier.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Bank of Montreal Boosts Dividend After Rise in Quarterly Profit</div>
+        <div class="art-sum">Bank of Montreal reported fiscal fourth-quarter net income of $2.52 billion, or $3.40 per diluted share, up from $2.30 billion ($2.97 per share) a year earlier, with adjusted net income rising 10% to C$2.76 billion and adjusted EPS of C$3.74. The bank raised its quarterly dividend by C$0.06 to C$1.77 per common share, C$0.10 higher than a year ago. Provisions for credit losses fell to $718 million for the quarter from $755 million a year earlier, and full-year adjusted net income hit a record $10.9 billion, up from $9.25 billion in fiscal 2025. Results were released December 2, 2026.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Companies With Wide Moats Are the Holy Grail of Investing</div>
+        <div class="art-sum">Morningstar&#x27;s concept of &quot;economic moats&quot; — durable competitive advantages that let a company fend off rivals for years — remains central to its stock-rating framework, with its Wide Moat Focus Index tracking roughly 40-50 U.S. companies deemed to have the strongest, most sustainable edges. Performance in 2026 has been volatile: the index outperformed the S&amp;P 500 through February, then lagged by about 15 percentage points between March 1 and May 15 (falling ~7.1% while the S&amp;P 500 gained ~8%), before rebounding to beat its benchmark by roughly 783 basis points from July through August as the AI trade cooled. As of a September 21, 2026 screen, Morningstar analysts flagged wide-moat names including Nike (trading 62% below its estimated fair value), Zimmer Biomet, Clorox, Broadcom, and LPL Financial as undervalued picks. Over a 10-year horizon moat stocks have broadly outperformed the S&amp;P 500, though researchers note a diversified basket of wide-moat names doesn&#x27;t reliably beat the market in every stretch.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">NYSE and Nasdaq Rivalry Shifts to a New Battleground: Tokenized Stocks</div>
+        <div class="art-sum">Nasdaq and NYSE parent Intercontinental Exchange are pursuing competing strategies to bring stock trading onto blockchain rails, racing to capture the emerging tokenized-securities market. Nasdaq received SEC approval in March 2026 for a framework letting certain tokenized stocks and ETFs trade alongside traditional shares on a 23-hour trading day set to launch December 6, and it has partnered with crypto exchange Kraken (in which Nasdaq invested $100 million) to distribute stock tokens globally. NYSE, meanwhile, is pursuing a separate-platform approach through OKXICE — a joint venture with crypto exchange OKX — disclosing on November 9, 2026 that it will settle tokenized stocks on a custom Avalanche blockchain, with that Tokenized Securities Venue launching November 23, 2026. The SEC also granted a broader &quot;Innovation Exemption&quot; on September 17, 2026, giving blockchain venues five years of conditional relief to trade tokenized versions of NMS-listed stocks without registering as exchanges.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">The Dot-Com Crash Was Good for Housing Stocks. Investors Are Betting on a Repeat.</div>
+        <div class="art-sum">Since a tech selloff began in early October 2026, homebuilder stocks D.R. Horton and PulteGroup have each gained about 15%, while Lennar rose roughly 7%, as a broader index of homebuilding and residential-construction stocks climbed 12% in 2026 versus a slight decline in the S&amp;P 500. Investors are drawing a parallel to the 2000-2002 dot-com crash, when D.R. Horton surged 130% and Lennar jumped 220% while the Nasdaq fell about 70%, as capital rotated from tech into asset-backed housing stocks and lower mortgage-linked yields. Analysts note the comparison has limits: Horton and Pulte now trade near 1.8 times book value, versus under 1 times at the dot-com-era low, suggesting less room for the kind of outsized gains homebuilders saw two decades ago. Freddie Mac data cited alongside the rally showed the 30-year mortgage rate easing about 0.07 percentage point in the most recent week, reinforcing the bid for housing stocks even as the broader AI-stock selloff showed signs of fading.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">European Chip Stocks Mixed After Jensen Huang’s Capitol Hill Appearance</div>
+        <div class="art-sum">Nvidia CEO Jensen Huang faced nearly 12 hours of closed-door congressional questioning over the week of December 1-3, 2026, with lawmakers probing whether Nvidia chips were diverted to China and one senior lawmaker accusing him of &quot;willful blindness&quot; on national security concerns. Nvidia shares fell roughly 3% on December 2 as the Nasdaq pulled back, while AMD, Broadcom and Nebius also dropped, but European markets bucked the trend with all three major indexes closing higher that day. In Asia, Seoul posted the biggest gains on strength from SK hynix and Samsung. Huang was scheduled to testify publicly before the Senate Banking Committee on Thursday, December 4, following the initial closed-door House sessions.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Warren Buffett’s Advice for Living a Financially Savvy Life</div>
+        <div class="art-sum">Warren Buffett&#x27;s recent public remarks, compiled around his retirement as Berkshire Hathaway CEO at the end of 2025, center on simple, time-tested rules: pay off credit-card balances before they revolve rather than &quot;borrow at 18% and think you&#x27;re going to get ahead,&quot; and &quot;do not save what is left after spending, but spend what is left after saving.&quot; For investing, he reiterates his long-standing &quot;Rule No. 1: never lose money&quot; and a preference for a low-cost S&amp;P 500 index fund (he has suggested a roughly 90% stocks/10% short-term government bonds split for most investors), plus his maxim that if you&#x27;re not willing to hold a stock for ten years, don&#x27;t hold it for ten minutes. He also frames career and life choices through the lens of long-term purpose, advising people to &quot;look for the job you would want to hold if you didn&#x27;t need a job&quot; and to live in a way that would earn the obituary you&#x27;d want.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Kraft Heinz CEO Says Investment, Not Split-Up, Will Spur Growth</div>
+        <div class="art-sum">Kraft Heinz CEO Carlos Abrams-Rivera has scrapped plans to study splitting the company into two separate businesses, telling investors in late November/early December 2026 that boosting investment in core brands is the better path to reviving growth. The company is raising reinvestment in marketing, sales, and R&amp;D to roughly $600–700 million, directing extra spending toward brands such as Jell-O and Crystal Light after acknowledging that recent sales trends have improved. Management said current challenges are &quot;fixable and within our control,&quot; though it left open the possibility of revisiting a breakup later if that would better serve shareholders. The reversal follows earlier 2026 reports that Kraft Heinz was exploring splitting into a grocery unit and a sauces/condiments unit.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Yen Crumbles Past 160, Putting Markets on Intervention Watch</div>
+        <div class="art-sum">The yen weakened past 160 per dollar on December 1, 2026, falling 0.8% to 160.90 — its weakest level since July — as strong U.S. economic data and Fed rate expectations drove continued dollar strength, according to Bloomberg. Citigroup analysts expect Japanese authorities to intervene before the yen falls past 164, with possible action around 162, while traders are betting Tokyo will hold off until after next week&#x27;s Federal Reserve decision rather than risk a costly defense ahead of it. Japan&#x27;s Finance Minister Satsuki Katayama said the ministry remains committed to &quot;bold action on currencies if necessary,&quot; but has so far refrained from intervening despite the breach of the 160 threshold.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">UPS CEO Eyes Drug, Data Center Logistics as Next Growth Drivers</div>
+        <div class="art-sum">UPS CEO Carol Tomé said at the Reuters NEXT conference in New York on December 2, 2026, that the company is shifting growth away from Amazon toward higher-margin segments, citing a $90 billion healthcare shipping opportunity (driven partly by GLP-1 weight-loss drug deliveries) and a $15 billion annual revenue opportunity tied to data center construction logistics; UPS&#x27;s healthcare division topped $3 billion in quarterly revenue for the first time in early 2026, and the company is building 27 temperature-controlled facilities while planning more than $2 billion in related investments through 2028. This fits Tomé&#x27;s &quot;better, not bigger&quot; strategy of reshaping UPS&#x27;s network to be smaller and more profitable rather than chasing volume, including handling data-center buildout needs like flying in advanced microprocessors and arranging ocean shipments for equipment.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Macy’s Shares Slip as Divisions Post Slower Growth</div>
+        <div class="art-sum">Macy’s shares fell about 15%, their worst single-day drop since 2020, after the retailer reported third-quarter results on December 2, 2026 that beat estimates but showed decelerating growth across divisions: the flagship Macy’s nameplate was roughly flat, while Bloomingdale’s comparable sales growth slowed to 5.8% and Bluemercury rose just 2.1%, down from stronger paces earlier in the year. Overall comparable sales rose about 1%, edging above guidance, and Macy’s raised its full-year outlook for the third time this year, lifting comparable-sales guidance to a range of 1.2% to 1.6% and adjusted EPS guidance to $2.20–$2.35. Despite the raised outlook, investors focused on soft fourth-quarter guidance of -0.5% to 0.5% comparable sales, citing a more promotional competitive environment and early weather impacts, which drove the stock lower.</div>
+      </article>
+    </div>
+    <aside class="sidebar"><div class="sidebar-sticky">
+      <div class="side-h">In this issue · 14 stories</div>
+      <div class="toc"><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">1</span><span class="toc-t">Flock Safety Lays Off 28% of Its Staff</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">2</span><span class="toc-t">Nvidia’s Testimony Continues | Markets P.M. for December 2</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">3</span><span class="toc-t">How Warren Buffett Changed Wall Street—and Why His Lessons Still Matter</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">4</span><span class="toc-t">U.K.-Based Crypto Market Maker Wins New York License in 24/7 Trading Push</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">5</span><span class="toc-t">Bank of Montreal Boosts Dividend After Rise in Quarterly Profit</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">6</span><span class="toc-t">Companies With Wide Moats Are the Holy Grail of Investing</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">7</span><span class="toc-t">NYSE and Nasdaq Rivalry Shifts to a New Battleground: Tokenized Stocks</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">8</span><span class="toc-t">The Dot-Com Crash Was Good for Housing Stocks. Investors Are Betting on a Repeat.</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">9</span><span class="toc-t">European Chip Stocks Mixed After Jensen Huang’s Capitol Hill Appearance</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">10</span><span class="toc-t">Warren Buffett’s Advice for Living a Financially Savvy Life</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">11</span><span class="toc-t">Kraft Heinz CEO Says Investment, Not Split-Up, Will Spur Growth</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">12</span><span class="toc-t">Yen Crumbles Past 160, Putting Markets on Intervention Watch</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">13</span><span class="toc-t">UPS CEO Eyes Drug, Data Center Logistics as Next Growth Drivers</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">14</span><span class="toc-t">Macy’s Shares Slip as Divisions Post Slower Growth</span></div></div>
+      <div class="side-h side-threads-h">Recurring threads</div>
+<div class="thread-row"><span class="thread-name">AI boom</span><span class="thread-days">136 days</span></div><div class="thread-row"><span class="thread-name">Chips</span><span class="thread-days">118 days</span></div><div class="thread-row"><span class="thread-name">Fed &amp; rates</span><span class="thread-days">84 days</span></div><div class="thread-row"><span class="thread-name">Crypto</span><span class="thread-days">52 days</span></div>
+    </div></aside>
+  </div>
+  <div class="issue-foot">
+    <span><a class="older" href="digest-2026-12-02.html">← Older · December 2, 2026 · The Silicon Valley Investor Who Knows Absolutely Everyone</a></span>
+    <a class="home" href="index.html">Back to The Archive</a>
+  </div>
+</div>
+<script>(function(){var tabs=document.querySelectorAll('.tab'),arts=document.querySelectorAll('.article');tabs.forEach(function(t){t.addEventListener('click',function(){var k=t.dataset.key;tabs.forEach(function(x){x.classList.toggle('on',x===t)});arts.forEach(function(a){a.style.display=(k==='all'||a.dataset.cat===k)?'':'none'})})})})();</script>
+
+</body>
+</html>
