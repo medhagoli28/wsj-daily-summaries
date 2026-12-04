@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Deep Digest — December 4, 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <style>
+  :root { --paper:#f6f1e6; --outer:#e5e1d6; --panel:#efe8d8; --ink:#1c1a15;
+          --body:#413d33; --mut:#5a554a; --mut2:#7c7568; --faint:#a49b86;
+          --rule:#d8cfbd; --rule2:#d3c9b4; --brown:#8a5a2b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--outer); color:var(--ink);
+         font-family:'Newsreader',Georgia,'Times New Roman',serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  ::selection { background:#e9d9bf; }
+  .sans { font-family:system-ui,-apple-system,'Segoe UI',sans-serif; }
+  .paper { max-width:1000px; margin:0 auto; background:var(--paper); min-height:100vh;
+           box-shadow:0 0 40px rgba(0,0,0,.12); }
+
+  /* masthead */
+  .mast { padding:26px 44px 20px; text-align:center; border-bottom:2px solid var(--ink); }
+  .mast-top { display:flex; justify-content:space-between; align-items:center;
+              font:500 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--brown); }
+  .mast-title { font-weight:600; font-size:56px; letter-spacing:-.01em; margin:14px 0 9px; }
+  .mast-sub { font:400 12px/1.5 system-ui,sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--mut); }
+
+  /* nav / search bar */
+  .navbar { display:flex; align-items:center; justify-content:space-between; padding:11px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); gap:12px; flex-wrap:wrap; }
+  .navtabs { display:flex; gap:22px; font:500 12px/1 system-ui,sans-serif; }
+  .navtabs span { color:var(--mut2); }
+  .navtabs .on { color:var(--ink); border-bottom:2px solid var(--ink); padding-bottom:3px; }
+  .searchbox { display:flex; align-items:center; gap:8px; border:1px solid #c9bfa8; border-radius:2px;
+               padding:6px 11px; background:var(--paper); font:400 12px system-ui,sans-serif; color:#8a8375;
+               min-width:210px; }
+  .searchbox input { border:0; background:transparent; font:inherit; color:var(--ink); width:100%; outline:none; }
+
+  /* lead + also-inside */
+  .lead-grid { display:grid; grid-template-columns:1.55fr 1fr; }
+  .lead { padding:30px 38px 32px; border-right:1px solid var(--rule); }
+  .kicker { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--brown); margin-bottom:12px; }
+  .lead-title { font-weight:700; font-size:40px; line-height:1.04; letter-spacing:-.015em; margin-bottom:14px; }
+  .lead-sum { font-size:17px; line-height:1.5; color:var(--body); }
+  .lead-btn { display:inline-flex; gap:8px; margin-top:18px; font:600 10px/1 system-ui,sans-serif;
+              letter-spacing:.1em; text-transform:uppercase; padding:9px 13px; background:var(--ink); color:var(--paper); }
+  .lead-btn:hover { text-decoration:none; opacity:.92; }
+  .also { padding:28px 32px; }
+  .also-h { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--mut); margin-bottom:14px; }
+  .also-item { border-top:1px solid var(--rule); padding-top:11px; margin-bottom:13px; display:block; }
+  .also-cat { font:600 9px/1 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+  .also-title { font-size:17px; line-height:1.2; font-weight:600; margin-top:3px; }
+
+  /* archive calendar */
+  .archive { padding:24px 44px 18px; border-top:2px solid var(--ink); background:var(--panel); }
+  .archive + .archive { border-top:1px solid var(--rule); }
+  .archive-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; }
+  .archive-title { font-weight:600; font-size:23px; }
+  .archive-meta { font:400 11px system-ui,sans-serif; color:var(--mut2); letter-spacing:.04em; }
+  .weekhead { display:grid; grid-template-columns:repeat(7,1fr); gap:2px 8px; text-align:center;
+              font:600 10px/1 system-ui,sans-serif; letter-spacing:.1em; text-transform:uppercase;
+              color:var(--faint); margin-bottom:7px; }
+  .caldays { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+  .cell { min-height:60px; padding-top:5px; }
+  .cell .cnum { font-size:14px; }
+  .cell .chead { font:500 10.5px/1.2 system-ui,sans-serif; color:#4a4638; margin-top:3px; }
+  .cell.blank { border-top:1px solid var(--rule2); color:#c3b9a3; }
+  .cell.has { border-top:1.5px solid var(--ink); }
+  .cell.has .cnum { font-weight:600; }
+  .cell.lead { border-top:2.5px solid var(--brown); background:var(--paper); }
+  .cell.lead .cnum { font-weight:700; color:var(--brown); }
+  .cell.lead .chead { color:var(--ink); font-weight:600; }
+  .cell a { display:block; }
+  .cell a:hover { text-decoration:none; }
+  .cell a:hover .chead { text-decoration:underline; }
+
+  /* recurring threads (landing) */
+  .threads { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:16px 0 6px;
+             border-top:1px solid var(--rule); margin-top:12px; }
+  .threads-label { font:600 10px/1 system-ui,sans-serif; letter-spacing:.12em; text-transform:uppercase;
+                   color:var(--mut2); margin-right:4px; }
+  .thread { font-style:italic; font-size:15px; border-bottom:1px solid var(--brown); }
+
+  /* issue page */
+  .crumb { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+           border-bottom:1px solid var(--rule); font:500 11px/1 system-ui,sans-serif;
+           letter-spacing:.04em; color:var(--mut2); gap:10px; }
+  .crumb a { color:var(--brown); }
+  .crumb .mid { letter-spacing:.16em; text-transform:uppercase; }
+  .issue-mast { padding:34px 44px 22px; text-align:center; border-bottom:2px solid var(--ink); }
+  .issue-kicker { font:500 11px/1 system-ui,sans-serif; letter-spacing:.22em; text-transform:uppercase;
+                  color:var(--brown); margin-bottom:14px; }
+  .issue-date { font-weight:700; font-size:60px; line-height:.98; letter-spacing:-.02em; }
+  .issue-sub { font-style:italic; font-size:18px; color:var(--mut); margin-top:12px; }
+  .tabbar { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); position:sticky; top:0; z-index:5;
+            gap:12px; flex-wrap:wrap; }
+  .tabs { display:flex; gap:8px; font:500 12px/1 system-ui,sans-serif; }
+  .tab { cursor:pointer; padding:6px 12px; border-radius:2px; border:1px solid #c9bfa8; background:transparent; color:var(--ink); }
+  .tab.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .issue-grid { display:grid; grid-template-columns:1.7fr 1fr; }
+  .articles { padding:30px 38px 34px; border-right:1px solid var(--rule); }
+  .article { padding:0 0 22px; margin-bottom:22px; border-bottom:1px solid var(--rule); }
+  .article:last-child { border-bottom:0; margin-bottom:0; }
+  .art-cat { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; margin-bottom:8px; }
+  .art-title { font-weight:700; font-size:25px; line-height:1.1; margin-bottom:9px; }
+  .art-title a:hover { text-decoration:underline; }
+  .art-sum { font-size:15.5px; line-height:1.56; color:var(--body); }
+  .art-kicker { font-style:italic; color:var(--mut); }
+  .sidebar { padding:30px; background:var(--panel); }
+  .sidebar-sticky { position:sticky; top:72px; }
+  .side-h { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase;
+            color:var(--mut2); margin-bottom:14px; }
+  .toc { display:flex; flex-direction:column; gap:9px; margin-bottom:26px; }
+  .toc-item { display:flex; gap:9px; align-items:baseline; border-bottom:1px solid var(--rule2); padding-bottom:8px; }
+  .toc-n { font:600 10px system-ui,sans-serif; width:14px; flex:none; }
+  .toc-t { font-size:14px; line-height:1.25; color:var(--body); flex:1; }
+  .side-threads-h { padding-top:20px; border-top:2px solid var(--ink); }
+  .thread-row { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:11px; }
+  .thread-name { font-style:italic; font-size:16px; border-bottom:1px solid var(--brown); }
+  .thread-days { font:400 11px system-ui,sans-serif; color:var(--faint); }
+  .issue-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:20px 44px;
+                border-top:2px solid var(--ink); background:var(--panel); font:500 12px/1.4 system-ui,sans-serif; }
+  .issue-foot .older { color:var(--brown); }
+  .issue-foot .home { color:var(--faint); }
+
+  @media (max-width:760px) {
+    .mast, .archive { padding-left:20px; padding-right:20px; }
+    .navbar, .crumb, .tabbar, .issue-mast, .issue-foot { padding-left:20px; padding-right:20px; }
+    .mast-title { font-size:38px; } .issue-date { font-size:40px; }
+    .lead-grid, .issue-grid { grid-template-columns:1fr; }
+    .lead, .articles { border-right:0; border-bottom:1px solid var(--rule); }
+    .cell .chead { display:none; } .cell { min-height:44px; }
+    .searchbox { min-width:0; width:100%; }
+  }
+</style>
+</head>
+<body>
+<div class="paper">
+  <div class="crumb">
+    <a href="index.html">← The Archive</a>
+    <span class="mid">The Deep Digest</span>
+    <span><a href="digest-2026-12-03.html">‹ Dec 3</a></span>
+  </div>
+  <header class="issue-mast">
+    <div class="issue-kicker">Friday Issue · No. 144</div>
+    <div class="issue-date">December 4, 2026</div>
+    <div class="issue-sub">22 stories across tech, markets &amp; finance — a 14-minute read.</div>
+  </header>
+  <div class="tabbar"><div class="tabs"><span class="tab on" data-key="all">All · 22</span><span class="tab" data-key="tech">Tech · 9</span><span class="tab" data-key="markets">Markets · 6</span><span class="tab" data-key="finance">Finance · 7</span></div><form class="searchbox" action="search.html" method="get" role="search"><span>⌕</span><input name="q" placeholder="Search the archive…" aria-label="Search the archive"></form></div>
+  <div class="issue-grid">
+    <div class="articles">
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">DoorDash Says Customer Data Exposed by AI-Enabled Cyberattack</div>
+        <div class="art-sum">DoorDash disclosed that it detected unauthorized access to its systems in November 2026, with attackers using AI-powered automated tools to breach internal systems and access customer data. The exposed information for the &quot;vast majority&quot; of affected customers consisted of names, email addresses, phone numbers, and delivery addresses, while a small subset of Dashers (delivery drivers) had data such as completed delivery counts, first delivery date, and referral bonus amounts exposed; no passwords, full bank account numbers, or payment card data were compromised. DoorDash said it shut down the unauthorized access, patched affected systems, notified law enforcement, and hired an independent cybersecurity firm to investigate, though it has not disclosed how many customers were affected or the identity/motive of the attackers.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Exclusive | OpenAI Trails Internal Targets in Year-End Push to Increase Revenue</div>
+        <div class="art-sum">OpenAI closed November 2026 with about $50 billion in annualized revenue, roughly flat from two months earlier and nearly 20% below the internal target it had set for the fourth quarter, according to the Wall Street Journal. The company had told investors in October it expected annualized revenue to reach $70 billion or more by the end of 2026, up from roughly $50 billion at the end of September. The stall is attributed largely to a tepid market reception for OpenAI&#x27;s newest model, GPT-6.2, raising fresh pressure on the company&#x27;s finances ahead of a potential 2027 public listing. The news reportedly weighed on AI and semiconductor stocks, with Microsoft, Oracle, and SoftBank Group viewed as market proxies for OpenAI&#x27;s performance.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">She Brought Meta and Trump Together—Just in Time for the Democratic Onslaught</div>
+        <div class="art-sum">Dina Powell McCormick, who served as deputy national security adviser in Trump&#x27;s first term and is married to Pennsylvania Republican Sen. Dave McCormick, joined Meta&#x27;s board last year before being named the company&#x27;s president and vice chairman in January 2026, a move insiders say helped repair Mark Zuckerberg&#x27;s once-hostile relationship with Trump. Trump had previously accused Zuckerberg of conspiring against him in the 2020 election and even floated jailing him, but ties warmed considerably as Powell McCormick worked to build goodwill in Washington and push Meta&#x27;s interests on AI policy. The détente came as Meta faces mounting Democratic scrutiny, including an October letter from top Democratic lawmakers demanding answers over Meta&#x27;s brief shutdown of an anti-Trump Instagram account, with policy chief Joel Kaplan also confirming the company approved a major donation to a pro-Trump group.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">DeepSeek Could Limit Its Most Powerful Models, Citing Cyberattacks</div>
+        <div class="art-sum">DeepSeek has introduced a new internal safety policy under which it may withhold public downloads of its most advanced AI models if testing cannot demonstrate a sufficient safety margin against risks including large-scale cyberattacks, chemical/biological harm, harmful manipulation, and loss of human control. The Chinese AI lab will classify each model into one of three risk tiers (L1, L2, L3) by comparing it against existing open-weight models and leading closed frontier systems; models matching or exceeding the strongest downloadable models require review and sign-off from DeepSeek&#x27;s ethics committee before release. Models that match or surpass the world&#x27;s leading AI systems in any of the four risk categories may not be released publicly at all unless DeepSeek&#x27;s internal assessment documents an adequate safety margin, with testing conducted using service-level protections switched off to gauge standalone risk. As of early December 2026, the policy does not end open-weight releases outright, and DeepSeek has not identified any specific model it has blocked under the new rules.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">This Biotech Used AI to Make a New Pain Drug—and Its CEO Decided to Try It</div>
+        <div class="art-sum">Alex Zhavoronkov, co-CEO of Insilico Medicine, spent nine days in a hospital in Abu Dhabi self-testing his company&#x27;s AI-designed non-opioid painkiller, ISM9528, under UAE regulatory approval for the single-subject trial; doctors shocked his ankles with escalating electric current, applied a chili-pepper patch to burn his skin, dunked his hand in ice water, and drew his blood 32 times over the week to measure the drug&#x27;s effects and half-life. Insilico says the compound matches morphine&#x27;s analgesic strength without its typical side effects or addiction risk, and Zhavoronkov estimates the self-experiment, reported by the WSJ on December 2, 2026, saved roughly a year and a half of development time, though full clinical trials are still required.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Far Behind in the Space Race, Europe Just Boosted Its Rocket Production</div>
+        <div class="art-sum">This gives enough solid, concretely-sourced material from phys.org (AFP-sourced) and Reuters-referenced reporting to write the brief. German startup Isar Aerospace inaugurated a 40,000-square-meter rocket factory in Vaterstetten, near Munich, on December 1, 2026, designed to produce up to 40 of its Spectrum launch vehicles per year using automated lines, robotics, and 3D printing. The company, founded in 2018 and employing roughly 600 people, achieved the first orbital launch by a private European firm in September 2026 and plans its first commercial launch in early 2027; CEO Daniel Metzler said the company is turning down 90% of launch requests due to demand. Isar also unveiled plans for a larger reusable rocket, the 101-meter Spectrum Super Heavy, capable of carrying up to 50 tonnes, targeted for flight within five years at a cost of several billion euros. Separately, Europe&#x27;s state-backed Ariane 6 program is under pressure to scale beyond its current baseline of about 10 launches per year, with EU officials projecting a need for roughly 14 annual institutional missions by 2031 — underscoring the broader push, driven partly by reduced reliance on SpaceX, to close the gap with the roughly 198 orbital launches the U.S. conducted last year versus Europe&#x27;s eight.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">NSA, Tech Giants Urge Immediate Action Over Encryption Threat</div>
+        <div class="art-sum">The National Security Agency said Wednesday, December 3, 2026, that recent discoveries by leading AI companies pose &quot;a significant threat to cryptographic systems,&quot; prompting it to call on operators of government networks to immediately accelerate adoption of post-quantum encryption; eight tech giants — Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle — followed with a rare joint late-night statement urging all organizations to adopt the newer standards &quot;as soon as possible.&quot; The trigger was reportedly Anthropic&#x27;s disclosure that an internal Claude model found a way to crack long-standing math problems underlying some cryptographic systems, though a separate statement co-signed by the White House&#x27;s Office of the National Cyber Director and CISA said the government&#x27;s &quot;current assessment&quot; is that the advances do not pose an &quot;immediate and widespread threat.&quot; NIST finalized three post-quantum standards (ML-KEM, ML-DSA and SLH-DSA) in 2024 that organizations are being urged to migrate to. The warning rattled crypto markets, with bitcoin falling to two-year lows on Thursday, December 4.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Mistral Targets Automotive Sector With New AI Crash-Prediction Model</div>
+        <div class="art-sum">Mistral AI unveiled Crashtral (Mistral Crash Dynamics) on December 3, 2026, a 1.5-billion-parameter physics foundation model that predicts how a car&#x27;s structure deforms in a frontal collision in seconds, a task that normally takes hours or days of finite-element simulation on a computing cluster. The model was trained on more than 40,000 full-vehicle crash simulations across eight vehicle designs and achieved millimeter-scale accuracy, outperforming eight single-vehicle specialist models by 2.7% on displacement and 4.8% on plastic strain. Crashtral joins Mistral&#x27;s &quot;Forged&quot; line of industrial AI models and is currently in early preview with automotive manufacturers and engineering partners testing it on their own crash data, with open weights planned for release on Hugging Face in January 2027.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Chip Maker STMicroelectronics to Buy Photonics Specialist PICadvanced to Meet AI Demand</div>
+        <div class="art-sum">STMicroelectronics has agreed to acquire Portugal-based PICadvanced, a silicon-photonics design and testing specialist founded in 2014, in a deal expected to close by the end of 2026. The acquisition will add PICadvanced&#x27;s photonic and electronic integrated-circuit design, optical-lab, packaging, and electro-optical validation capabilities to ST&#x27;s existing silicon-photonics and BiCMOS manufacturing base. ST says the move is aimed at positioning it as a &quot;one-stop shop&quot; for next-generation optical connectivity — including pluggable, near-package, and co-packaged optics — used in AI data-center infrastructure, building on prior collaboration between the two companies. Financial terms of the deal were not disclosed.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Blockbuster IPOs Threaten to Flood the Market With Stock</div>
+        <div class="art-sum">This is timely and directly relevant to the headline, covering lockup expirations hitting right now (Dec 2026). I&#x27;ll use the 24/7 Wall St. and Fool.com sources, plus the Yahoo/general IPO-boom figure, for concrete numbers. Nearly $800 billion worth of SpaceX stock could flood the market as its post-IPO lockup fully expires on December 8, 2026, releasing up to 797.6 million shares, which a former Nasdaq CEO has called the largest lockup expiration in U.S. capital markets history; an earlier partial unlock on August 6 already freed 911.5 million shares (about 43% more than the IPO itself sold), yet SPCX rose roughly 6% that day and had regained its $135 IPO price by August 10. Anthropic, which also went public in 2026, staggered its own lockup to avoid a similar glut, with the first tranche opening up on December 15. The broader 2026 IPO class has been historic in scale — U.S. issuers priced 114 IPOs raising $147.6 billion through mid-October, more than triple 2025&#x27;s full-year total of $44 billion — fueling concern that cascading lockup expirations across these mega-deals could outpace investor demand and pressure share prices broadly.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">U.S. Treasury, European Bond Yields Extend Falls After Payrolls Miss</div>
+        <div class="art-sum">Nonfarm payrolls fell by a seasonally adjusted 6,000 in November, badly missing economists&#x27; forecast of an 86,000 gain, and the surprise weakness sent the 10-year Treasury yield down more than 7 basis points to 5.00% while the 2-year dropped 7.5 basis points to 4.788%; European sovereign yields followed, with Germany&#x27;s 10-year falling 6.5 basis points to 3.226%, France&#x27;s falling 7.6 basis points to 4.531%, and the UK&#x27;s 10-year falling 7.1 basis points to 5.179%. The moves came days ahead of the Federal Reserve&#x27;s final rate decision of 2026, as traders repriced the odds of a December cut on the back of the weaker labor-market data.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Freedom Holding Charged With Defrauding Investors Through Brokerage Firm</div>
+        <div class="art-sum">The SEC filed civil fraud charges on December 4, 2026, against Nasdaq-listed Freedom Holding Corp. and its CEO, Timur Turlov, alleging the company misrepresented its overseas brokerage business as a gateway to U.S. IPO shares and other U.S.-listed securities when it actually lacked access to execute millions of those trades. According to the SEC&#x27;s complaint, Freedom nonetheless listed nonexistent securities on customer account statements, charged commissions on unexecuted orders, and improperly booked hundreds of millions of dollars in commission revenue while failing to record corresponding liabilities, which grew from roughly $400 million in 2020 to nearly $4 billion by 2026. Freedom routed most of this U.S. equity trading through its Cyprus-based broker, Freedom Finance Europe. Shares of Freedom Holding (NASDAQ: FRHC) plunged roughly 40% on the news.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">European Markets Open Mixed, FTSE 100 Continues Record Run</div>
+        <div class="art-sum">Britain&#x27;s FTSE 100 hit an intraday record of 11,000.19 on Friday, December 4, 2026, before closing up 0.5% at 10,976.26, as a global sell-off in AI-linked tech shares pushed investors into defensive UK stocks. Healthcare and consumer-staples names led the advance, with Diageo up 1.8% and British American Tobacco up 1.7% after Citigroup named both as top 2027 picks, while a slide in sterling to a 20-month low against the dollar also boosted the dollar-earnings outlook for FTSE firms. The index has now gained more than 10% in 2026, supported by strong earnings from Burberry, Rolls-Royce, BAE Systems, and Marks &amp; Spencer. The move came alongside a mixed open across other European bourses as the broader rotation away from AI-exposed tech weighed on continental indices.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">European Stock Indexes All Higher as AI Stocks Rally</div>
+        <div class="art-sum">European stock indexes closed higher on Thursday, December 3, 2026, with the pan-European STOXX 600 up 0.11% at 656.76, Germany&#x27;s DAX gaining 0.10% to 25,825.99, France&#x27;s CAC 40 adding 0.08% to 8,365.59, and the UK&#x27;s FTSE 100 edging up 0.02% to 10,926.52. The gains were driven by a rebound in AI-linked chip and equipment stocks, with Soitec jumping 5.3%, Austria Technologie &amp; Systemtechnik up 3.3%, and Siemens Energy and Schneider Electric rising 3.7% and 2.1% respectively, as investors watched Nvidia CEO Jensen Huang&#x27;s testimony before the Senate Banking Committee. The advance extended a broader rebound from a prior AI-driven selloff, with the STOXX 600 notching multiple consecutive sessions of gains that week before momentum faded on renewed AI valuation concerns the following day.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Asia Stocks Get Tech Boost But Gains Look Fragile</div>
+        <div class="art-sum">Asian equities opened December higher as a tech-led rebound on Wall Street carried into the region, with Japan&#x27;s Nikkei rising roughly 0.7%-1.8% on gains at chip-equipment makers Tokyo Electron (+5.9%) and Advantest (+5.7%), while South Korea&#x27;s Kospi jumped as much as 2.7% on a rally in SK Hynix and Samsung Electronics; the MSCI Asia-Pacific ex-Japan index was on pace for a weekly gain of about 5.7% after a bruising November. Analysts flagged the rally as shaky, however: Saxo&#x27;s Charu Chanana said the speed and breadth of the reversal shows how fragile confidence in the AI trade remains, following reports of an OpenAI revenue shortfall, while Hong Kong&#x27;s Hang Seng lagged, falling 1.2%. Separately, bitcoin extended an overnight plunge, dropping as much as 9% to a two-year low near $52,358, after the U.S. NSA and a coalition of tech firms warned that AI could threaten encryption underlying cryptocurrencies, a scare that also lifted cybersecurity stocks.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">It’s Prime Time for Charity Scams. Here’s How to Spot Them.</div>
+        <div class="art-sum">The FTC and Better Business Bureau warn that charity fraud spikes during the year-end &quot;giving season,&quot; with scammers increasingly using AI-generated fake charity websites, social media profiles, and QR codes that closely mimic legitimate organizations, often following disasters like hurricanes or wildfires to exploit urgency. Key red flags include pressure to donate immediately, requests for payment via gift cards, cryptocurrency, wire transfer, or peer-to-peer apps, and vague or refused explanations of how funds are used. Consumer advocates recommend verifying any charity through the IRS&#x27;s tax-exempt organization database or independent evaluators like Charity Navigator, CharityWatch, and the BBB Wise Giving Alliance, and donating directly through a charity&#x27;s official website rather than via links in unsolicited texts or emails. Donors who encounter a suspected scam can report it to the FTC at ReportFraud.ftc.gov or 1-877-382-4357.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">We Asked Six 80-Year-Olds About the Surprising Highs and Lows of Old Age</div>
+        <div class="art-sum">No outlet other than content-aggregator sites that merely summarize the WSJ piece appears to have covered this story independently — it&#x27;s a WSJ human-interest feature (by Veronica Dagher) with no original reporting from Reuters, AP, Bloomberg, CNBC, or similar outlets found.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Treasury’s Bessent, Japan Finance Minister Katayama Discuss Yen Outlook</div>
+        <div class="art-sum">US Treasury Secretary Scott Bessent held a call on December 3, 2026, with Japanese Finance Minister Satsuki Katayama to discuss the yen&#x27;s outlook and broader foreign-exchange market developments. Katayama said afterward that Japan would take &quot;bold action&quot; against excessive, one-sided currency moves and reaffirmed the two countries&#x27; August commitment not to rule out joint intervention if FX moves diverge from fundamentals. The talks come amid continued yen weakness, with both sides signaling close coordination and vigilance over volatility in currency markets.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Exclusive | Wealthfront Aims to Make a Popular Tax-Saving Trade More Mainstream</div>
+        <div class="art-sum">Wealthfront is piloting a long/short direct-indexing strategy aimed at making tax-advantaged stock-trading accessible to a broader set of investors, requiring a $500,000 account minimum and charging roughly 63 basis points in all-in fees, well below the $10 million minimums and 300-plus basis points that traditional firms like Schwab and Fidelity typically charge for similar strategies. The product, revealed in a December 4, 2026 Wall Street Journal exclusive, targets the roughly $22 billion in assets Wealthfront already holds from young tech workers with concentrated stock positions, part of a long/short strategy market that has grown from about $1 billion to roughly $200 billion over five years. The offering is currently in a pilot phase with a waiting list, with a fuller rollout expected sometime in 2027; Wealthfront&#x27;s stock (WLTH) rose 10.36% after-hours following the news, recovering from a 7.63% decline during the regular session.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">BHP, Lundin Approve $8.7 Billion Copper Project in Argentina</div>
+        <div class="art-sum">BHP and Lundin Mining approved the $8.7 billion first stage of the Vicuña copper-gold project in Argentina on December 3, 2026, with each partner covering $4.35 billion of the capital cost through their 50/50 joint venture, Vicuña Corp. Stage 1 will begin mining at the Josemaria deposit, building processing facilities and infrastructure that could later support expansion into the neighboring Filo del Sol deposit; first production is targeted for the second half of 2030. The combined deposits hold an estimated 47 million tons of copper, 97 million ounces of gold, and 1.8 billion ounces of silver, with a potential mine life exceeding 70 years, and the project secured strategic export status under Argentina&#x27;s RIGI investment incentive regime in June 2026.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Today’s CD Rates for December 2, 2026: Highest APYs Range From 4.50% to 5.10%</div>
+        <div class="art-sum">Top CD rates on December 2, 2026 ranged roughly from 4.50% to 5.10% APY, with the highest yields found at smaller online banks and credit unions rather than major national institutions. Toyota Financial Savings Bank was advertising 5.10% APY on a 60-month CD, while 1-year CDs topped out around 4.85% APY at lenders like Merrick Bank and NASA Federal Credit Union. By contrast, the largest U.S. banks (Chase, Bank of America, Citibank) were advertising CD APYs as high as only about 4.70% on the same date. Minimum deposits for the top rates varied, with some credit union offers requiring as little as $500.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Mortgage Rates Today, December 1, 2026: 30-Year Rates Rise to 7.27%</div>
+        <div class="art-sum">The average rate on a 30-year fixed-rate mortgage climbed to about 7.27%-7.28% on December 1, 2026, according to daily rate trackers, even as Freddie Mac&#x27;s weekly survey had put the benchmark 30-year rate at 7.21% for the week ending November 25 (down 7 basis points from the prior week&#x27;s 7.28%, but up from roughly 6.19% a year earlier). The uptick coincided with the 10-year Treasury yield rising to about 5.006% from 4.936%, which analysts said put upward pressure on lender quotes even though the lower weekly average hadn&#x27;t yet caught up. Rates stayed elevated through early December, with Freddie Mac&#x27;s survey holding at 7.21% on December 3 and other trackers (Zillow, Forbes) putting the 30-year rate between 7.26% and 7.31% that week, as the Mortgage Bankers Association forecast rates averaging around 7.3% for the rest of 2026.</div>
+      </article>
+    </div>
+    <aside class="sidebar"><div class="sidebar-sticky">
+      <div class="side-h">In this issue · 22 stories</div>
+      <div class="toc"><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">1</span><span class="toc-t">DoorDash Says Customer Data Exposed by AI-Enabled Cyberattack</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">2</span><span class="toc-t">Exclusive | OpenAI Trails Internal Targets in Year-End Push to Increase Revenue</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">3</span><span class="toc-t">She Brought Meta and Trump Together—Just in Time for the Democratic Onslaught</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">4</span><span class="toc-t">DeepSeek Could Limit Its Most Powerful Models, Citing Cyberattacks</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">5</span><span class="toc-t">This Biotech Used AI to Make a New Pain Drug—and Its CEO Decided to Try It</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">6</span><span class="toc-t">Far Behind in the Space Race, Europe Just Boosted Its Rocket Production</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">7</span><span class="toc-t">NSA, Tech Giants Urge Immediate Action Over Encryption Threat</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">8</span><span class="toc-t">Mistral Targets Automotive Sector With New AI Crash-Prediction Model</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">9</span><span class="toc-t">Chip Maker STMicroelectronics to Buy Photonics Specialist PICadvanced to Meet AI Demand</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">10</span><span class="toc-t">Blockbuster IPOs Threaten to Flood the Market With Stock</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">11</span><span class="toc-t">U.S. Treasury, European Bond Yields Extend Falls After Payrolls Miss</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">12</span><span class="toc-t">Freedom Holding Charged With Defrauding Investors Through Brokerage Firm</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">13</span><span class="toc-t">European Markets Open Mixed, FTSE 100 Continues Record Run</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">14</span><span class="toc-t">European Stock Indexes All Higher as AI Stocks Rally</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">15</span><span class="toc-t">Asia Stocks Get Tech Boost But Gains Look Fragile</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">16</span><span class="toc-t">It’s Prime Time for Charity Scams. Here’s How to Spot Them.</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">17</span><span class="toc-t">We Asked Six 80-Year-Olds About the Surprising Highs and Lows of Old Age</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">18</span><span class="toc-t">Treasury’s Bessent, Japan Finance Minister Katayama Discuss Yen Outlook</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">19</span><span class="toc-t">Exclusive | Wealthfront Aims to Make a Popular Tax-Saving Trade More Mainstream</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">20</span><span class="toc-t">BHP, Lundin Approve $8.7 Billion Copper Project in Argentina</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">21</span><span class="toc-t">Today’s CD Rates for December 2, 2026: Highest APYs Range From 4.50% to 5.10%</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">22</span><span class="toc-t">Mortgage Rates Today, December 1, 2026: 30-Year Rates Rise to 7.27%</span></div></div>
+      <div class="side-h side-threads-h">Recurring threads</div>
+<div class="thread-row"><span class="thread-name">AI boom</span><span class="thread-days">137 days</span></div><div class="thread-row"><span class="thread-name">Chips</span><span class="thread-days">119 days</span></div><div class="thread-row"><span class="thread-name">IPOs &amp; listings</span><span class="thread-days">89 days</span></div><div class="thread-row"><span class="thread-name">Fed &amp; rates</span><span class="thread-days">85 days</span></div><div class="thread-row"><span class="thread-name">Deals &amp; M&amp;A</span><span class="thread-days">60 days</span></div><div class="thread-row"><span class="thread-name">Crypto</span><span class="thread-days">53 days</span></div>
+    </div></aside>
+  </div>
+  <div class="issue-foot">
+    <span><a class="older" href="digest-2026-12-03.html">← Older · December 3, 2026 · Flock Safety Lays Off 28% of Its Staff</a></span>
+    <a class="home" href="index.html">Back to The Archive</a>
+  </div>
+</div>
+<script>(function(){var tabs=document.querySelectorAll('.tab'),arts=document.querySelectorAll('.article');tabs.forEach(function(t){t.addEventListener('click',function(){var k=t.dataset.key;tabs.forEach(function(x){x.classList.toggle('on',x===t)});arts.forEach(function(a){a.style.display=(k==='all'||a.dataset.cat===k)?'':'none'})})})})();</script>
+
+</body>
+</html>
