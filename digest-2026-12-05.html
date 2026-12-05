@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Deep Digest — December 5, 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <style>
+  :root { --paper:#f6f1e6; --outer:#e5e1d6; --panel:#efe8d8; --ink:#1c1a15;
+          --body:#413d33; --mut:#5a554a; --mut2:#7c7568; --faint:#a49b86;
+          --rule:#d8cfbd; --rule2:#d3c9b4; --brown:#8a5a2b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--outer); color:var(--ink);
+         font-family:'Newsreader',Georgia,'Times New Roman',serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  ::selection { background:#e9d9bf; }
+  .sans { font-family:system-ui,-apple-system,'Segoe UI',sans-serif; }
+  .paper { max-width:1000px; margin:0 auto; background:var(--paper); min-height:100vh;
+           box-shadow:0 0 40px rgba(0,0,0,.12); }
+
+  /* masthead */
+  .mast { padding:26px 44px 20px; text-align:center; border-bottom:2px solid var(--ink); }
+  .mast-top { display:flex; justify-content:space-between; align-items:center;
+              font:500 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--brown); }
+  .mast-title { font-weight:600; font-size:56px; letter-spacing:-.01em; margin:14px 0 9px; }
+  .mast-sub { font:400 12px/1.5 system-ui,sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--mut); }
+
+  /* nav / search bar */
+  .navbar { display:flex; align-items:center; justify-content:space-between; padding:11px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); gap:12px; flex-wrap:wrap; }
+  .navtabs { display:flex; gap:22px; font:500 12px/1 system-ui,sans-serif; }
+  .navtabs span { color:var(--mut2); }
+  .navtabs .on { color:var(--ink); border-bottom:2px solid var(--ink); padding-bottom:3px; }
+  .searchbox { display:flex; align-items:center; gap:8px; border:1px solid #c9bfa8; border-radius:2px;
+               padding:6px 11px; background:var(--paper); font:400 12px system-ui,sans-serif; color:#8a8375;
+               min-width:210px; }
+  .searchbox input { border:0; background:transparent; font:inherit; color:var(--ink); width:100%; outline:none; }
+
+  /* lead + also-inside */
+  .lead-grid { display:grid; grid-template-columns:1.55fr 1fr; }
+  .lead { padding:30px 38px 32px; border-right:1px solid var(--rule); }
+  .kicker { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--brown); margin-bottom:12px; }
+  .lead-title { font-weight:700; font-size:40px; line-height:1.04; letter-spacing:-.015em; margin-bottom:14px; }
+  .lead-sum { font-size:17px; line-height:1.5; color:var(--body); }
+  .lead-btn { display:inline-flex; gap:8px; margin-top:18px; font:600 10px/1 system-ui,sans-serif;
+              letter-spacing:.1em; text-transform:uppercase; padding:9px 13px; background:var(--ink); color:var(--paper); }
+  .lead-btn:hover { text-decoration:none; opacity:.92; }
+  .also { padding:28px 32px; }
+  .also-h { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--mut); margin-bottom:14px; }
+  .also-item { border-top:1px solid var(--rule); padding-top:11px; margin-bottom:13px; display:block; }
+  .also-cat { font:600 9px/1 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+  .also-title { font-size:17px; line-height:1.2; font-weight:600; margin-top:3px; }
+
+  /* archive calendar */
+  .archive { padding:24px 44px 18px; border-top:2px solid var(--ink); background:var(--panel); }
+  .archive + .archive { border-top:1px solid var(--rule); }
+  .archive-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; }
+  .archive-title { font-weight:600; font-size:23px; }
+  .archive-meta { font:400 11px system-ui,sans-serif; color:var(--mut2); letter-spacing:.04em; }
+  .weekhead { display:grid; grid-template-columns:repeat(7,1fr); gap:2px 8px; text-align:center;
+              font:600 10px/1 system-ui,sans-serif; letter-spacing:.1em; text-transform:uppercase;
+              color:var(--faint); margin-bottom:7px; }
+  .caldays { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+  .cell { min-height:60px; padding-top:5px; }
+  .cell .cnum { font-size:14px; }
+  .cell .chead { font:500 10.5px/1.2 system-ui,sans-serif; color:#4a4638; margin-top:3px; }
+  .cell.blank { border-top:1px solid var(--rule2); color:#c3b9a3; }
+  .cell.has { border-top:1.5px solid var(--ink); }
+  .cell.has .cnum { font-weight:600; }
+  .cell.lead { border-top:2.5px solid var(--brown); background:var(--paper); }
+  .cell.lead .cnum { font-weight:700; color:var(--brown); }
+  .cell.lead .chead { color:var(--ink); font-weight:600; }
+  .cell a { display:block; }
+  .cell a:hover { text-decoration:none; }
+  .cell a:hover .chead { text-decoration:underline; }
+
+  /* recurring threads (landing) */
+  .threads { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:16px 0 6px;
+             border-top:1px solid var(--rule); margin-top:12px; }
+  .threads-label { font:600 10px/1 system-ui,sans-serif; letter-spacing:.12em; text-transform:uppercase;
+                   color:var(--mut2); margin-right:4px; }
+  .thread { font-style:italic; font-size:15px; border-bottom:1px solid var(--brown); }
+
+  /* issue page */
+  .crumb { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+           border-bottom:1px solid var(--rule); font:500 11px/1 system-ui,sans-serif;
+           letter-spacing:.04em; color:var(--mut2); gap:10px; }
+  .crumb a { color:var(--brown); }
+  .crumb .mid { letter-spacing:.16em; text-transform:uppercase; }
+  .issue-mast { padding:34px 44px 22px; text-align:center; border-bottom:2px solid var(--ink); }
+  .issue-kicker { font:500 11px/1 system-ui,sans-serif; letter-spacing:.22em; text-transform:uppercase;
+                  color:var(--brown); margin-bottom:14px; }
+  .issue-date { font-weight:700; font-size:60px; line-height:.98; letter-spacing:-.02em; }
+  .issue-sub { font-style:italic; font-size:18px; color:var(--mut); margin-top:12px; }
+  .tabbar { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); position:sticky; top:0; z-index:5;
+            gap:12px; flex-wrap:wrap; }
+  .tabs { display:flex; gap:8px; font:500 12px/1 system-ui,sans-serif; }
+  .tab { cursor:pointer; padding:6px 12px; border-radius:2px; border:1px solid #c9bfa8; background:transparent; color:var(--ink); }
+  .tab.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .issue-grid { display:grid; grid-template-columns:1.7fr 1fr; }
+  .articles { padding:30px 38px 34px; border-right:1px solid var(--rule); }
+  .article { padding:0 0 22px; margin-bottom:22px; border-bottom:1px solid var(--rule); }
+  .article:last-child { border-bottom:0; margin-bottom:0; }
+  .art-cat { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; margin-bottom:8px; }
+  .art-title { font-weight:700; font-size:25px; line-height:1.1; margin-bottom:9px; }
+  .art-title a:hover { text-decoration:underline; }
+  .art-sum { font-size:15.5px; line-height:1.56; color:var(--body); }
+  .art-kicker { font-style:italic; color:var(--mut); }
+  .sidebar { padding:30px; background:var(--panel); }
+  .sidebar-sticky { position:sticky; top:72px; }
+  .side-h { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase;
+            color:var(--mut2); margin-bottom:14px; }
+  .toc { display:flex; flex-direction:column; gap:9px; margin-bottom:26px; }
+  .toc-item { display:flex; gap:9px; align-items:baseline; border-bottom:1px solid var(--rule2); padding-bottom:8px; }
+  .toc-n { font:600 10px system-ui,sans-serif; width:14px; flex:none; }
+  .toc-t { font-size:14px; line-height:1.25; color:var(--body); flex:1; }
+  .side-threads-h { padding-top:20px; border-top:2px solid var(--ink); }
+  .thread-row { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:11px; }
+  .thread-name { font-style:italic; font-size:16px; border-bottom:1px solid var(--brown); }
+  .thread-days { font:400 11px system-ui,sans-serif; color:var(--faint); }
+  .issue-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:20px 44px;
+                border-top:2px solid var(--ink); background:var(--panel); font:500 12px/1.4 system-ui,sans-serif; }
+  .issue-foot .older { color:var(--brown); }
+  .issue-foot .home { color:var(--faint); }
+
+  @media (max-width:760px) {
+    .mast, .archive { padding-left:20px; padding-right:20px; }
+    .navbar, .crumb, .tabbar, .issue-mast, .issue-foot { padding-left:20px; padding-right:20px; }
+    .mast-title { font-size:38px; } .issue-date { font-size:40px; }
+    .lead-grid, .issue-grid { grid-template-columns:1fr; }
+    .lead, .articles { border-right:0; border-bottom:1px solid var(--rule); }
+    .cell .chead { display:none; } .cell { min-height:44px; }
+    .searchbox { min-width:0; width:100%; }
+  }
+</style>
+</head>
+<body>
+<div class="paper">
+  <div class="crumb">
+    <a href="index.html">← The Archive</a>
+    <span class="mid">The Deep Digest</span>
+    <span><a href="digest-2026-12-04.html">‹ Dec 4</a></span>
+  </div>
+  <header class="issue-mast">
+    <div class="issue-kicker">Saturday Issue · No. 145</div>
+    <div class="issue-date">December 5, 2026</div>
+    <div class="issue-sub">11 stories across tech, markets &amp; finance — a 6-minute read.</div>
+  </header>
+  <div class="tabbar"><div class="tabs"><span class="tab on" data-key="all">All · 11</span><span class="tab" data-key="tech">Tech · 3</span><span class="tab" data-key="markets">Markets · 5</span><span class="tab" data-key="finance">Finance · 3</span></div><form class="searchbox" action="search.html" method="get" role="search"><span>⌕</span><input name="q" placeholder="Search the archive…" aria-label="Search the archive"></form></div>
+  <div class="issue-grid">
+    <div class="articles">
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Nvidia Should Not Be Too Big to Fail</div>
+        <div class="art-sum">Nvidia&#x27;s financial tentacles now reach deep enough into the AI economy that analysts and commentators are openly debating whether it has become &quot;too big to fail&quot;: more than $108 billion in data-center leases are guaranteed by the company, it holds roughly $50 billion in stakes in private AI firms plus another $63 billion in listed equities, and about eight cents of every dollar invested in the S&amp;P 500 is tied to its stock. That systemic weight was underscored in November 2026 when CEO Jensen Huang briefly resigned before Nvidia&#x27;s board reversed course, saying it had &quot;received input from senior levels of the United States government&quot; to keep him in place. Former FDIC chair Sheila Bair pushed back on the framing, arguing Nvidia isn&#x27;t &quot;too big to fail in a bank sense at all,&quot; while other investors have compared its centrality to the 2008 bank bailouts. Separately, Nvidia and Apple together now account for more than 15% of the S&amp;P 500&#x27;s total weight, an all-time record for two-stock concentration that exceeds even the dot-com bubble peak.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Exclusive | A Wave-Powered Data Center Will Soon Be Bobbing Around in the Pacific Ocean</div>
+        <div class="art-sum">Panthalassa, an Oregon-based startup backed by $250 million in funding (including from Palantir co-founder Peter Thiel), is preparing to deploy its first floating data center, dubbed &quot;Ocean-3,&quot; in the northern Pacific Ocean, with pilot testing underway ahead of planned commercial deployments in 2027. The vessel is a 52-meter-long, 7.5-meter-wide steel structure shaped like a giant buoy that converts wave motion into electricity by pumping seawater through a pipe into a reservoir, while also using the surrounding ocean water for free cooling of onboard servers. The design allows the vessel to autonomously navigate toward higher waves to maximize power generation, and the company&#x27;s long-term goal is to operate thousands of these floating nodes to sidestep the land acquisition, permitting, and grid-interconnection bottlenecks facing conventional data centers.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Wave-Powered Buoys Aim to Move Data Centers Out to Sea</div>
+        <div class="art-sum">Panthalassa, an Oregon-based startup, raised a $250 million funding round announced December 3, 2026, at a $1.95 billion valuation, just seven months after a $140 million round led by Peter Thiel. The company&#x27;s Ocean-3 vessel, a steel buoy roughly 170 feet (52 meters) long and 25 feet (7.5 meters) wide, generates about 30kW of power by using wave motion to pump seawater into a pressurized reservoir that spins a turbine, powering onboard GPUs for AI inference while using seawater for cooling and satellite links for connectivity. The unanchored, autonomous vessel is undergoing open-sea testing in the Pacific, with Panthalassa targeting a commercial version called Ocean-4 (producing 200kW) for launch in 2027, aiming eventually to deploy thousands of these floating nodes.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">NYSE and Nasdaq Are About to Open Overnight. It’s Only the Beginning.</div>
+        <div class="art-sum">Five U.S. exchanges—Nasdaq, NYSE Arca, Cboe&#x27;s EDGX, MEMX, and 24X National Exchange—are launching 23-hour-a-day trading sessions starting Sunday, December 6, 2026, with overnight trading running from 9 p.m. to 4 a.m. Eastern, five days a week (trading pauses for one hour around 8 p.m.). The SEC approved Nasdaq&#x27;s 23/5 proposal on April 10, 2026, with NYSE Arca filing its own rule change on May 12, 2026, and both exchanges will apply price-limit bands capping orders at 20% away from a reference price during the overnight session. The move is aimed largely at capturing growing overnight retail demand for U.S. stocks from Asian investors, though the NYSE&#x27;s physical trading floor itself is not extending its hours.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">How Well Did You Follow the Stock Market This Year? Take Our Quiz</div>
+        <div class="art-sum">This is a WSJ interactive reader quiz, not a reported news story, so there is nothing for other outlets to independently cover or confirm — the &quot;facts&quot; that turned up in search were AI-generated quiz-prep summaries, not verifiable reporting from Reuters/AP/Bloomberg/CNBC on this specific piece.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">U.S. Stocks Slide as OpenAI Revenue, Nvidia Controversy Weigh</div>
+        <div class="art-sum">The Nasdaq Composite fell more than 2% on Friday, December 4, 2026, as Nvidia shares dropped as much as 9.3% intraday to around $136.51, their steepest slide since November 20, dragging chipmakers Intel and AMD down roughly 6% and 9% respectively. The selloff was driven by two separate worries: OpenAI&#x27;s annualized revenue reportedly stalled near $50 billion, about 20% below its internal fourth-quarter target amid a weak reception for its newest model, and Nvidia disclosed a delay in filing its quarterly 10-Q tied to an independent board investigation into CEO Jensen Huang following a Senate hearing on export controls and China-related chip concerns. The combined news reignited investor doubts about near-term returns on massive AI infrastructure spending, hitting chip and &quot;neocloud&quot; stocks broadly across the session.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Asian Markets Turn Lower as Crypto Crash Revives AI Fears</div>
+        <div class="art-sum">Bitcoin tumbled below $52,000 on December 4, 2026, extending an overnight plunge of roughly 9-10% to hit its lowest level in nearly two years, after the US National Security Agency and a coalition of tech firms warned that advances in AI and quantum computing could eventually crack the cryptography underpinning cryptocurrencies. The crypto rout spilled into Asian equities, with South Korea&#x27;s Kospi closing down about 5%, Japan&#x27;s Nikkei 225 falling roughly 2-2.7%, and Hong Kong&#x27;s Hang Seng and China&#x27;s Shanghai Composite also declining. The selloff was compounded by renewed doubts about AI profitability after reports that OpenAI&#x27;s annualized revenue of around $50 billion was running about 20% below its internal fourth-quarter target, which also hit Nasdaq futures and chip stocks like Nvidia and AMD.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Job Market Stalled in November, With U.S. Losing 6,000 Jobs</div>
+        <div class="art-sum">The U.S. economy lost 6,000 jobs in November, defying economists&#x27; forecasts of roughly 90,000 added, according to the Bureau of Labor Statistics data released December 4, 2026. Despite the payroll decline, the unemployment rate edged down to 4.0% from 4.1% in October, its lowest level since January 2025, because labor-force participation also shrank. Health care added 17,000 jobs and manufacturing added 13,000, while retail, transportation and financial activities shed workers. Economists noted the report&#x27;s unusual combination — falling unemployment alongside a payroll loss — suggesting the &quot;breakeven&quot; job growth needed to keep unemployment steady is now close to zero.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Millions of Parents Aren’t Claiming Their Kids’ Trump Accounts—and a Free $1,000</div>
+        <div class="art-sum">Nearly 70 million American children under 18 have been automatically enrolled in a government &quot;Trump Account,&quot; created under the One Big Beautiful Bill, but more than 90% of those accounts remain unclaimed because parents must actively activate them through the official Trump Accounts mobile app before the $1,000 federal seed deposit is released; the one-time $1,000 contribution applies to U.S. citizens born between January 1, 2025, and December 31, 2028, with automatic enrollment completed around October 1, 2026. No federal deadline to claim the money has been identified by the IRS or Treasury so far, but until a parent or legal guardian completes the claim process, the funds sit inactive and the family cannot manage or add further investments. Separately, tech billionaire Michael Dell and his wife donated $6.25 billion through their foundation to deposit $250 into roughly 25 million accounts for children born 2016-2024 in lower-income ZIP codes.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Live Q&amp;A: Ask Us Your Biggest Questions About Aging and Eldercare in America</div>
+        <div class="art-sum">This headline refers to a WSJ-hosted reader Q&amp;A event (part of its &quot;The Economics of Growing Old&quot; series, with contributions from reporters including Clare Ansberry, scheduled for Dec. 8, 2026) rather than a reportable news story — it&#x27;s WSJ&#x27;s own editorial event, not something independently covered by other outlets with verifiable facts. No other outlet reported on this specific Q&amp;A session.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">The Importance of Buffett’s Philosophy</div>
+        <div class="art-sum">Warren Buffett, the longtime Berkshire Hathaway chairman and CEO, died on Tuesday, December 1, 2026, at age 96, with Berkshire Hathaway saying he &quot;passed away peacefully&quot;; no cause of death was given. Buffett had stepped down as CEO at the end of 2025, handing the role to his longtime deputy Greg Abel while remaining chairman emeritus. Over six decades he transformed Berkshire from a failing New England textile mill, which he took control of in 1965, into a sprawling conglomerate spanning insurance, energy, rail, and retail. His investing philosophy — buying &quot;wonderful companies at fair prices,&quot; favoring long-term holding periods, and prizing management integrity over short-term market timing — is widely credited with shaping modern value investing and is central to the wave of retrospectives published in the days since his death.</div>
+      </article>
+    </div>
+    <aside class="sidebar"><div class="sidebar-sticky">
+      <div class="side-h">In this issue · 11 stories</div>
+      <div class="toc"><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">1</span><span class="toc-t">Nvidia Should Not Be Too Big to Fail</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">2</span><span class="toc-t">Exclusive | A Wave-Powered Data Center Will Soon Be Bobbing Around in the Pacific Ocean</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">3</span><span class="toc-t">Wave-Powered Buoys Aim to Move Data Centers Out to Sea</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">4</span><span class="toc-t">NYSE and Nasdaq Are About to Open Overnight. It’s Only the Beginning.</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">5</span><span class="toc-t">How Well Did You Follow the Stock Market This Year? Take Our Quiz</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">6</span><span class="toc-t">U.S. Stocks Slide as OpenAI Revenue, Nvidia Controversy Weigh</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">7</span><span class="toc-t">Asian Markets Turn Lower as Crypto Crash Revives AI Fears</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">8</span><span class="toc-t">Job Market Stalled in November, With U.S. Losing 6,000 Jobs</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">9</span><span class="toc-t">Millions of Parents Aren’t Claiming Their Kids’ Trump Accounts—and a Free $1,000</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">10</span><span class="toc-t">Live Q&amp;A: Ask Us Your Biggest Questions About Aging and Eldercare in America</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">11</span><span class="toc-t">The Importance of Buffett’s Philosophy</span></div></div>
+      <div class="side-h side-threads-h">Recurring threads</div>
+<div class="thread-row"><span class="thread-name">AI boom</span><span class="thread-days">138 days</span></div><div class="thread-row"><span class="thread-name">Chips</span><span class="thread-days">120 days</span></div><div class="thread-row"><span class="thread-name">Deals &amp; M&amp;A</span><span class="thread-days">61 days</span></div><div class="thread-row"><span class="thread-name">Crypto</span><span class="thread-days">54 days</span></div>
+    </div></aside>
+  </div>
+  <div class="issue-foot">
+    <span><a class="older" href="digest-2026-12-04.html">← Older · December 4, 2026 · DoorDash Says Customer Data Exposed by AI-Enabled Cyberattack</a></span>
+    <a class="home" href="index.html">Back to The Archive</a>
+  </div>
+</div>
+<script>(function(){var tabs=document.querySelectorAll('.tab'),arts=document.querySelectorAll('.article');tabs.forEach(function(t){t.addEventListener('click',function(){var k=t.dataset.key;tabs.forEach(function(x){x.classList.toggle('on',x===t)});arts.forEach(function(a){a.style.display=(k==='all'||a.dataset.cat===k)?'':'none'})})})})();</script>
+
+</body>
+</html>
