@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Deep Digest — December 7, 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <style>
+  :root { --paper:#f6f1e6; --outer:#e5e1d6; --panel:#efe8d8; --ink:#1c1a15;
+          --body:#413d33; --mut:#5a554a; --mut2:#7c7568; --faint:#a49b86;
+          --rule:#d8cfbd; --rule2:#d3c9b4; --brown:#8a5a2b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--outer); color:var(--ink);
+         font-family:'Newsreader',Georgia,'Times New Roman',serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  ::selection { background:#e9d9bf; }
+  .sans { font-family:system-ui,-apple-system,'Segoe UI',sans-serif; }
+  .paper { max-width:1000px; margin:0 auto; background:var(--paper); min-height:100vh;
+           box-shadow:0 0 40px rgba(0,0,0,.12); }
+
+  /* masthead */
+  .mast { padding:26px 44px 20px; text-align:center; border-bottom:2px solid var(--ink); }
+  .mast-top { display:flex; justify-content:space-between; align-items:center;
+              font:500 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--brown); }
+  .mast-title { font-weight:600; font-size:56px; letter-spacing:-.01em; margin:14px 0 9px; }
+  .mast-sub { font:400 12px/1.5 system-ui,sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--mut); }
+
+  /* nav / search bar */
+  .navbar { display:flex; align-items:center; justify-content:space-between; padding:11px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); gap:12px; flex-wrap:wrap; }
+  .navtabs { display:flex; gap:22px; font:500 12px/1 system-ui,sans-serif; }
+  .navtabs span { color:var(--mut2); }
+  .navtabs .on { color:var(--ink); border-bottom:2px solid var(--ink); padding-bottom:3px; }
+  .searchbox { display:flex; align-items:center; gap:8px; border:1px solid #c9bfa8; border-radius:2px;
+               padding:6px 11px; background:var(--paper); font:400 12px system-ui,sans-serif; color:#8a8375;
+               min-width:210px; }
+  .searchbox input { border:0; background:transparent; font:inherit; color:var(--ink); width:100%; outline:none; }
+
+  /* lead + also-inside */
+  .lead-grid { display:grid; grid-template-columns:1.55fr 1fr; }
+  .lead { padding:30px 38px 32px; border-right:1px solid var(--rule); }
+  .kicker { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--brown); margin-bottom:12px; }
+  .lead-title { font-weight:700; font-size:40px; line-height:1.04; letter-spacing:-.015em; margin-bottom:14px; }
+  .lead-sum { font-size:17px; line-height:1.5; color:var(--body); }
+  .lead-btn { display:inline-flex; gap:8px; margin-top:18px; font:600 10px/1 system-ui,sans-serif;
+              letter-spacing:.1em; text-transform:uppercase; padding:9px 13px; background:var(--ink); color:var(--paper); }
+  .lead-btn:hover { text-decoration:none; opacity:.92; }
+  .also { padding:28px 32px; }
+  .also-h { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--mut); margin-bottom:14px; }
+  .also-item { border-top:1px solid var(--rule); padding-top:11px; margin-bottom:13px; display:block; }
+  .also-cat { font:600 9px/1 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+  .also-title { font-size:17px; line-height:1.2; font-weight:600; margin-top:3px; }
+
+  /* archive calendar */
+  .archive { padding:24px 44px 18px; border-top:2px solid var(--ink); background:var(--panel); }
+  .archive + .archive { border-top:1px solid var(--rule); }
+  .archive-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; }
+  .archive-title { font-weight:600; font-size:23px; }
+  .archive-meta { font:400 11px system-ui,sans-serif; color:var(--mut2); letter-spacing:.04em; }
+  .weekhead { display:grid; grid-template-columns:repeat(7,1fr); gap:2px 8px; text-align:center;
+              font:600 10px/1 system-ui,sans-serif; letter-spacing:.1em; text-transform:uppercase;
+              color:var(--faint); margin-bottom:7px; }
+  .caldays { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+  .cell { min-height:60px; padding-top:5px; }
+  .cell .cnum { font-size:14px; }
+  .cell .chead { font:500 10.5px/1.2 system-ui,sans-serif; color:#4a4638; margin-top:3px; }
+  .cell.blank { border-top:1px solid var(--rule2); color:#c3b9a3; }
+  .cell.has { border-top:1.5px solid var(--ink); }
+  .cell.has .cnum { font-weight:600; }
+  .cell.lead { border-top:2.5px solid var(--brown); background:var(--paper); }
+  .cell.lead .cnum { font-weight:700; color:var(--brown); }
+  .cell.lead .chead { color:var(--ink); font-weight:600; }
+  .cell a { display:block; }
+  .cell a:hover { text-decoration:none; }
+  .cell a:hover .chead { text-decoration:underline; }
+
+  /* recurring threads (landing) */
+  .threads { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:16px 0 6px;
+             border-top:1px solid var(--rule); margin-top:12px; }
+  .threads-label { font:600 10px/1 system-ui,sans-serif; letter-spacing:.12em; text-transform:uppercase;
+                   color:var(--mut2); margin-right:4px; }
+  .thread { font-style:italic; font-size:15px; border-bottom:1px solid var(--brown); }
+
+  /* issue page */
+  .crumb { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+           border-bottom:1px solid var(--rule); font:500 11px/1 system-ui,sans-serif;
+           letter-spacing:.04em; color:var(--mut2); gap:10px; }
+  .crumb a { color:var(--brown); }
+  .crumb .mid { letter-spacing:.16em; text-transform:uppercase; }
+  .issue-mast { padding:34px 44px 22px; text-align:center; border-bottom:2px solid var(--ink); }
+  .issue-kicker { font:500 11px/1 system-ui,sans-serif; letter-spacing:.22em; text-transform:uppercase;
+                  color:var(--brown); margin-bottom:14px; }
+  .issue-date { font-weight:700; font-size:60px; line-height:.98; letter-spacing:-.02em; }
+  .issue-sub { font-style:italic; font-size:18px; color:var(--mut); margin-top:12px; }
+  .tabbar { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); position:sticky; top:0; z-index:5;
+            gap:12px; flex-wrap:wrap; }
+  .tabs { display:flex; gap:8px; font:500 12px/1 system-ui,sans-serif; }
+  .tab { cursor:pointer; padding:6px 12px; border-radius:2px; border:1px solid #c9bfa8; background:transparent; color:var(--ink); }
+  .tab.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .issue-grid { display:grid; grid-template-columns:1.7fr 1fr; }
+  .articles { padding:30px 38px 34px; border-right:1px solid var(--rule); }
+  .article { padding:0 0 22px; margin-bottom:22px; border-bottom:1px solid var(--rule); }
+  .article:last-child { border-bottom:0; margin-bottom:0; }
+  .art-cat { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; margin-bottom:8px; }
+  .art-title { font-weight:700; font-size:25px; line-height:1.1; margin-bottom:9px; }
+  .art-title a:hover { text-decoration:underline; }
+  .art-sum { font-size:15.5px; line-height:1.56; color:var(--body); }
+  .art-kicker { font-style:italic; color:var(--mut); }
+  .sidebar { padding:30px; background:var(--panel); }
+  .sidebar-sticky { position:sticky; top:72px; }
+  .side-h { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase;
+            color:var(--mut2); margin-bottom:14px; }
+  .toc { display:flex; flex-direction:column; gap:9px; margin-bottom:26px; }
+  .toc-item { display:flex; gap:9px; align-items:baseline; border-bottom:1px solid var(--rule2); padding-bottom:8px; }
+  .toc-n { font:600 10px system-ui,sans-serif; width:14px; flex:none; }
+  .toc-t { font-size:14px; line-height:1.25; color:var(--body); flex:1; }
+  .side-threads-h { padding-top:20px; border-top:2px solid var(--ink); }
+  .thread-row { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:11px; }
+  .thread-name { font-style:italic; font-size:16px; border-bottom:1px solid var(--brown); }
+  .thread-days { font:400 11px system-ui,sans-serif; color:var(--faint); }
+  .issue-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:20px 44px;
+                border-top:2px solid var(--ink); background:var(--panel); font:500 12px/1.4 system-ui,sans-serif; }
+  .issue-foot .older { color:var(--brown); }
+  .issue-foot .home { color:var(--faint); }
+
+  @media (max-width:760px) {
+    .mast, .archive { padding-left:20px; padding-right:20px; }
+    .navbar, .crumb, .tabbar, .issue-mast, .issue-foot { padding-left:20px; padding-right:20px; }
+    .mast-title { font-size:38px; } .issue-date { font-size:40px; }
+    .lead-grid, .issue-grid { grid-template-columns:1fr; }
+    .lead, .articles { border-right:0; border-bottom:1px solid var(--rule); }
+    .cell .chead { display:none; } .cell { min-height:44px; }
+    .searchbox { min-width:0; width:100%; }
+  }
+</style>
+</head>
+<body>
+<div class="paper">
+  <div class="crumb">
+    <a href="index.html">← The Archive</a>
+    <span class="mid">The Deep Digest</span>
+    <span><a href="digest-2026-12-06.html">‹ Dec 6</a></span>
+  </div>
+  <header class="issue-mast">
+    <div class="issue-kicker">Monday Issue · No. 147</div>
+    <div class="issue-date">December 7, 2026</div>
+    <div class="issue-sub">16 stories across tech, markets &amp; finance — a 10-minute read.</div>
+  </header>
+  <div class="tabbar"><div class="tabs"><span class="tab on" data-key="all">All · 16</span><span class="tab" data-key="tech">Tech · 5</span><span class="tab" data-key="markets">Markets · 9</span><span class="tab" data-key="finance">Finance · 2</span></div><form class="searchbox" action="search.html" method="get" role="search"><span>⌕</span><input name="q" placeholder="Search the archive…" aria-label="Search the archive"></form></div>
+  <div class="issue-grid">
+    <div class="articles">
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Accenture Dismisses Americas CEO John Walsh Over Employee Relationship</div>
+        <div class="art-sum">Accenture terminated John Walsh as CEO of its Americas business effective December 6, 2026, after an independent review by outside counsel found he had violated company policy by failing to disclose a personal relationship with an employee. Because he was fired for cause, Walsh forfeits severance and his outstanding equity awards, and Accenture said the move is unrelated to business operations, client engagements, or financial performance. Manish Sharma, Accenture&#x27;s chief strategy and reinvention services officer—who previously led the Americas region in fiscal 2024 and 2025—has immediately taken over the role in addition to his existing duties. Walsh, a 1986 Accenture hire, had only become Americas CEO in September 2025; the region generated $36.55 billion in revenue in the fiscal year ended August 31, roughly half of Accenture&#x27;s global total.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Senate Democratic Leader Chuck Schumer Won’t Run in 2028</div>
+        <div class="art-sum">Senate Democratic leader Chuck Schumer, 76, announced on Saturday, December 6, 2026, in an interview with The New York Times that he will not seek reelection in 2028, ending a congressional career that began in the House in 1981 and has included serving New York in the Senate since 1999. He will complete his current term, which runs through January 2029, after Democrats just re-elected him Senate Majority Leader following their 2026 midterm gains to a 56-seat majority. Schumer cited a chance to defeat &quot;Trumpism,&quot; a desire to hand power to &quot;the best generation of new Democratic leaders in a half century,&quot; and a personal decision with his wife, Iris, that &quot;2028 will be our time for a change.&quot; His departure sets up a 2029 leadership contest among Senate Democrats and opens a marquee New York Senate race.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Jensen Huang in the Hot Seat</div>
+        <div class="art-sum">Nvidia CEO Jensen Huang testified before the Senate Banking Committee on December 3, 2026, his second appearance before lawmakers in three days, after telling Congress on December 2 that some of Nvidia&#x27;s advanced AI chips had been diverted into China — reversing years of denials that such smuggling occurred. Huang attributed the leakage to &quot;a complicated supply chain&quot; and said he could not recall key details about Nvidia&#x27;s China dealings during a related closed-door House interview; the scrutiny is intertwined with national-security concerns over his personal relationship with Alice Huang, an executive at major Nvidia customer Megaspeed who lawmakers describe as a suspected Chinese intelligence asset. Huang was reinstated as Nvidia&#x27;s President and CEO on November 23, 2026, and faces a further closed-door classified House Intelligence Committee session on December 10; Rep. Brian Mast said the episode showed &quot;a willful blindness to national security.&quot;</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Anthropic and OpenAI Tighten Access to Research After Encryption Threat</div>
+        <div class="art-sum">Anthropic and OpenAI said on December 5, 2026 that their unreleased AI models uncovered previously unknown mathematical weaknesses in widely used internet cryptography, prompting both companies to restrict internal access to the research and accelerate their timelines for migrating to post-quantum encryption to the first half of 2027. The firms said the flaws are longstanding issues in the underlying math of current cryptographic standards, pose no immediate threat to the public, and don&#x27;t affect the post-quantum standards already set by NIST. In response to related NSA warnings, Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle issued a joint statement backing a faster government-wide move to post-quantum cryptography. Both companies are also withholding technical details and discovery timelines to limit the risk of misuse.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Tracking Your Child Lets You Keep Tabs on Your Ex Too. Should You?</div>
+        <div class="art-sum">No other mainstream outlet (Reuters, AP, Bloomberg, CNBC, etc.) appears to have covered this specific WSJ piece — it reads as a WSJ personal-tech/advice trend article about location-sharing apps (Life360, Apple Find My, Google Maps) inadvertently letting co-parents monitor each other&#x27;s whereabouts, rather than a hard-news story tied to a discrete event, and searches turned up only blogs, SEO content, and unrelated legal/lawsuit coverage of Life360 rather than independent reporting on this exact piece.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Asian Stocks Mixed as Wall Street Launches 23-Hour Trading</div>
+        <div class="art-sum">On December 6, 2026, Nasdaq, NYSE Arca, Cboe Global Markets, MEMX, and the new 24X exchange launched 23-hour-a-day stock trading during the workweek, the biggest expansion of U.S. exchange hours since the NYSE moved its opening bell to 9:30 a.m. in 1985; the system is designed to let investors react faster to news breaking outside normal U.S. market hours. U.S. stocks traded broadly lower as the new hours began, with S&amp;P 500 e-mini futures down about 0.3% and Nvidia shares sliding roughly 2% after the company said it would delay its 10-Q filing. In Asia on Monday, December 7, shares traded mixed amid continued caution over AI-related stocks: Japan&#x27;s Nikkei 225 fell 0.5% to 59,623.36, South Korea&#x27;s Kospi dropped 0.3% to 5,223.94, and Australia&#x27;s S&amp;P/ASX 200 lost 0.2%, while Hong Kong&#x27;s Hang Seng rose 0.4% and the Shanghai Composite slipped 0.5%.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Arrival of Extended U.S. Trading Lands to Much Fanfare, Little Action in Asia</div>
+        <div class="art-sum">U.S. exchanges including Nasdaq, NYSE Arca, Cboe EDGX, MEMX, and 24X launched a near round-the-clock equities trading schedule on December 6, 2026, extending sessions to roughly 23 hours a day, five days a week, running from 9 p.m. Sunday to 8 p.m. Friday New York time with a one-hour daily maintenance break. The move is aimed at capturing demand from Asian retail investors, who have been active buyers of U.S. tech stocks like Nvidia and now can trade during their own daytime hours rather than waking up overnight. Despite the fanfare, early volumes in Asia were thin on day one, with strategists such as Deutsche Bank&#x27;s Shoki Omori in Tokyo questioning whether the extended window will meaningfully change investor behavior even as it may improve liquidity. Asian exchanges in Hong Kong, Tokyo, Seoul and Singapore are reportedly considering extending their own hours in response to the U.S. move.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Stock Exchanges Will Be Open All Night. Traders Plan to Wait Until Morning.</div>
+        <div class="art-sum">Nasdaq and NYSE Arca began offering nearly round-the-clock &quot;23/5&quot; trading on Sunday, December 6, 2026, extending U.S. equities access to 23 hours a day, five days a week, with a one-hour operational pause between 8 p.m. and 9 p.m. Eastern; the overnight session runs roughly from 9 p.m. to 3:55-4 a.m., with only limit orders accepted (no market orders) during those hours. The move, driven by rising demand from overseas investors and competition from round-the-clock crypto and futures markets, had Nasdaq&#x27;s Chuck Mack noting that &quot;global investor behavior is changing&quot; as trading expectations shift to align with investors&#x27; own time zones. Despite the expanded hours, initial reports described trading volume in the first overnight sessions as notably quiet, with many traders still waiting until regular morning hours to transact.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Stock Funds Are Up 7% as the Year Nears End</div>
+        <div class="art-sum">I have sufficient concrete data from LSEG-sourced reporting to write the brief. The average U.S. stock fund gained 7.0% in 2026 through November, according to data compiled by LSEG, after a sharp pullback erased much of the year&#x27;s earlier momentum — stock funds had been up 12.6% on average through the end of August. November alone brought a 3.6% average loss for U.S. stock funds, driven largely by steep swings in AI-linked technology stocks that fell sharply before partially rebounding; international equity funds fared slightly better, losing 1.6% in November but still up 8.3% for the year. Unless December brings an unusually strong &quot;Santa Claus&quot; rally, the category will fall short of a fourth consecutive year of double-digit average gains, following returns of 12.8% in 2025, 17.4% in 2024, and 21% in 2023.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">London’s FTSE 100 Extends Gains, on Pace for Record</div>
+        <div class="art-sum">Britain&#x27;s FTSE 100 hit a fresh record on Friday, December 5, 2026, breaching 11,000 points intraday for the first time and reaching a peak of 11,021 before closing around 10,976; it had already set a prior record close of 10,924.10 on December 2, 2026. The rally has been driven by gains in defensive sectors—healthcare, consumer staples, and energy—along with banks and miners, which helped the index sidestep a global selloff in AI-linked tech shares. A slide in sterling to a 20-month low against the dollar also boosted the index, since many FTSE 100 constituents earn the bulk of their revenue overseas. By December 7, 2026, the index was trading near records again, up 0.13% at 10,990.23, supported by rising oil prices lifting energy stocks.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Lessons From My Years of Conversation With Warren Buffett</div>
+        <div class="art-sum">Warren Buffett, the billionaire investor known as the &quot;Oracle of Omaha,&quot; died December 1, 2026, at age 96, according to a statement from Berkshire Hathaway that did not disclose a cause of death; his net worth at the time was estimated at roughly $160 billion. Greg Abel had already succeeded Buffett as Berkshire&#x27;s CEO at the start of 2026 following Buffett&#x27;s planned retirement announced in 2025, and Buffett&#x27;s son Howard took over as chairman just two and a half months before Warren&#x27;s death, in September 2026. The WSJ headline referenced here accompanies a reflective piece by Journal reporters and columnists — including Jason Zweig, Karen Langley, and Crystal Herr — recounting their decades of personal access to and interviews with Buffett, published around the time of his death. Coverage elsewhere focused on his legacy as an investor and philanthropist and on the succession plan he had spent years preparing at Berkshire Hathaway.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Oil Flat; Risk-Off Tone Likely Weighing on Sentiment</div>
+        <div class="art-sum">Brent crude traded around $91.60 a barrel and WTI near $83.10 in early Monday trade on December 7, 2026, with prices essentially flat as a broader risk-off mood kept traders from building aggressive positions; this followed a third straight losing session on December 4-5 driven by rising U.S. petroleum inventories and a surprise U.S. job-loss report for November that stoked growth concerns. Those economic worries offset ongoing Middle East supply risks, including tanker attacks near the Strait of Hormuz and the UAE that had briefly pushed WTI up 4.87% to $86.41 on December 1 and Brent above $96 intraday on December 2. The IEA has forecast the global oil market will swing to a surplus in the fourth quarter, reinforcing the bearish tilt even as geopolitical tensions persist.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">The Market’s Favorite Barometer Is Wrong—and Stocks Are Still Too Expensive</div>
+        <div class="art-sum">I have enough concrete, independently-sourced facts to write the brief now. The S&amp;P 500&#x27;s forward price-to-earnings ratio — Wall Street&#x27;s most-watched &quot;cheapness&quot; gauge — has fallen from about 23x a year ago to roughly 17x today, which analysts flag as a potential &quot;low valuation trap&quot; rather than a genuine bargain, since the drop is driven mainly by analysts raising their 12-month earnings forecasts rather than falling prices: S&amp;P 500 earnings estimates have risen 38% and Nasdaq 100 estimates 57% over the period as of early December 2026. Those sharply higher earnings projections are tied to an AI-infrastructure capital-spending boom that is lifting chipmakers&#x27; and cloud providers&#x27; near-term profits, but trailing (backward-looking) multiples remain far more stretched — tech&#x27;s trailing P/E sat near 38x and the cyclically-adjusted (Shiller CAPE) ratio near 73x as of September 2026 — suggesting the market is still pricing in profitability levels that may not hold once the AI buildout cycle cools. Analysts caution that unless AI durably reshapes corporate profit margins, U.S. equities remain expensive by most longer-horizon measures even though the forward P/E makes them look reasonable.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Wall Street’s AI Revival Is Running on Fumes</div>
+        <div class="art-sum">The Nasdaq Composite tumbled more than 2% on Friday, December 4, 2026, in a tech-stock selloff triggered partly by a Wall Street Journal report that OpenAI is lagging its internal fourth-quarter revenue targets, with annualized revenue stalled near $50 billion since late September — roughly 20% below the company&#x27;s own projections. Nvidia shares fell nearly 8% and AMD dropped about 8% that day, erasing Wall Street&#x27;s gains for the week, as investors also weighed Nvidia CEO Jensen Huang&#x27;s scrutiny on Capitol Hill and renewed doubts about whether massive AI infrastructure spending will generate adequate returns. The selloff came just weeks after Anthropic&#x27;s IPO had briefly reignited the AI trade, underscoring how fragile the rebound from Wall Street&#x27;s worst November since 2008 has been. Strategists such as Sumitomo Mitsui Trust&#x27;s Hiroyuki Ueno expect markets to &quot;drift without direction&quot; through the rest of December amid lingering AI-profitability concerns.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Essay | Working Out the Ideal Time to Retire Ignites a Reader Debate</div>
+        <div class="art-sum">This WSJ essay appears to be a WSJ-specific &quot;reader mailbag&quot; piece (likely a follow-up to the paper&#x27;s own &quot;Ask Encore&quot; column on retirement timing) that no other outlet has independently reported on — it&#x27;s an internal reader-letters roundup rather than a news story with wire-service pickup, so there is no non-WSJ coverage to brief from.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Did Warren Buffett Say It? Take Our Quiz</div>
+        <div class="art-sum">Warren Buffett died on December 1, 2026 at age 96, with Berkshire Hathaway announcing his passing, and in the aftermath WSJ&#x27;s Personal Finance section published an interactive quiz titled &quot;Did Warren Buffett Say It?&quot; that presents readers with roughly eight quotations and asks them to identify which were genuinely Buffett&#x27;s own words versus those misattributed to him. The quiz emerged as part of broader retrospective coverage of Buffett&#x27;s six-plus decades running Berkshire Hathaway, during which he built a net worth of roughly $158 billion and became known for pithy &quot;Buffettisms&quot; about investing and frugality. Outlets including NPR, Fox Business, and Fortune covered his death and legacy, noting he stepped down as CEO in 2025, citing his age, before passing the following year.</div>
+      </article>
+    </div>
+    <aside class="sidebar"><div class="sidebar-sticky">
+      <div class="side-h">In this issue · 16 stories</div>
+      <div class="toc"><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">1</span><span class="toc-t">Accenture Dismisses Americas CEO John Walsh Over Employee Relationship</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">2</span><span class="toc-t">Senate Democratic Leader Chuck Schumer Won’t Run in 2028</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">3</span><span class="toc-t">Jensen Huang in the Hot Seat</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">4</span><span class="toc-t">Anthropic and OpenAI Tighten Access to Research After Encryption Threat</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">5</span><span class="toc-t">Tracking Your Child Lets You Keep Tabs on Your Ex Too. Should You?</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">6</span><span class="toc-t">Asian Stocks Mixed as Wall Street Launches 23-Hour Trading</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">7</span><span class="toc-t">Arrival of Extended U.S. Trading Lands to Much Fanfare, Little Action in Asia</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">8</span><span class="toc-t">Stock Exchanges Will Be Open All Night. Traders Plan to Wait Until Morning.</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">9</span><span class="toc-t">Stock Funds Are Up 7% as the Year Nears End</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">10</span><span class="toc-t">London’s FTSE 100 Extends Gains, on Pace for Record</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">11</span><span class="toc-t">Lessons From My Years of Conversation With Warren Buffett</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">12</span><span class="toc-t">Oil Flat; Risk-Off Tone Likely Weighing on Sentiment</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">13</span><span class="toc-t">The Market’s Favorite Barometer Is Wrong—and Stocks Are Still Too Expensive</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">14</span><span class="toc-t">Wall Street’s AI Revival Is Running on Fumes</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">15</span><span class="toc-t">Essay | Working Out the Ideal Time to Retire Ignites a Reader Debate</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">16</span><span class="toc-t">Did Warren Buffett Say It? Take Our Quiz</span></div></div>
+      <div class="side-h side-threads-h">Recurring threads</div>
+<div class="thread-row"><span class="thread-name">AI boom</span><span class="thread-days">139 days</span></div><div class="thread-row"><span class="thread-name">IPOs &amp; listings</span><span class="thread-days">91 days</span></div><div class="thread-row"><span class="thread-name">Iran &amp; oil</span><span class="thread-days">87 days</span></div><div class="thread-row"><span class="thread-name">Crypto</span><span class="thread-days">55 days</span></div>
+    </div></aside>
+  </div>
+  <div class="issue-foot">
+    <span><a class="older" href="digest-2026-12-06.html">← Older · December 6, 2026 · Brokerage Promising Access to Hot IPO Shares Was a $4 Billion Fraud, SEC Says</a></span>
+    <a class="home" href="index.html">Back to The Archive</a>
+  </div>
+</div>
+<script>(function(){var tabs=document.querySelectorAll('.tab'),arts=document.querySelectorAll('.article');tabs.forEach(function(t){t.addEventListener('click',function(){var k=t.dataset.key;tabs.forEach(function(x){x.classList.toggle('on',x===t)});arts.forEach(function(a){a.style.display=(k==='all'||a.dataset.cat===k)?'':'none'})})})})();</script>
+
+</body>
+</html>
