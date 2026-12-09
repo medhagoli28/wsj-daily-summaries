@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Deep Digest — December 9, 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <style>
+  :root { --paper:#f6f1e6; --outer:#e5e1d6; --panel:#efe8d8; --ink:#1c1a15;
+          --body:#413d33; --mut:#5a554a; --mut2:#7c7568; --faint:#a49b86;
+          --rule:#d8cfbd; --rule2:#d3c9b4; --brown:#8a5a2b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--outer); color:var(--ink);
+         font-family:'Newsreader',Georgia,'Times New Roman',serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  ::selection { background:#e9d9bf; }
+  .sans { font-family:system-ui,-apple-system,'Segoe UI',sans-serif; }
+  .paper { max-width:1000px; margin:0 auto; background:var(--paper); min-height:100vh;
+           box-shadow:0 0 40px rgba(0,0,0,.12); }
+
+  /* masthead */
+  .mast { padding:26px 44px 20px; text-align:center; border-bottom:2px solid var(--ink); }
+  .mast-top { display:flex; justify-content:space-between; align-items:center;
+              font:500 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--brown); }
+  .mast-title { font-weight:600; font-size:56px; letter-spacing:-.01em; margin:14px 0 9px; }
+  .mast-sub { font:400 12px/1.5 system-ui,sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--mut); }
+
+  /* nav / search bar */
+  .navbar { display:flex; align-items:center; justify-content:space-between; padding:11px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); gap:12px; flex-wrap:wrap; }
+  .navtabs { display:flex; gap:22px; font:500 12px/1 system-ui,sans-serif; }
+  .navtabs span { color:var(--mut2); }
+  .navtabs .on { color:var(--ink); border-bottom:2px solid var(--ink); padding-bottom:3px; }
+  .searchbox { display:flex; align-items:center; gap:8px; border:1px solid #c9bfa8; border-radius:2px;
+               padding:6px 11px; background:var(--paper); font:400 12px system-ui,sans-serif; color:#8a8375;
+               min-width:210px; }
+  .searchbox input { border:0; background:transparent; font:inherit; color:var(--ink); width:100%; outline:none; }
+
+  /* lead + also-inside */
+  .lead-grid { display:grid; grid-template-columns:1.55fr 1fr; }
+  .lead { padding:30px 38px 32px; border-right:1px solid var(--rule); }
+  .kicker { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--brown); margin-bottom:12px; }
+  .lead-title { font-weight:700; font-size:40px; line-height:1.04; letter-spacing:-.015em; margin-bottom:14px; }
+  .lead-sum { font-size:17px; line-height:1.5; color:var(--body); }
+  .lead-btn { display:inline-flex; gap:8px; margin-top:18px; font:600 10px/1 system-ui,sans-serif;
+              letter-spacing:.1em; text-transform:uppercase; padding:9px 13px; background:var(--ink); color:var(--paper); }
+  .lead-btn:hover { text-decoration:none; opacity:.92; }
+  .also { padding:28px 32px; }
+  .also-h { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--mut); margin-bottom:14px; }
+  .also-item { border-top:1px solid var(--rule); padding-top:11px; margin-bottom:13px; display:block; }
+  .also-cat { font:600 9px/1 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+  .also-title { font-size:17px; line-height:1.2; font-weight:600; margin-top:3px; }
+
+  /* archive calendar */
+  .archive { padding:24px 44px 18px; border-top:2px solid var(--ink); background:var(--panel); }
+  .archive + .archive { border-top:1px solid var(--rule); }
+  .archive-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; }
+  .archive-title { font-weight:600; font-size:23px; }
+  .archive-meta { font:400 11px system-ui,sans-serif; color:var(--mut2); letter-spacing:.04em; }
+  .weekhead { display:grid; grid-template-columns:repeat(7,1fr); gap:2px 8px; text-align:center;
+              font:600 10px/1 system-ui,sans-serif; letter-spacing:.1em; text-transform:uppercase;
+              color:var(--faint); margin-bottom:7px; }
+  .caldays { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+  .cell { min-height:60px; padding-top:5px; }
+  .cell .cnum { font-size:14px; }
+  .cell .chead { font:500 10.5px/1.2 system-ui,sans-serif; color:#4a4638; margin-top:3px; }
+  .cell.blank { border-top:1px solid var(--rule2); color:#c3b9a3; }
+  .cell.has { border-top:1.5px solid var(--ink); }
+  .cell.has .cnum { font-weight:600; }
+  .cell.lead { border-top:2.5px solid var(--brown); background:var(--paper); }
+  .cell.lead .cnum { font-weight:700; color:var(--brown); }
+  .cell.lead .chead { color:var(--ink); font-weight:600; }
+  .cell a { display:block; }
+  .cell a:hover { text-decoration:none; }
+  .cell a:hover .chead { text-decoration:underline; }
+
+  /* recurring threads (landing) */
+  .threads { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:16px 0 6px;
+             border-top:1px solid var(--rule); margin-top:12px; }
+  .threads-label { font:600 10px/1 system-ui,sans-serif; letter-spacing:.12em; text-transform:uppercase;
+                   color:var(--mut2); margin-right:4px; }
+  .thread { font-style:italic; font-size:15px; border-bottom:1px solid var(--brown); }
+
+  /* issue page */
+  .crumb { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+           border-bottom:1px solid var(--rule); font:500 11px/1 system-ui,sans-serif;
+           letter-spacing:.04em; color:var(--mut2); gap:10px; }
+  .crumb a { color:var(--brown); }
+  .crumb .mid { letter-spacing:.16em; text-transform:uppercase; }
+  .issue-mast { padding:34px 44px 22px; text-align:center; border-bottom:2px solid var(--ink); }
+  .issue-kicker { font:500 11px/1 system-ui,sans-serif; letter-spacing:.22em; text-transform:uppercase;
+                  color:var(--brown); margin-bottom:14px; }
+  .issue-date { font-weight:700; font-size:60px; line-height:.98; letter-spacing:-.02em; }
+  .issue-sub { font-style:italic; font-size:18px; color:var(--mut); margin-top:12px; }
+  .tabbar { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); position:sticky; top:0; z-index:5;
+            gap:12px; flex-wrap:wrap; }
+  .tabs { display:flex; gap:8px; font:500 12px/1 system-ui,sans-serif; }
+  .tab { cursor:pointer; padding:6px 12px; border-radius:2px; border:1px solid #c9bfa8; background:transparent; color:var(--ink); }
+  .tab.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .issue-grid { display:grid; grid-template-columns:1.7fr 1fr; }
+  .articles { padding:30px 38px 34px; border-right:1px solid var(--rule); }
+  .article { padding:0 0 22px; margin-bottom:22px; border-bottom:1px solid var(--rule); }
+  .article:last-child { border-bottom:0; margin-bottom:0; }
+  .art-cat { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; margin-bottom:8px; }
+  .art-title { font-weight:700; font-size:25px; line-height:1.1; margin-bottom:9px; }
+  .art-title a:hover { text-decoration:underline; }
+  .art-sum { font-size:15.5px; line-height:1.56; color:var(--body); }
+  .art-kicker { font-style:italic; color:var(--mut); }
+  .sidebar { padding:30px; background:var(--panel); }
+  .sidebar-sticky { position:sticky; top:72px; }
+  .side-h { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase;
+            color:var(--mut2); margin-bottom:14px; }
+  .toc { display:flex; flex-direction:column; gap:9px; margin-bottom:26px; }
+  .toc-item { display:flex; gap:9px; align-items:baseline; border-bottom:1px solid var(--rule2); padding-bottom:8px; }
+  .toc-n { font:600 10px system-ui,sans-serif; width:14px; flex:none; }
+  .toc-t { font-size:14px; line-height:1.25; color:var(--body); flex:1; }
+  .side-threads-h { padding-top:20px; border-top:2px solid var(--ink); }
+  .thread-row { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:11px; }
+  .thread-name { font-style:italic; font-size:16px; border-bottom:1px solid var(--brown); }
+  .thread-days { font:400 11px system-ui,sans-serif; color:var(--faint); }
+  .issue-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:20px 44px;
+                border-top:2px solid var(--ink); background:var(--panel); font:500 12px/1.4 system-ui,sans-serif; }
+  .issue-foot .older { color:var(--brown); }
+  .issue-foot .home { color:var(--faint); }
+
+  @media (max-width:760px) {
+    .mast, .archive { padding-left:20px; padding-right:20px; }
+    .navbar, .crumb, .tabbar, .issue-mast, .issue-foot { padding-left:20px; padding-right:20px; }
+    .mast-title { font-size:38px; } .issue-date { font-size:40px; }
+    .lead-grid, .issue-grid { grid-template-columns:1fr; }
+    .lead, .articles { border-right:0; border-bottom:1px solid var(--rule); }
+    .cell .chead { display:none; } .cell { min-height:44px; }
+    .searchbox { min-width:0; width:100%; }
+  }
+</style>
+</head>
+<body>
+<div class="paper">
+  <div class="crumb">
+    <a href="index.html">← The Archive</a>
+    <span class="mid">The Deep Digest</span>
+    <span><a href="digest-2026-12-08.html">‹ Dec 8</a></span>
+  </div>
+  <header class="issue-mast">
+    <div class="issue-kicker">Wednesday Issue · No. 149</div>
+    <div class="issue-date">December 9, 2026</div>
+    <div class="issue-sub">15 stories across tech, markets &amp; finance — a 10-minute read.</div>
+  </header>
+  <div class="tabbar"><div class="tabs"><span class="tab on" data-key="all">All · 15</span><span class="tab" data-key="tech">Tech · 5</span><span class="tab" data-key="markets">Markets · 7</span><span class="tab" data-key="finance">Finance · 3</span></div><form class="searchbox" action="search.html" method="get" role="search"><span>⌕</span><input name="q" placeholder="Search the archive…" aria-label="Search the archive"></form></div>
+  <div class="issue-grid">
+    <div class="articles">
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">OpenAI Is Stumbling at Exactly the Wrong Time</div>
+        <div class="art-sum">OpenAI is falling behind its internal fourth-quarter revenue targets, according to a Wall Street Journal report that triggered a fresh AI-stock selloff on December 4, 2026, as reported by the Washington Post. The company&#x27;s ChatGPT has also been losing consumer market share to Google&#x27;s Gemini since the Gemini 3 launch, prompting Sam Altman to declare an internal &quot;code red&quot; in December 2025 pushing teams to improve ChatGPT quickly; in enterprise AI, OpenAI&#x27;s share reportedly slipped to around 27%, behind Anthropic (about 40%) and Google (about 21%), per Menlo Ventures data cited by Fortune. Compounding the pressure, OpenAI also suffered a roughly 46-minute outage affecting its usage-dashboard and API reporting on December 1, 2026, and Downdetector flagged a fresh wave of user-reported service issues early on December 8, 2026.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Microsoft, Amazon Face Tighter EU Scrutiny Over Cloud Software</div>
+        <div class="art-sum">The European Commission on December 8, 2026 designated Amazon Web Services and Microsoft Azure as &quot;gatekeepers&quot; under its tech competition rules, citing their &quot;durable leading market position&quot; in cloud computing held for nearly two decades and the dependence of businesses on their ecosystems. Both companies now have six months to comply with requirements to ease customer exits from their cloud services and wall off hosted data to prevent lock-in effects tied to software licensing terms. Amazon said it would challenge the decision in court, while Microsoft criticized regulators for overlooking Google Cloud&#x27;s growing market power.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Exclusive | The Red Flags OpenAI Ignored Before a Mass School Shooting</div>
+        <div class="art-sum">OpenAI&#x27;s internal Intelligence and Investigations team identified in June 2025 that a Canadian teenager, Jesse Van Rootselaar, had role-played or imagined mass-shooting scenarios in at least 39 of roughly 28,000 ChatGPT messages and had her requests refused by the chatbot more than 2,000 times, and the team recommended alerting Canadian authorities, but company leadership declined, citing privacy concerns and treating the chats as fantasy. OpenAI suspended her account, but she resumed using the service through a second account within two days, and the company reportedly failed to link the two accounts before the attack. On February 10, 2026, Van Rootselaar killed her mother, half-brother, five students, and an education assistant in a shooting at Tumbler Ridge Secondary School in British Columbia; Canadian officials later summoned OpenAI representatives over the company&#x27;s failure to report the flagged conversations, and victims&#x27; families have since sued OpenAI, which is now asking a U.S. federal court to dismiss the suits, arguing it had no legal duty to warn police.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Eager Latin America Is a World Away From the Data-Center Backlash</div>
+        <div class="art-sum">Brazil, Mexico, Chile, and Argentina have become Latin America&#x27;s top data-center destinations, with Brazil hosting 218 facilities—more than triple Mexico&#x27;s 66—as tech giants chase cheap power and water even as US and European communities push back; Google&#x27;s proposed $200 million Cerrillos data center near Santiago, Chile, would draw 169 liters of water per second, more in a single day than roughly 80,000 nearby residents drink in a year, while Google&#x27;s planned Canelones campus in Uruguay would use 2 million gallons of drinking water daily amid the country&#x27;s worst drought in 70 years. Investment is accelerating regardless: Microsoft opened two new data halls in São Paulo in February 2026 as part of a $2.7 billion Brazil commitment, ByteDance is building a roughly $40 billion complex in Ceará state targeting first operations in 2027, and Mexico&#x27;s data-center association projects $82.5 billion in construction and equipment spending between 2026 and 2031. Residents near Mexican and Brazilian sites have reported more frequent water outages and power cuts since facilities opened, and Brazil&#x27;s grid operator ONS says transmission bottlenecks mean much of the country&#x27;s surplus electricity can&#x27;t even reach new data-center sites.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">I Tried to Review Apple’s HomeView. I Ended Up in Smart-Home Hell.</div>
+        <div class="art-sum">Apple began shipping its first smart home display, HomeView, in mid-November 2026 at a starting price of $299, featuring a 7-inch, 1,088-by-1,088-pixel touchscreen (about 200 ppi) built around a Siri-powered home hub with HomeKit, Matter, and Thread support. Early reviews from outlets including Engadget, Macworld, and AppleInsider praised the hardware, sound, FaceTime camera, and facial-recognition features but flagged rough software edges, including sluggish Siri responses, broken timer commands, and private text messages surfacing on the shared screen. For security reasons, Apple also restricted Siri voice commands from unlocking doors or opening garages on the device, requiring a screen tap instead. Reviewers noted the $299 price is a tough sell given that even a basic iPad can replicate most of HomeView&#x27;s functionality.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">U.S. Stocks Up Ahead of Fed Decision</div>
+        <div class="art-sum">The Dow Jones Industrial Average rose 0.6% to 50,738, the S&amp;P 500 gained 0.5% to 7,257, and the Nasdaq Composite climbed 0.8% to 24,026 on Tuesday, December 8, 2026, as traders positioned ahead of the Federal Reserve&#x27;s final rate decision of the year, due Wednesday after its two-day policy meeting. Software and cable names led gains, with Charter Communications up 11.5% and Comcast up 8.6%, helping the Dow snap a three-day losing streak. Markets widely expect a quarter-point (25 basis point) rate cut despite softer recent payroll data, while oil traded around $82 a barrel and Tesla shares extended a decline.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Gold Can Glitter Again, but Be Careful What You Wish For</div>
+        <div class="art-sum">Gold has slid roughly 37% from its 2026 peak, trading near $3,750-$3,800 an ounce in early December 2026 after hitting an intraday record above $5,589 in January, as a hawkish Federal Reserve — which met on December 9, 2026 with a 25-basis-point hike nearly fully priced in — dented demand even as central banks kept buying (321 tonnes in Q3 2026, up 42% year-over-year). Goldman Sachs cut its end-2026 gold forecast to $4,150 an ounce from $4,650 on November 5, 2026, and lowered its 2027 target to $4,800 from $5,400, citing the risk of further Fed rate increases that raise the opportunity cost of holding gold. Other banks have followed with similar downgrades, with year-end 2026 estimates across Wall Street now clustering closer to $4,000-$4,500 rather than the $5,000+ levels some forecasters floated earlier in the rally. Analysts note the swing illustrates gold&#x27;s two-sided risk: the same forces that drove the historic 2026 surge — rate-cut bets, dollar weakness, safe-haven demand — can reverse sharply if monetary policy turns hawkish or geopolitical tensions ease.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Will Warsh Backstop the Market?</div>
+        <div class="art-sum">Kevin Warsh, sworn in as the 17th Federal Reserve chair on May 22, 2026 after a 54-45 Senate confirmation, has signaled he intends to end the so-called &quot;Fed put&quot; — the market&#x27;s long-held assumption that the central bank will ease policy to cushion stock selloffs, as Alan Greenspan did in 1987 and 1998. The question resurfaced after a stock-market rout in late November 2026, with a Bloomberg newsletter on November 23 asking whether Warsh would step in the way predecessors had; markets had already been roiled earlier in the year, including a 1,100-point Dow drop on July 28 and a two-day selloff following Warsh&#x27;s vague July 29 press conference remarks on rates and inflation. The Fed&#x27;s next decision lands December 9, 2026, with futures markets pricing roughly a 95% probability of a quarter-point hike to a 4.00%-4.25% target range — a move that, combined with Warsh&#x27;s rhetoric, is being watched as a test of whether he&#x27;ll prioritize inflation-fighting over propping up asset prices.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Exclusive | LSEG Backs Startup Reflexivity in Push to Bring AI Agents to Trading Floors</div>
+        <div class="art-sum">London Stock Exchange Group led a $52 million Series C funding round in Reflexivity, a New York-based AI startup that builds research agents for institutional investors and trading desks, roughly doubling the $30 million Series B the company raised in October 2024. Reflexivity, founded in 2019, offers a knowledge graph and an AI analyst called Alfred that plans and executes investment research, tests hypotheses, and runs scenario analysis using data feeds including LSEG Datastream, S&amp;P Global, Cboe, and Nasdaq. As part of the deal, LSEG and Reflexivity plan to integrate more of Reflexivity&#x27;s agentic AI tools directly into LSEG&#x27;s own products, pushing autonomous AI agents further into trading-floor workflows rather than just Q&amp;A-style tools.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Cybersecurity Stocks Have Their Own Vulnerabilities</div>
+        <div class="art-sum">Cybersecurity stocks, long seen as a safe-haven tech trade, have whipsawed through 2026 as investors reassess whether AI will disrupt the sector&#x27;s business models; CrowdStrike and Zscaler each fell about 10% in a single session on fears that AI tools could automate threat detection, while SentinelOne and Fortinet each lost more than 4% the same day, according to CNBC. The volatility recurred in October, when Palo Alto Networks fell 7%, SentinelOne sank 9%, and Zscaler dropped 6% amid broader AI-financing jitters, per 24/7 Wall St. Earnings have compounded the pressure: on August 28, SentinelOne shares slid 8% after it trimmed full-year adjusted EPS guidance to roughly $0.31 at the midpoint despite beating revenue estimates, which also dragged CrowdStrike down about 7% in sympathy trading over concerns about shared customer budgets and crowded competitive pricing. Those declines contrast with sharp rallies elsewhere in the sector, such as a 13-15% surge in CrowdStrike and Palo Alto shares on December 3 after an NSA warning about AI-related encryption threats, underscoring how sentiment-driven and uneven the group&#x27;s performance has been.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">European Chip Stocks Rise After Monday Selloff as AI Sentiment Improves</div>
+        <div class="art-sum">European chip stocks opened higher on Tuesday, December 8, 2026, rebounding after a selloff tied to fears about AI investment payoffs — ASML Holding and ASM International each gained more than 2%, Infineon Technologies rose about 2%, and Soitec jumped roughly 4%, following a median 1.8% drop across the sector on Monday. The move tracked a broader recovery in European equities, with the STOXX 600 having fallen nearly 6% at its recent low before chipmakers led Tuesday&#x27;s rebound and the Euro STOXX 50 rising about 0.47% as AI fears eased. Analysts noted that despite the volatility, demand drivers for AI-exposed names such as ASML, BE Semiconductor, Infineon and STMicroelectronics remain intact, with policy headwinds seen as unlikely to derail the broader AI rollout.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Toll Bros. Says Rising Rates Weighed Further on Housing Demand</div>
+        <div class="art-sum">Toll Brothers reported fiscal fourth-quarter 2026 results on December 7, 2026, with revenue of $3.63 billion (up 4% year over year) but net income falling to $381 million from $447 million a year earlier as higher incentives and margin pressure cut into profit. Net signed contracts dropped 14.7% to 2,217 homes, with orders per community falling to 4.6 from 6.0, as mortgage rates rose roughly 75 basis points since mid-September and 150 basis points since March, denting buyer demand alongside weaker consumer confidence and stock-market volatility. For fiscal 2027, the homebuilder forecast deliveries of 8,500 to 9,500 homes, down from 10,484 delivered in fiscal 2026, though it said a spring selling-season recovery remains possible if rates ease and confidence improves.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Buffett’s Investments Traced the Rise and Fall of American Brands</div>
+        <div class="art-sum">Warren Buffett died on December 1, 2026, at age 96, prompting retrospectives on the brands that shaped Berkshire Hathaway&#x27;s six-decade run; he began buying Berkshire shares in 1962 and took control of the struggling New England textile mill by 1965, later building it into a conglomerate worth more than $1.2 trillion. His signature long-term bets included a 1988 purchase of Coca-Cola stock (a stake Berkshire still holds, worth over $34 billion) and American Express shares bought in 1963-64 during a scandal, now worth roughly $46-48 billion, alongside the 1972 acquisition of See&#x27;s Candies for $25 million that became a case study in brand pricing power. Not every bet held up: Berkshire&#x27;s 1993 purchase of Dexter Shoe for $433 million in Berkshire stock became, in Buffett&#x27;s own words, &quot;the worst deal that I&#x27;ve made,&quot; with the lost value later estimated at $3.5 billion.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Johnson &amp; Johnson Raises Long-Term Sales Growth View</div>
+        <div class="art-sum">Johnson &amp; Johnson raised its long-term sales growth target to 7%-9% annually from 2026 through 2032, up from the prior 5%-7% goal set at its last investor day in December 2023, and said it expects double-digit sales growth by 2029; the news came ahead of the company&#x27;s first full-day analyst meeting in three years, held in New Brunswick, New Jersey, on December 8, 2026. For 2027 specifically, J&amp;J guided to 5%-6% sales growth with adjusted EPS up about 7.8%, citing newer drugs like the psoriasis pill Icotrokinra and bladder-cancer treatment Inlexzo, plus its Ottava robotic surgery system, as key growth drivers. The company also said it expects its pharmaceutical unit to surpass $100 billion in annual sales by 2032, pointing to at least 17 medicines it believes could each reach over $5 billion in peak annual sales.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Stocks Gain as Tesla Continues Slide</div>
+        <div class="art-sum">The S&amp;P 500 rose 0.5%, the Nasdaq Composite gained 0.8%, and the Dow added 0.6% on Tuesday, December 8, 2026, as technology and software stocks rebounded heading into the Federal Reserve&#x27;s two-day policy meeting, which concludes Wednesday with markets pricing in a 25-basis-point rate hike. Tesla bucked the rally, falling another roughly 3.3% to extend Monday&#x27;s record one-day plunge of about 10%, which had erased roughly $168 billion in market value after Tesla disclosed in an SEC filing that merger talks with SpaceX had collapsed over valuation disagreements. The stock, which closed around $368 on December 7, has now dropped for multiple consecutive sessions even as the broader market advanced.</div>
+      </article>
+    </div>
+    <aside class="sidebar"><div class="sidebar-sticky">
+      <div class="side-h">In this issue · 15 stories</div>
+      <div class="toc"><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">1</span><span class="toc-t">OpenAI Is Stumbling at Exactly the Wrong Time</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">2</span><span class="toc-t">Microsoft, Amazon Face Tighter EU Scrutiny Over Cloud Software</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">3</span><span class="toc-t">Exclusive | The Red Flags OpenAI Ignored Before a Mass School Shooting</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">4</span><span class="toc-t">Eager Latin America Is a World Away From the Data-Center Backlash</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">5</span><span class="toc-t">I Tried to Review Apple’s HomeView. I Ended Up in Smart-Home Hell.</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">6</span><span class="toc-t">U.S. Stocks Up Ahead of Fed Decision</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">7</span><span class="toc-t">Gold Can Glitter Again, but Be Careful What You Wish For</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">8</span><span class="toc-t">Will Warsh Backstop the Market?</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">9</span><span class="toc-t">Exclusive | LSEG Backs Startup Reflexivity in Push to Bring AI Agents to Trading Floors</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">10</span><span class="toc-t">Cybersecurity Stocks Have Their Own Vulnerabilities</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">11</span><span class="toc-t">European Chip Stocks Rise After Monday Selloff as AI Sentiment Improves</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">12</span><span class="toc-t">Toll Bros. Says Rising Rates Weighed Further on Housing Demand</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">13</span><span class="toc-t">Buffett’s Investments Traced the Rise and Fall of American Brands</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">14</span><span class="toc-t">Johnson &amp; Johnson Raises Long-Term Sales Growth View</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">15</span><span class="toc-t">Stocks Gain as Tesla Continues Slide</span></div></div>
+      <div class="side-h side-threads-h">Recurring threads</div>
+<div class="thread-row"><span class="thread-name">AI boom</span><span class="thread-days">141 days</span></div><div class="thread-row"><span class="thread-name">Chips</span><span class="thread-days">122 days</span></div><div class="thread-row"><span class="thread-name">Fed &amp; rates</span><span class="thread-days">86 days</span></div><div class="thread-row"><span class="thread-name">Deals &amp; M&amp;A</span><span class="thread-days">63 days</span></div>
+    </div></aside>
+  </div>
+  <div class="issue-foot">
+    <span><a class="older" href="digest-2026-12-08.html">← Older · December 8, 2026 · California Lawmakers Seek to Embed Safety Auditors in AI Companies</a></span>
+    <a class="home" href="index.html">Back to The Archive</a>
+  </div>
+</div>
+<script>(function(){var tabs=document.querySelectorAll('.tab'),arts=document.querySelectorAll('.article');tabs.forEach(function(t){t.addEventListener('click',function(){var k=t.dataset.key;tabs.forEach(function(x){x.classList.toggle('on',x===t)});arts.forEach(function(a){a.style.display=(k==='all'||a.dataset.cat===k)?'':'none'})})})})();</script>
+
+</body>
+</html>
