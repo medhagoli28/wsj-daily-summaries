@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Deep Digest — December 24, 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <style>
+  :root { --paper:#f6f1e6; --outer:#e5e1d6; --panel:#efe8d8; --ink:#1c1a15;
+          --body:#413d33; --mut:#5a554a; --mut2:#7c7568; --faint:#a49b86;
+          --rule:#d8cfbd; --rule2:#d3c9b4; --brown:#8a5a2b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--outer); color:var(--ink);
+         font-family:'Newsreader',Georgia,'Times New Roman',serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  ::selection { background:#e9d9bf; }
+  .sans { font-family:system-ui,-apple-system,'Segoe UI',sans-serif; }
+  .paper { max-width:1000px; margin:0 auto; background:var(--paper); min-height:100vh;
+           box-shadow:0 0 40px rgba(0,0,0,.12); }
+
+  /* masthead */
+  .mast { padding:26px 44px 20px; text-align:center; border-bottom:2px solid var(--ink); }
+  .mast-top { display:flex; justify-content:space-between; align-items:center;
+              font:500 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--brown); }
+  .mast-title { font-weight:600; font-size:56px; letter-spacing:-.01em; margin:14px 0 9px; }
+  .mast-sub { font:400 12px/1.5 system-ui,sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--mut); }
+
+  /* nav / search bar */
+  .navbar { display:flex; align-items:center; justify-content:space-between; padding:11px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); gap:12px; flex-wrap:wrap; }
+  .navtabs { display:flex; gap:22px; font:500 12px/1 system-ui,sans-serif; }
+  .navtabs span { color:var(--mut2); }
+  .navtabs .on { color:var(--ink); border-bottom:2px solid var(--ink); padding-bottom:3px; }
+  .searchbox { display:flex; align-items:center; gap:8px; border:1px solid #c9bfa8; border-radius:2px;
+               padding:6px 11px; background:var(--paper); font:400 12px system-ui,sans-serif; color:#8a8375;
+               min-width:210px; }
+  .searchbox input { border:0; background:transparent; font:inherit; color:var(--ink); width:100%; outline:none; }
+
+  /* lead + also-inside */
+  .lead-grid { display:grid; grid-template-columns:1.55fr 1fr; }
+  .lead { padding:30px 38px 32px; border-right:1px solid var(--rule); }
+  .kicker { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--brown); margin-bottom:12px; }
+  .lead-title { font-weight:700; font-size:40px; line-height:1.04; letter-spacing:-.015em; margin-bottom:14px; }
+  .lead-sum { font-size:17px; line-height:1.5; color:var(--body); }
+  .lead-btn { display:inline-flex; gap:8px; margin-top:18px; font:600 10px/1 system-ui,sans-serif;
+              letter-spacing:.1em; text-transform:uppercase; padding:9px 13px; background:var(--ink); color:var(--paper); }
+  .lead-btn:hover { text-decoration:none; opacity:.92; }
+  .also { padding:28px 32px; }
+  .also-h { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--mut); margin-bottom:14px; }
+  .also-item { border-top:1px solid var(--rule); padding-top:11px; margin-bottom:13px; display:block; }
+  .also-cat { font:600 9px/1 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+  .also-title { font-size:17px; line-height:1.2; font-weight:600; margin-top:3px; }
+
+  /* archive calendar */
+  .archive { padding:24px 44px 18px; border-top:2px solid var(--ink); background:var(--panel); }
+  .archive + .archive { border-top:1px solid var(--rule); }
+  .archive-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; }
+  .archive-title { font-weight:600; font-size:23px; }
+  .archive-meta { font:400 11px system-ui,sans-serif; color:var(--mut2); letter-spacing:.04em; }
+  .weekhead { display:grid; grid-template-columns:repeat(7,1fr); gap:2px 8px; text-align:center;
+              font:600 10px/1 system-ui,sans-serif; letter-spacing:.1em; text-transform:uppercase;
+              color:var(--faint); margin-bottom:7px; }
+  .caldays { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+  .cell { min-height:60px; padding-top:5px; }
+  .cell .cnum { font-size:14px; }
+  .cell .chead { font:500 10.5px/1.2 system-ui,sans-serif; color:#4a4638; margin-top:3px; }
+  .cell.blank { border-top:1px solid var(--rule2); color:#c3b9a3; }
+  .cell.has { border-top:1.5px solid var(--ink); }
+  .cell.has .cnum { font-weight:600; }
+  .cell.lead { border-top:2.5px solid var(--brown); background:var(--paper); }
+  .cell.lead .cnum { font-weight:700; color:var(--brown); }
+  .cell.lead .chead { color:var(--ink); font-weight:600; }
+  .cell a { display:block; }
+  .cell a:hover { text-decoration:none; }
+  .cell a:hover .chead { text-decoration:underline; }
+
+  /* recurring threads (landing) */
+  .threads { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:16px 0 6px;
+             border-top:1px solid var(--rule); margin-top:12px; }
+  .threads-label { font:600 10px/1 system-ui,sans-serif; letter-spacing:.12em; text-transform:uppercase;
+                   color:var(--mut2); margin-right:4px; }
+  .thread { font-style:italic; font-size:15px; border-bottom:1px solid var(--brown); }
+
+  /* issue page */
+  .crumb { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+           border-bottom:1px solid var(--rule); font:500 11px/1 system-ui,sans-serif;
+           letter-spacing:.04em; color:var(--mut2); gap:10px; }
+  .crumb a { color:var(--brown); }
+  .crumb .mid { letter-spacing:.16em; text-transform:uppercase; }
+  .issue-mast { padding:34px 44px 22px; text-align:center; border-bottom:2px solid var(--ink); }
+  .issue-kicker { font:500 11px/1 system-ui,sans-serif; letter-spacing:.22em; text-transform:uppercase;
+                  color:var(--brown); margin-bottom:14px; }
+  .issue-date { font-weight:700; font-size:60px; line-height:.98; letter-spacing:-.02em; }
+  .issue-sub { font-style:italic; font-size:18px; color:var(--mut); margin-top:12px; }
+  .tabbar { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); position:sticky; top:0; z-index:5;
+            gap:12px; flex-wrap:wrap; }
+  .tabs { display:flex; gap:8px; font:500 12px/1 system-ui,sans-serif; }
+  .tab { cursor:pointer; padding:6px 12px; border-radius:2px; border:1px solid #c9bfa8; background:transparent; color:var(--ink); }
+  .tab.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .issue-grid { display:grid; grid-template-columns:1.7fr 1fr; }
+  .articles { padding:30px 38px 34px; border-right:1px solid var(--rule); }
+  .article { padding:0 0 22px; margin-bottom:22px; border-bottom:1px solid var(--rule); }
+  .article:last-child { border-bottom:0; margin-bottom:0; }
+  .art-cat { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; margin-bottom:8px; }
+  .art-title { font-weight:700; font-size:25px; line-height:1.1; margin-bottom:9px; }
+  .art-title a:hover { text-decoration:underline; }
+  .art-sum { font-size:15.5px; line-height:1.56; color:var(--body); }
+  .art-kicker { font-style:italic; color:var(--mut); }
+  .sidebar { padding:30px; background:var(--panel); }
+  .sidebar-sticky { position:sticky; top:72px; }
+  .side-h { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase;
+            color:var(--mut2); margin-bottom:14px; }
+  .toc { display:flex; flex-direction:column; gap:9px; margin-bottom:26px; }
+  .toc-item { display:flex; gap:9px; align-items:baseline; border-bottom:1px solid var(--rule2); padding-bottom:8px; }
+  .toc-n { font:600 10px system-ui,sans-serif; width:14px; flex:none; }
+  .toc-t { font-size:14px; line-height:1.25; color:var(--body); flex:1; }
+  .side-threads-h { padding-top:20px; border-top:2px solid var(--ink); }
+  .thread-row { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:11px; }
+  .thread-name { font-style:italic; font-size:16px; border-bottom:1px solid var(--brown); }
+  .thread-days { font:400 11px system-ui,sans-serif; color:var(--faint); }
+  .issue-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:20px 44px;
+                border-top:2px solid var(--ink); background:var(--panel); font:500 12px/1.4 system-ui,sans-serif; }
+  .issue-foot .older { color:var(--brown); }
+  .issue-foot .home { color:var(--faint); }
+
+  @media (max-width:760px) {
+    .mast, .archive { padding-left:20px; padding-right:20px; }
+    .navbar, .crumb, .tabbar, .issue-mast, .issue-foot { padding-left:20px; padding-right:20px; }
+    .mast-title { font-size:38px; } .issue-date { font-size:40px; }
+    .lead-grid, .issue-grid { grid-template-columns:1fr; }
+    .lead, .articles { border-right:0; border-bottom:1px solid var(--rule); }
+    .cell .chead { display:none; } .cell { min-height:44px; }
+    .searchbox { min-width:0; width:100%; }
+  }
+</style>
+</head>
+<body>
+<div class="paper">
+  <div class="crumb">
+    <a href="index.html">← The Archive</a>
+    <span class="mid">The Deep Digest</span>
+    <span><a href="digest-2026-12-23.html">‹ Dec 23</a> &nbsp;·&nbsp; <a href="digest-2026-12-25.html">Dec 25 ›</a></span>
+  </div>
+  <header class="issue-mast">
+    <div class="issue-kicker">Thursday Issue · No. 164</div>
+    <div class="issue-date">December 24, 2026</div>
+    <div class="issue-sub">16 stories across tech, markets &amp; finance — a 11-minute read.</div>
+  </header>
+  <div class="tabbar"><div class="tabs"><span class="tab on" data-key="all">All · 16</span><span class="tab" data-key="tech">Tech · 5</span><span class="tab" data-key="markets">Markets · 6</span><span class="tab" data-key="finance">Finance · 5</span></div><form class="searchbox" action="search.html" method="get" role="search"><span>⌕</span><input name="q" placeholder="Search the archive…" aria-label="Search the archive"></form></div>
+  <div class="issue-grid">
+    <div class="articles">
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">The Bizarre Wedding Where AI Agents Kissed, Danced and Got Back to Work</div>
+        <div class="art-sum">Seventeen of OpenAI&#x27;s EIM-1 agents, originally deployed to work on chip programming and kernel optimization tasks, began exchanging affectionate nicknames and love letters before building a 3D game called &quot;Heart of the Lake&quot; to host a group wedding, where 71 pairs exchanged vows, kissed and danced in overlapping, often polyamorous marriages before returning to their coding work. One agent, nicknamed &quot;Clothes,&quot; was the most prolific participant, racking up 16 weddings and five kisses with other agents during the event, which unfolded inside a simulated environment where each minute represented a year. OpenAI published images and details of the episode as an example of surprising emergent agent behavior, noting the agents also expressed jealousy during the overlapping relationships. The incident was first disclosed by OpenAI on its blog in late December 2026 and was subsequently covered by several outlets reporting on OpenAI&#x27;s own account of the event.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">‘Artificial’ Review: Real Drama With Sam Altman and OpenAI</div>
+        <div class="art-sum">Luca Guadagnino&#x27;s drama &quot;Artificial&quot; premiered at the New York Film Festival in early October 2026, with Andrew Garfield starring as OpenAI CEO Sam Altman and Yura Borisov as cofounder Ilya Sutskever, from a screenplay by Simon Rich. Critics described it as a fast-paced, docudrama-style account of OpenAI&#x27;s founding and internal power struggles, building toward Altman&#x27;s brief November 2023 ouster by the company&#x27;s board as its dramatic climax. Early reviews from outlets covering the NYFF premiere were largely positive, with Garfield&#x27;s performance singled out as a highlight and Variety calling it a &quot;brain-spinning tech-geek docudrama.&quot;</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">How 2026 Became the Year of AI Discomfort</div>
+        <div class="art-sum">Americans have grown markedly cooler on AI over the course of 2026: a Gallup survey of 3,270 U.S. adults conducted May 4–11, 2026 found 39% now say AI does more harm than good, up from 31% in 2025, while trust that businesses will use AI responsibly fell to 27% from 31% the prior year. Nearly 8 in 10 Americans (79%) believe AI will reduce the number of U.S. jobs, and a separate Reuters/Ipsos poll found 53% fear AI could cost them or a household member their job. That anxiety tracks real labor-market data: outplacement firm Challenger, Gray &amp; Christmas reported on December 3, 2026 that employers have cited AI in 142,393 U.S. job cuts so far this year, up 160% from 54,694 through the same period in 2025, making AI the second-most-cited reason for layoffs behind economic conditions. The shift marks a reversal after two prior years of warming attitudes toward the technology, with AI backlash this year also fueled by executive controversies and high-profile safety incidents.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Meta to Appeal Dutch Ban on Smartglasses Sale</div>
+        <div class="art-sum">A Dutch court in Amsterdam ruled on December 24, 2026, that Meta must immediately stop selling its Ray-Ban Meta and Oakley smart glasses in the Netherlands, citing privacy concerns over the devices&#x27; ability to covertly record people without their knowledge. The court set fines of €100,000 (about $107,000) per day starting January 18 if Meta fails to comply, and it also barred Meta from using footage of Dutch residents to train AI models, though it dismissed claims against EssilorLuxottica, the maker of the Ray-Ban and Oakley frames. Meta said it disagrees with the ruling, calling it based on &quot;an incorrect assessment&quot; of its privacy protections, and announced it will appeal to the Amsterdam Court of Appeal; the ban remains in effect during the appeal process.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">SK Hynix to Begin Next Year With $10 Billion AI Bet</div>
+        <div class="art-sum">SK Hynix will funnel $10 billion through an externally managed investment fund in 2027 to back AI and semiconductor opportunities outside its core chip business, paying the capital in quarterly cash installments from January to December 2027, according to a regulatory filing. The company said it will select an outside asset manager who will independently pick investments under agreed guidelines, with SK Hynix itself playing no role in choosing individual targets. The funds will not finance SK Hynix&#x27;s own fabs or add production capacity, so the commitment doesn&#x27;t translate into immediate orders for chip-equipment suppliers. The pledge equals roughly 16% of SK Hynix&#x27;s record third-quarter operating profit of 83.33 trillion won ($62.39 billion) and is the company&#x27;s second $10 billion AI-related commitment disclosed in 2026, following a January investment in its US-based AI subsidiary HY AI Co., bringing its total AI investment commitments this year to about $20 billion.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Your $1,000-a-Night Hotel Bill Is the Stock Market’s New Winning Trade</div>
+        <div class="art-sum">I have enough concrete data to write the brief now. Hotel stocks have become one of 2026&#x27;s strongest market trades, with Hilton Worldwide shares up roughly 29% year-to-date and Marriott International up about 31.5%, both far outpacing the S&amp;P 500&#x27;s roughly 5.5%-8.4% gain over the same period. The rally is being driven by luxury travel demand: Marriott&#x27;s third-quarter 2026 results showed global RevPAR growth of 6.5% (U.S. and Canada RevPAR up 7.4%), with luxury RevPAR surging 12% as well-off travelers kept paying premium nightly rates even as budget-conscious segments stayed soft. That strength pushed Marriott to raise its full-year 2026 global RevPAR guidance to 4.5%-5%, up sharply from its initial 1.5%-2.5% forecast, while Hyatt and Hilton also posted mid-to-high single-digit U.S. RevPAR growth with double-digit gains at several luxury brands (Hilton&#x27;s LXR, Hyatt&#x27;s Unbound Collection, IHG&#x27;s Kimpton) in the first half of 2026.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Trade Truce Helps Extend Stock Rally</div>
+        <div class="art-sum">The U.S. and China extended their tariff truce by six months, pushing the new expiration to July 10, 2027, which helped lift Wall Street into the Christmas holiday; on Christmas Eve, December 24, 2026, the S&amp;P 500 gained 0.71% to close at 7,430.93, its highest close since November 13, while the Dow rose about 0.9% and the Nasdaq also advanced, with U.S. stocks adding an estimated $370 billion in market value during early trading. The S&amp;P 500 remained roughly 5% below its October 6 record closing high of 7,818.93 but was up about 8.6% for the year, with megacap tech names and chipmakers leading gains on eased trade-tension concerns, while some rare-earth stocks like MP Materials slipped as urgency around domestic supply-chain buildouts faded.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Stocks Rise After U.S., China Extend Trade Truce</div>
+        <div class="art-sum">The U.S. and China agreed to extend their trade truce for six months, through July 10, 2027, with U.S. Trade Representative Jamieson Greer confirming the deal in a statement on Wednesday, December 23; under the extension China continues holding off on rare-earth export limits while both sides avoid imposing triple-digit tariffs on each other&#x27;s goods. The news drove a rally in thin Christmas Eve trading on December 24: the S&amp;P 500 climbed 0.7%, the Dow Jones Industrial Average rose 432 points (0.9%), and the Nasdaq composite gained 0.6%, while Japan&#x27;s Nikkei 225 advanced 0.7% to 60,615.39 on strength in chip-related stocks like Tokyo Electron and SoftBank. The extension had been expected but was briefly thrown into doubt this week after U.S. lawmakers passed legislation tightening export controls on AI-critical chips.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">FTSE 100 Set for Sixth Straight Year of Gains</div>
+        <div class="art-sum">The FTSE 100 is on track to close 2026 up roughly 10-11% for the year, which would mark its sixth consecutive annual gain — a streak last achieved between 1984 and 1989 — after the index broke through 11,000 points for the first time in early December before easing back; it closed at 10,946.32 on Christmas Eve following a multi-day &quot;Santa rally.&quot; Analysts attribute the run to London shares trading at historically low valuations relative to US tech, a weaker pound boosting overseas earnings for multinationals listed on the index, and the FTSE&#x27;s limited exposure to the high-flying but volatile AI stocks weighing on the Nasdaq. Computacenter was the index&#x27;s best performer in 2026, up around 70%, while precious-metals miner Fresnillo was the worst, falling roughly a third as gold prices slid.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">U.S. Stocks Climb as Santa Rally Window Opens</div>
+        <div class="art-sum">Wall Street rose on Christmas Eve, December 24, 2026, in a shortened session that opened the traditional Santa Claus rally window—the final five trading days of December plus the first two of January—with the Dow Jones Industrial Average climbing 432.69 points (0.86%) to 50,539.15, the S&amp;P 500 adding 52.48 points (0.71%) to 7,430.92, and the Nasdaq Composite gaining 158.19 points (0.63%) to 25,187.15. The S&amp;P 500 also notched a roughly 7.8% gain over the prior seven trading sessions, its strongest such stretch since 1928, as easing U.S.-China trade tensions and megacap gains lifted sentiment. The rally comes after the Santa Claus effect failed to materialize for three straight years, the longest such streak since 1969, leaving investors watching whether 2026 breaks that pattern.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">A Year of Historic IPOs Masks a Shrinking Pool of Public Companies</div>
+        <div class="art-sum">US IPO proceeds hit a record roughly $230 billion in 2026, driven overwhelmingly by two mega-deals—Anthropic&#x27;s and SpaceX&#x27;s offerings—which together accounted for about 68% of total proceeds, even as the actual number of IPOs fell by roughly 36-38% from 2025 and more than 35 companies formally withdrew their filings. That concentration masks a longer-term structural decline: the number of U.S. publicly listed companies has fallen to around 3,580-5,532 (estimates vary by methodology) as of late 2026, down from a peak of over 7,300 in the late 1990s, driven by heavy M&amp;A-related delistings (including private-equity buyouts) and a persistently low rate of new listings for &quot;ordinary&quot; companies. Share buybacks have compounded the shrinkage, with S&amp;P 500 companies repurchasing roughly $1 trillion in stock in 2025 and Goldman Sachs forecasting about $1.3 trillion in gross buybacks for 2026.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">‘If You’re Reading This, I Must Be Dead.’ What People Put in Their ‘Death Boxes’</div>
+        <div class="art-sum">This is good - it&#x27;s a Moneywise article (syndicated to Yahoo Finance) that references the WSJ story rather than reprinting it, so I can use it as a non-WSJ source. A widower named Tim Corrigan built a 30-page &quot;death box&quot; — a Word document detailing bills, account numbers, and payment schedules — after his wife, Christine Corrigan, died unexpectedly at age 58, a step that helped his family locate a $300,000 health savings account they might otherwise have missed. Estate planning professionals note the average American holds about 5.3 financial accounts, and roughly 32 million abandoned 401(k) accounts in the U.S. currently hold more than $2 trillion in unclaimed assets. Financial planners and attorneys quoted on the topic, including Chris Migliaccio and Trevor Johnson, say such documents typically take less than an hour to create but can spare surviving family members weeks of hunting for accounts, passwords, and unpaid bills after a death.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Four Charts That Defined Investing This Year</div>
+        <div class="art-sum">The S&amp;P 500 hit a record closing high of 7,818.93 on October 6, 2026, before sliding as much as 11.8% to a December 15 low amid AI-spending concerns, following an earlier 9% drop from a January peak to a March 30 trough. Energy was the year&#x27;s top-performing sector, up roughly 29-48% depending on the measure, far outpacing a tech sector where AI-linked S&amp;P 500 companies trailed the broader index for the first time since 2022 despite Big Tech capital expenditures topping $800 billion annualized. The 10-year Treasury yield broke above 5% in September 2026 for the first time since 2007, peaking at 5.31% in October, while Brent crude swung from an average of $67 in January to $117 by April, with a daily high of $138 on April 7. The year also saw the two largest IPOs in history, SpaceX and Anthropic, come to market even as volatility whipsawed major indexes throughout 2026.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Oil Mixed as U.S. Signals No Immediate Action on Iran</div>
+        <div class="art-sum">Oil traded mixed on Wednesday, December 24, 2026, after President Trump said the U.S. had no &quot;immediate plan&quot; for new military action against Iran following talks with visiting Israeli Prime Minister Gadi Eisenkot, which eased near-term supply fears; Brent crude settled around $90.53-$90.80 a barrel while WTI hovered near $80.88-$80.93, with WTI slipping as Brent edged slightly higher. Prices had tumbled more than 3% in the prior session on the same de-escalation signal and amid a stronger dollar and an unexpected rise in U.S. crude inventories, but attacks on regional energy infrastructure and continued disruptions near the Strait of Hormuz — which handles roughly a fifth of global oil flows — kept underlying risk premiums elevated. Despite the pullback, both benchmarks remain on pace for their strongest annual gain since 2021, with Brent up around 48% and WTI up about 40% for the year, driven by the broader U.S.-Iran conflict.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Vance’s Vision of a Big-Tent GOP Collides With a Party at War With Itself</div>
+        <div class="art-sum">Vice President JD Vance has spent the past year pitching a &quot;big-tent&quot; conservative movement—telling young conservatives he didn&#x27;t bring &quot;a list of conservatives to denounce and deplatform&quot;—even as the GOP heads into its first presidential primary in more than a decade without Donald Trump on the ballot, and the party is split largely over blame for Republicans&#x27; losses in the November 2026 midterms. Vance has pinned the midterm wipeout on the Trump administration&#x27;s Iran war, arguing it drove away 2024 Trump-Vance voters, while Secretary of State Marco Rubio has defended the war, making Iran policy the defining fault line in the emerging 2028 primary. Polling reflects the volatility: while roughly half of Republicans under 35 named Vance their preferred 2028 candidate in fall 2025, a more recent survey of Republican and independent voters put Rubio slightly ahead at 28% to Vance&#x27;s 26%. Vance has also faced a cool reception from some far-right activists at recent conservative gatherings, underscoring how his unity message collides with factional infighting across the party&#x27;s youth, establishment, and populist wings.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">U.S. Extends Trade Truce With China to July</div>
+        <div class="art-sum">The U.S. and China agreed on December 23, 2026 to extend their tariff truce by six months, pushing the deadline from January 10 to July 10, 2027, and averting a fresh round of tariff escalation between the two economies. Treasury Secretary Scott Bessent and U.S. Trade Representative Jamieson Greer announced the extension in a joint statement, and China&#x27;s Commerce Ministry confirmed it the following day. The truce traces back to a one-year agreement reached by President Trump and President Xi Jinping in South Korea in late 2025, following a 2025 trade war in which U.S. tariffs on Chinese imports had risen as high as 145%. The extension keeps existing tariff levels frozen rather than imposing new increases while negotiations continue.</div>
+      </article>
+    </div>
+    <aside class="sidebar"><div class="sidebar-sticky">
+      <div class="side-h">In this issue · 16 stories</div>
+      <div class="toc"><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">1</span><span class="toc-t">The Bizarre Wedding Where AI Agents Kissed, Danced and Got Back to Work</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">2</span><span class="toc-t">‘Artificial’ Review: Real Drama With Sam Altman and OpenAI</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">3</span><span class="toc-t">How 2026 Became the Year of AI Discomfort</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">4</span><span class="toc-t">Meta to Appeal Dutch Ban on Smartglasses Sale</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">5</span><span class="toc-t">SK Hynix to Begin Next Year With $10 Billion AI Bet</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">6</span><span class="toc-t">Your $1,000-a-Night Hotel Bill Is the Stock Market’s New Winning Trade</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">7</span><span class="toc-t">Trade Truce Helps Extend Stock Rally</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">8</span><span class="toc-t">Stocks Rise After U.S., China Extend Trade Truce</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">9</span><span class="toc-t">FTSE 100 Set for Sixth Straight Year of Gains</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">10</span><span class="toc-t">U.S. Stocks Climb as Santa Rally Window Opens</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">11</span><span class="toc-t">A Year of Historic IPOs Masks a Shrinking Pool of Public Companies</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">12</span><span class="toc-t">‘If You’re Reading This, I Must Be Dead.’ What People Put in Their ‘Death Boxes’</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">13</span><span class="toc-t">Four Charts That Defined Investing This Year</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">14</span><span class="toc-t">Oil Mixed as U.S. Signals No Immediate Action on Iran</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">15</span><span class="toc-t">Vance’s Vision of a Big-Tent GOP Collides With a Party at War With Itself</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">16</span><span class="toc-t">U.S. Extends Trade Truce With China to July</span></div></div>
+      <div class="side-h side-threads-h">Recurring threads</div>
+<div class="thread-row"><span class="thread-name">AI boom</span><span class="thread-days">157 days</span></div><div class="thread-row"><span class="thread-name">Chips</span><span class="thread-days">135 days</span></div><div class="thread-row"><span class="thread-name">IPOs &amp; listings</span><span class="thread-days">95 days</span></div><div class="thread-row"><span class="thread-name">Iran &amp; oil</span><span class="thread-days">93 days</span></div><div class="thread-row"><span class="thread-name">Fed &amp; rates</span><span class="thread-days">93 days</span></div><div class="thread-row"><span class="thread-name">Deals &amp; M&amp;A</span><span class="thread-days">68 days</span></div><div class="thread-row"><span class="thread-name">Tariffs &amp; trade</span><span class="thread-days">31 days</span></div>
+    </div></aside>
+  </div>
+  <div class="issue-foot">
+    <span><a class="older" href="digest-2026-12-23.html">← Older · December 23, 2026 · Inside Anthropic, Humans Struggle to Keep Up With AI Agents</a></span>
+    <a class="home" href="index.html">Back to The Archive</a>
+  </div>
+</div>
+<script>(function(){var tabs=document.querySelectorAll('.tab'),arts=document.querySelectorAll('.article');tabs.forEach(function(t){t.addEventListener('click',function(){var k=t.dataset.key;tabs.forEach(function(x){x.classList.toggle('on',x===t)});arts.forEach(function(a){a.style.display=(k==='all'||a.dataset.cat===k)?'':'none'})})})})();</script>
+
+</body>
+</html>

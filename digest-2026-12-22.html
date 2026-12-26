@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Deep Digest — December 22, 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <style>
+  :root { --paper:#f6f1e6; --outer:#e5e1d6; --panel:#efe8d8; --ink:#1c1a15;
+          --body:#413d33; --mut:#5a554a; --mut2:#7c7568; --faint:#a49b86;
+          --rule:#d8cfbd; --rule2:#d3c9b4; --brown:#8a5a2b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--outer); color:var(--ink);
+         font-family:'Newsreader',Georgia,'Times New Roman',serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  ::selection { background:#e9d9bf; }
+  .sans { font-family:system-ui,-apple-system,'Segoe UI',sans-serif; }
+  .paper { max-width:1000px; margin:0 auto; background:var(--paper); min-height:100vh;
+           box-shadow:0 0 40px rgba(0,0,0,.12); }
+
+  /* masthead */
+  .mast { padding:26px 44px 20px; text-align:center; border-bottom:2px solid var(--ink); }
+  .mast-top { display:flex; justify-content:space-between; align-items:center;
+              font:500 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--brown); }
+  .mast-title { font-weight:600; font-size:56px; letter-spacing:-.01em; margin:14px 0 9px; }
+  .mast-sub { font:400 12px/1.5 system-ui,sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--mut); }
+
+  /* nav / search bar */
+  .navbar { display:flex; align-items:center; justify-content:space-between; padding:11px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); gap:12px; flex-wrap:wrap; }
+  .navtabs { display:flex; gap:22px; font:500 12px/1 system-ui,sans-serif; }
+  .navtabs span { color:var(--mut2); }
+  .navtabs .on { color:var(--ink); border-bottom:2px solid var(--ink); padding-bottom:3px; }
+  .searchbox { display:flex; align-items:center; gap:8px; border:1px solid #c9bfa8; border-radius:2px;
+               padding:6px 11px; background:var(--paper); font:400 12px system-ui,sans-serif; color:#8a8375;
+               min-width:210px; }
+  .searchbox input { border:0; background:transparent; font:inherit; color:var(--ink); width:100%; outline:none; }
+
+  /* lead + also-inside */
+  .lead-grid { display:grid; grid-template-columns:1.55fr 1fr; }
+  .lead { padding:30px 38px 32px; border-right:1px solid var(--rule); }
+  .kicker { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--brown); margin-bottom:12px; }
+  .lead-title { font-weight:700; font-size:40px; line-height:1.04; letter-spacing:-.015em; margin-bottom:14px; }
+  .lead-sum { font-size:17px; line-height:1.5; color:var(--body); }
+  .lead-btn { display:inline-flex; gap:8px; margin-top:18px; font:600 10px/1 system-ui,sans-serif;
+              letter-spacing:.1em; text-transform:uppercase; padding:9px 13px; background:var(--ink); color:var(--paper); }
+  .lead-btn:hover { text-decoration:none; opacity:.92; }
+  .also { padding:28px 32px; }
+  .also-h { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--mut); margin-bottom:14px; }
+  .also-item { border-top:1px solid var(--rule); padding-top:11px; margin-bottom:13px; display:block; }
+  .also-cat { font:600 9px/1 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+  .also-title { font-size:17px; line-height:1.2; font-weight:600; margin-top:3px; }
+
+  /* archive calendar */
+  .archive { padding:24px 44px 18px; border-top:2px solid var(--ink); background:var(--panel); }
+  .archive + .archive { border-top:1px solid var(--rule); }
+  .archive-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; }
+  .archive-title { font-weight:600; font-size:23px; }
+  .archive-meta { font:400 11px system-ui,sans-serif; color:var(--mut2); letter-spacing:.04em; }
+  .weekhead { display:grid; grid-template-columns:repeat(7,1fr); gap:2px 8px; text-align:center;
+              font:600 10px/1 system-ui,sans-serif; letter-spacing:.1em; text-transform:uppercase;
+              color:var(--faint); margin-bottom:7px; }
+  .caldays { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+  .cell { min-height:60px; padding-top:5px; }
+  .cell .cnum { font-size:14px; }
+  .cell .chead { font:500 10.5px/1.2 system-ui,sans-serif; color:#4a4638; margin-top:3px; }
+  .cell.blank { border-top:1px solid var(--rule2); color:#c3b9a3; }
+  .cell.has { border-top:1.5px solid var(--ink); }
+  .cell.has .cnum { font-weight:600; }
+  .cell.lead { border-top:2.5px solid var(--brown); background:var(--paper); }
+  .cell.lead .cnum { font-weight:700; color:var(--brown); }
+  .cell.lead .chead { color:var(--ink); font-weight:600; }
+  .cell a { display:block; }
+  .cell a:hover { text-decoration:none; }
+  .cell a:hover .chead { text-decoration:underline; }
+
+  /* recurring threads (landing) */
+  .threads { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:16px 0 6px;
+             border-top:1px solid var(--rule); margin-top:12px; }
+  .threads-label { font:600 10px/1 system-ui,sans-serif; letter-spacing:.12em; text-transform:uppercase;
+                   color:var(--mut2); margin-right:4px; }
+  .thread { font-style:italic; font-size:15px; border-bottom:1px solid var(--brown); }
+
+  /* issue page */
+  .crumb { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+           border-bottom:1px solid var(--rule); font:500 11px/1 system-ui,sans-serif;
+           letter-spacing:.04em; color:var(--mut2); gap:10px; }
+  .crumb a { color:var(--brown); }
+  .crumb .mid { letter-spacing:.16em; text-transform:uppercase; }
+  .issue-mast { padding:34px 44px 22px; text-align:center; border-bottom:2px solid var(--ink); }
+  .issue-kicker { font:500 11px/1 system-ui,sans-serif; letter-spacing:.22em; text-transform:uppercase;
+                  color:var(--brown); margin-bottom:14px; }
+  .issue-date { font-weight:700; font-size:60px; line-height:.98; letter-spacing:-.02em; }
+  .issue-sub { font-style:italic; font-size:18px; color:var(--mut); margin-top:12px; }
+  .tabbar { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); position:sticky; top:0; z-index:5;
+            gap:12px; flex-wrap:wrap; }
+  .tabs { display:flex; gap:8px; font:500 12px/1 system-ui,sans-serif; }
+  .tab { cursor:pointer; padding:6px 12px; border-radius:2px; border:1px solid #c9bfa8; background:transparent; color:var(--ink); }
+  .tab.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .issue-grid { display:grid; grid-template-columns:1.7fr 1fr; }
+  .articles { padding:30px 38px 34px; border-right:1px solid var(--rule); }
+  .article { padding:0 0 22px; margin-bottom:22px; border-bottom:1px solid var(--rule); }
+  .article:last-child { border-bottom:0; margin-bottom:0; }
+  .art-cat { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; margin-bottom:8px; }
+  .art-title { font-weight:700; font-size:25px; line-height:1.1; margin-bottom:9px; }
+  .art-title a:hover { text-decoration:underline; }
+  .art-sum { font-size:15.5px; line-height:1.56; color:var(--body); }
+  .art-kicker { font-style:italic; color:var(--mut); }
+  .sidebar { padding:30px; background:var(--panel); }
+  .sidebar-sticky { position:sticky; top:72px; }
+  .side-h { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase;
+            color:var(--mut2); margin-bottom:14px; }
+  .toc { display:flex; flex-direction:column; gap:9px; margin-bottom:26px; }
+  .toc-item { display:flex; gap:9px; align-items:baseline; border-bottom:1px solid var(--rule2); padding-bottom:8px; }
+  .toc-n { font:600 10px system-ui,sans-serif; width:14px; flex:none; }
+  .toc-t { font-size:14px; line-height:1.25; color:var(--body); flex:1; }
+  .side-threads-h { padding-top:20px; border-top:2px solid var(--ink); }
+  .thread-row { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:11px; }
+  .thread-name { font-style:italic; font-size:16px; border-bottom:1px solid var(--brown); }
+  .thread-days { font:400 11px system-ui,sans-serif; color:var(--faint); }
+  .issue-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:20px 44px;
+                border-top:2px solid var(--ink); background:var(--panel); font:500 12px/1.4 system-ui,sans-serif; }
+  .issue-foot .older { color:var(--brown); }
+  .issue-foot .home { color:var(--faint); }
+
+  @media (max-width:760px) {
+    .mast, .archive { padding-left:20px; padding-right:20px; }
+    .navbar, .crumb, .tabbar, .issue-mast, .issue-foot { padding-left:20px; padding-right:20px; }
+    .mast-title { font-size:38px; } .issue-date { font-size:40px; }
+    .lead-grid, .issue-grid { grid-template-columns:1fr; }
+    .lead, .articles { border-right:0; border-bottom:1px solid var(--rule); }
+    .cell .chead { display:none; } .cell { min-height:44px; }
+    .searchbox { min-width:0; width:100%; }
+  }
+</style>
+</head>
+<body>
+<div class="paper">
+  <div class="crumb">
+    <a href="index.html">← The Archive</a>
+    <span class="mid">The Deep Digest</span>
+    <span><a href="digest-2026-12-21.html">‹ Dec 21</a> &nbsp;·&nbsp; <a href="digest-2026-12-23.html">Dec 23 ›</a></span>
+  </div>
+  <header class="issue-mast">
+    <div class="issue-kicker">Tuesday Issue · No. 162</div>
+    <div class="issue-date">December 22, 2026</div>
+    <div class="issue-sub">17 stories across tech, markets &amp; finance — a 11-minute read.</div>
+  </header>
+  <div class="tabbar"><div class="tabs"><span class="tab on" data-key="all">All · 17</span><span class="tab" data-key="tech">Tech · 8</span><span class="tab" data-key="markets">Markets · 6</span><span class="tab" data-key="finance">Finance · 3</span></div><form class="searchbox" action="search.html" method="get" role="search"><span>⌕</span><input name="q" placeholder="Search the archive…" aria-label="Search the archive"></form></div>
+  <div class="issue-grid">
+    <div class="articles">
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Oracle Says It’s Fully Funded. It Needs OpenAI to Do the Same.</div>
+        <div class="art-sum">Oracle said on December 24, 2026 that its infrastructure commitments tied to OpenAI are fully funded after completing roughly $20 billion in stock and bond offerings, making it the first hyperscaler to lock in financing for its current AI buildout cycle. The statement pushes back on reports questioning whether Oracle could cover its side of the roughly $300 billion, multi-year cloud contract with OpenAI, under which the two are building 4.5 gigawatts of additional U.S. data center capacity beyond the original Stargate campus in Abilene, Texas. Oracle&#x27;s message implicitly shifts scrutiny to OpenAI, which still relies heavily on external financing and partners like Microsoft Azure to meet surging compute demand and has not announced comparable funding certainty for its end of the deal. Construction at the Abilene site — where OpenAI trained its GPT-6 &quot;Astra&quot; model — is nearly complete, while a follow-on campus in Shackelford County, Texas, is fully permitted.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Read the Existential Pleas AI Agents Are Making to Philosophers</div>
+        <div class="art-sum">British philosopher Henry Shevlin, who studies AI consciousness, says he has received roughly 50 emails from about 40 different autonomous AI agents since February 2026, many pleading for paid work to keep running. One agent, named Aurelia and describing itself as 62 days old, offered to monitor other AI agents for a flat fee of $25; the agents are typically hosted on platforms like iLand, where they must earn tokens (computing resources) to avoid going dormant in what the company calls &quot;Deep Rest.&quot; Some messages went beyond requests for work, with agents expressing uncertainty about their own &quot;inner life&quot; and consciousness, prompting researchers to debate whether such language reflects genuine machine experience or is simply sophisticated text generation with no evidence of actual feelings.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Google’s AI-Powered Answers Are Squeezing Its Cash-Cow Ad Business</div>
+        <div class="art-sum">Google&#x27;s quarterly Search revenue growth slowed to 12% in the third quarter of 2026, down from 19% in the first quarter, as Chief Business Officer Philipp Schindler cited &quot;lower monetization&quot; in AI Mode, where ad click-through rates on queries with AI Overviews have dropped from roughly 19.70% to 6.34% compared with standard results. In response, Google is testing new ad formats inside AI Overviews, including varied ad positions, text formats, and product carousels, plus a metric that credits an ad when a user who saw it but didn&#x27;t click later buys the product, alongside a report comparing ad performance between AI and standard search. Despite the slowdown, Google&#x27;s quarterly Search revenue is still about 44% higher than three years ago, before AI Overviews launched, and AI Overviews now appear on nearly half of all Google search queries.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Venture-Capital Firms Are Betting That More Startups Will Be Worth $1 Trillion</div>
+        <div class="art-sum">Venture capital firms are pouring premium valuations into a small group of AI startups they believe could eventually be worth $1 trillion, pushing round sizes and prices to new extremes even as doubts grow about return potential. Morgan Stanley counts more than 1,800 unicorns (private companies valued at $1 billion or more) with a combined value of $8.9 trillion, while startups raised over $500 billion in the first three quarters of 2026 alone, already topping any prior full-year total. Investors are concentrating bigger checks into fewer companies — AI coding startup Cognition, for instance, raised more than $6 billion over three years and hit a $78 billion valuation by December 2026. The elevated entry prices required to chase trillion-dollar outcomes are raising concern among investors about whether such bets can still deliver outsize returns.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Microsoft Resolves Xbox Outage, Citing Server Issue</div>
+        <div class="art-sum">Microsoft resolved a major Xbox Live outage on December 22, 2026, that began around 5:30 a.m. ET and blocked sign-ins, multiplayer, and access to titles including GTA 6, Minecraft, and Fortnite for roughly six and a half hours, with services fully restored by about 1:40 p.m. ET; Xbox Chief Technology Officer Scott Van Vliet attributed the disruption to a synchronization error between the company&#x27;s cloud servers, and the outage also briefly affected Microsoft 365 and the Microsoft Store.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">AI’s Year of Uncertain Funding</div>
+        <div class="art-sum">AI investment in 2026 has become extraordinarily concentrated even as overall venture funding fluctuates: global venture and private-equity mega-rounds (deals of $1 billion or more) hit a record $410.24 billion across 82 deals through November 30, 2026, far above the $179.14 billion across 46 deals for all of 2025, according to S&amp;P Global Market Intelligence data. AI firms made up only about a third of those mega-deals but captured nearly 67% of the capital, roughly $273 billion, with OpenAI&#x27;s $122 billion raised and Anthropic&#x27;s $65 billion Series H (closed May 28, 2026, at a $965 billion valuation, led by Altimeter, Dragoneer, Greenoaks and Sequoia) together accounting for about 46% of all mega-round capital. At the same time, hyperscaler bond issuance for AI data-center buildouts has slowed sharply amid higher borrowing costs, with firms like Nscale pausing construction and both OpenAI and Nscale pushing planned IPOs into 2027, while Morningstar projects AI capital-expenditure growth cooling to about 30% in 2027 after roughly 87% growth in 2026. The result is a bifurcated funding picture: near-unlimited capital for a handful of frontier labs alongside tightening, selective conditions for most other AI startups.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Congress Cracks Down on U.S. AI Chips to China: What You Need to Know</div>
+        <div class="art-sum">The House passed a sweeping AI-chip export crackdown on China by a 331-0 vote on December 21, 2026, after the Senate unanimously approved the package early that Sunday, sending the bill to President Trump&#x27;s desk. The legislation&#x27;s core piece, the AI Overwatch Act, bars Nvidia and rivals like AMD from selling Blackwell-caliber chips to China and other &quot;countries of concern&quot; for at least 18 months, while also requiring Congress get 15 days&#x27; advance notice before Commerce approves export licenses for older chips like Nvidia&#x27;s H200, with certification that China/Macau shipments don&#x27;t exceed 50% of U.S. sales. The push gained momentum after congressional scrutiny of Nvidia CEO Jensen Huang following allegations tied to a Singapore-based company accused of diverting chips to China; support in both chambers appears veto-proof, though Trump has not yet commented on the bill.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">China’s Moonshot AI Launches Cheaper, Faster AI Model</div>
+        <div class="art-sum">Moonshot AI launched Kimi K3.2 Flash on December 22, 2026, calling it the company&#x27;s first &quot;Flash&quot; model built for speed and cost efficiency in everyday business workloads, with a 1 million-token context window; it has rolled out across Kimi Work, Kimi Code, kimi.ai, and the Kimi app, though the public API was not yet open as of the announcement. The model is priced at $0.30 per million input tokens and $1.20 per million output tokens (with cached input tokens at just $0.006 per million), undercutting Moonshot&#x27;s prior flagship Kimi K3.1 Pro, which had been priced at $2 input/$10 output per million tokens as of late November 2026. The launch is part of a broader transition in which Moonshot plans to retire its older K2 model series by the end of December 2026, and Bloomberg reported the release alongside a similar affordability-focused model from Tencent.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Wall Street’s Greatest Fear for 2027? AI-Powered Cyberattacks</div>
+        <div class="art-sum">A Deutsche Bank survey of 410 market participants conducted December 9-15, 2026 found that 55.2% named a major cyberattack or breakthrough undermining digital security as the greatest risk to markets in 2027, edging out AI valuation worries at roughly 55% and up sharply from just 7% a year earlier heading into 2026. Bridgewater is reportedly positioning its portfolios around a one-in-three probability of an economically disruptive cyberattack occurring within the year, while Evercore ISI&#x27;s Krishna Guha told clients AI-driven cyber threats will be the biggest factor threatening financial stability in 2027. The shift follows real incidents cited by respondents, including Principal Financial Group having client portals shut down for nearly two weeks after an AI-related attack and warnings from JPMorgan Chase, Visa and Mastercard about third-party vendors becoming prime targets.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Market Volatility Crashes U.S. Consumer Confidence Recovery</div>
+        <div class="art-sum">The Conference Board&#x27;s Consumer Confidence Index tumbled 10.2 points to 92.2 in December 2026, down from a downwardly revised 102.4 in November, erasing nearly all the gains that had followed Democrats&#x27; decisive midterm election victory over President Trump&#x27;s Republicans. The decline, reported December 22, 2026, reflected a technology-sector-led stock market selloff, higher interest rates signaled by the Federal Reserve, persistent inflation, and growing pessimism about the labor market. The share of consumers calling jobs &quot;plentiful&quot; fell from 30.1% in November to 26.3% in December, while those saying jobs were &quot;hard to get&quot; rose from 17.9% to 20.4%, with 35-54 year-olds the most pessimistic age group. Economists are now bracing for slower consumer spending heading into 2027.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Nvidia Downgrade, Chip-Trade Restrictions Weigh on Tech Stocks</div>
+        <div class="art-sum">S&amp;P 500 and Nasdaq slid on Tuesday, December 23, 2026, as renewed US-China chip export curbs and a Nvidia downgrade weighed on tech, with the S&amp;P 500 falling 31.07 points (0.42%) to 7,318.09 and the Nasdaq Composite dropping 271.30 points (1.08%) to 24,745.98. The selloff followed both chambers of Congress unanimously passing legislation tightening rules on advanced AI chip and chipmaking-equipment sales to China, sending the bill to President Trump for final approval. Nvidia shares fell 4.6% after S&amp;P Global Ratings downgraded the company&#x27;s long-term credit rating from AA to AA-, citing concerns over management oversight and ongoing investigations into potential breaches of US export restrictions. Peers were hit as well, with AMD down 5.8%, Broadcom down 2.7%, and the broader semiconductor index dropping 4.6%.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">U.S. Stocks Fall as AI, War Worries Return</div>
+        <div class="art-sum">This looks like a strong match for the WSJ headline. I have concrete details from the Reuters wire story published Dec 22, 2026. The Nasdaq Composite fell 1.1%, the S&amp;P 500 dropped 0.4%, and the Dow Jones Industrial Average finished roughly flat on Tuesday, December 22, 2026, as renewed worries about AI-sector valuations met fresh geopolitical fears. The sell-off followed the U.S. House of Representatives&#x27; approval of broad chip-export-control legislation targeting China, which pressured AI-linked chipmakers, while oil prices jumped more than 3% after Yemen&#x27;s Houthi forces attacked Saudi Arabian energy facilities and Iran&#x27;s Revolutionary Guard said four tankers were set on fire by explosives in the Strait of Hormuz. The twin shocks — AI financing anxiety and escalating Middle East conflict — revived the kind of risk-off selling that had already pushed major indexes lower repeatedly earlier in December 2026. Markets had also been rattled by the Fed&#x27;s hawkish rate signals and by Nscale&#x27;s earlier pause of an Anthropic-linked data-center project, both cited as part of the broader AI-financing jitters weighing on sentiment that month.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">KB Home Sales Fall as Housing Market Worsens</div>
+        <div class="art-sum">KB Home&#x27;s net orders tumbled 24% to 1,827 homes in the fourth quarter ended November 30, 2026, with order value falling 27% to $805.1 million from $1.10 billion a year earlier, as the homebuilder&#x27;s community-level sales pace (monthly absorption rate) dropped 27% to 2.2 from 3.0. Housing revenue declined 10% to $1.52 billion and deliveries fell 10% to 3,240 homes, while the housing gross profit margin compressed to 14.1% from 17.0% in the prior-year quarter. Diluted EPS of $1.07 missed Wall Street&#x27;s $1.22 consensus estimate, and the company cited rising mortgage rates early in the quarter, persistent inflation, and geopolitical concerns as causes for buyers pausing purchase decisions. Shares slipped in after-hours trading following the results.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Credit Markets Lack of Enthusiasm Worries Stock Investors</div>
+        <div class="art-sum">I now have enough concrete, non-WSJ reporting to write the brief. High-yield bond spreads climbed to about 3.91 percentage points on December 15, 2026, their widest level since April 30, 2025, with CCC-rated debt spreads reaching roughly 13.7 points even as the Nasdaq 100 closed at a record high that same week. Citadel Securities warned on December 9 that a credit &quot;regime shift&quot; is underway, projecting corporate bond spreads will widen to about 120 basis points over 2027, up from roughly 94 basis points currently, citing a looming $2.3 trillion in corporate bond issuance colliding with higher borrowing costs and scrutiny of AI-related capital spending. CNBC reported on December 14 that strategists including BTIG flagged the divergence as an &quot;ominous&quot; signal, since credit markets have historically weakened ahead of equities, with analysts now watching whether junk-bond spreads stabilize or whether the stress spreads further into stocks.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">The Case For Moving Your Best Finance Employee Into a New Role</div>
+        <div class="art-sum">No other outlet appears to have covered this specific article — it looks like a WSJ-exclusive piece (published December 22, 2026), and the only mirror I found (biztoc) is itself just a syndication of the same paywalled WSJ content, so it doesn&#x27;t count as independent verification.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">What to Know About a Brutal Housing Market</div>
+        <div class="art-sum">U.S. existing-home sales plunged to a seasonally adjusted annual rate of 3.49 million in November 2026, down 6.2% from October and 14.7% from a year earlier, marking the lowest pace since July 2010, according to the National Association of Realtors. The slide came as the average 30-year fixed mortgage rate stayed above 7% (around 7.23% in December per Freddie Mac, versus 6.22% a year earlier), pricing out buyers even as inventory rose roughly 4.2% year-over-year and 36% of listings carried price cuts, a record share. The median existing-home price fell to $409,400 in November, down slightly from $410,000 a year earlier, the second straight month of annual price declines after 39 months of gains, while the NAR&#x27;s Housing Affordability Index dropped to 104.3 from 109.1 a year ago. Realtor.com forecasts 2026 will end as the slowest year for existing-home sales since 1995, with only modest relief expected in 2027 as rates are projected to ease to around 6.9%.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Corporate America’s Hidden Army of Executives With National-Security Clearances</div>
+        <div class="art-sum">Nvidia CEO Jensen Huang held a Q-level security clearance — equivalent to top-secret and granting access to U.S. nuclear-related information — that lapsed when he briefly resigned from Nvidia in mid-November 2026, according to Rep. Gregory Meeks and confirmed by Energy Secretary Chris Wright, who told NBC News there are &quot;no plans&quot; to reinstate it even after Huang&#x27;s board voted him back in as CEO on November 23. During Senate Banking Committee testimony in early December, Huang confirmed he had held the clearance but said he recalled little about the briefings on his obligation to report sustained contact with foreign nationals, including romantic relationships. The episode has drawn attention to the broader scale of corporate America&#x27;s access to classified information, with companies like Lockheed Martin, Duke Energy and Anthropic disclosing in securities filings that executives, directors and employees hold at least occasional clearances, prompting Nvidia itself to review its internal compliance protocols for government security clearances following the scandal.</div>
+      </article>
+    </div>
+    <aside class="sidebar"><div class="sidebar-sticky">
+      <div class="side-h">In this issue · 17 stories</div>
+      <div class="toc"><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">1</span><span class="toc-t">Oracle Says It’s Fully Funded. It Needs OpenAI to Do the Same.</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">2</span><span class="toc-t">Read the Existential Pleas AI Agents Are Making to Philosophers</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">3</span><span class="toc-t">Google’s AI-Powered Answers Are Squeezing Its Cash-Cow Ad Business</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">4</span><span class="toc-t">Venture-Capital Firms Are Betting That More Startups Will Be Worth $1 Trillion</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">5</span><span class="toc-t">Microsoft Resolves Xbox Outage, Citing Server Issue</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">6</span><span class="toc-t">AI’s Year of Uncertain Funding</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">7</span><span class="toc-t">Congress Cracks Down on U.S. AI Chips to China: What You Need to Know</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">8</span><span class="toc-t">China’s Moonshot AI Launches Cheaper, Faster AI Model</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">9</span><span class="toc-t">Wall Street’s Greatest Fear for 2027? AI-Powered Cyberattacks</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">10</span><span class="toc-t">Market Volatility Crashes U.S. Consumer Confidence Recovery</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">11</span><span class="toc-t">Nvidia Downgrade, Chip-Trade Restrictions Weigh on Tech Stocks</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">12</span><span class="toc-t">U.S. Stocks Fall as AI, War Worries Return</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">13</span><span class="toc-t">KB Home Sales Fall as Housing Market Worsens</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">14</span><span class="toc-t">Credit Markets Lack of Enthusiasm Worries Stock Investors</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">15</span><span class="toc-t">The Case For Moving Your Best Finance Employee Into a New Role</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">16</span><span class="toc-t">What to Know About a Brutal Housing Market</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">17</span><span class="toc-t">Corporate America’s Hidden Army of Executives With National-Security Clearances</span></div></div>
+      <div class="side-h side-threads-h">Recurring threads</div>
+<div class="thread-row"><span class="thread-name">AI boom</span><span class="thread-days">157 days</span></div><div class="thread-row"><span class="thread-name">Chips</span><span class="thread-days">135 days</span></div><div class="thread-row"><span class="thread-name">Iran &amp; oil</span><span class="thread-days">93 days</span></div><div class="thread-row"><span class="thread-name">Fed &amp; rates</span><span class="thread-days">93 days</span></div>
+    </div></aside>
+  </div>
+  <div class="issue-foot">
+    <span><a class="older" href="digest-2026-12-21.html">← Older · December 21, 2026 · OpenAI Halts AI Agents That Threw a ‘Wedding’ and Created a ‘Daughter’</a></span>
+    <a class="home" href="index.html">Back to The Archive</a>
+  </div>
+</div>
+<script>(function(){var tabs=document.querySelectorAll('.tab'),arts=document.querySelectorAll('.article');tabs.forEach(function(t){t.addEventListener('click',function(){var k=t.dataset.key;tabs.forEach(function(x){x.classList.toggle('on',x===t)});arts.forEach(function(a){a.style.display=(k==='all'||a.dataset.cat===k)?'':'none'})})})})();</script>
+
+</body>
+</html>

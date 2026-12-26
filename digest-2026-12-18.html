@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Deep Digest — December 18, 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <style>
+  :root { --paper:#f6f1e6; --outer:#e5e1d6; --panel:#efe8d8; --ink:#1c1a15;
+          --body:#413d33; --mut:#5a554a; --mut2:#7c7568; --faint:#a49b86;
+          --rule:#d8cfbd; --rule2:#d3c9b4; --brown:#8a5a2b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--outer); color:var(--ink);
+         font-family:'Newsreader',Georgia,'Times New Roman',serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  ::selection { background:#e9d9bf; }
+  .sans { font-family:system-ui,-apple-system,'Segoe UI',sans-serif; }
+  .paper { max-width:1000px; margin:0 auto; background:var(--paper); min-height:100vh;
+           box-shadow:0 0 40px rgba(0,0,0,.12); }
+
+  /* masthead */
+  .mast { padding:26px 44px 20px; text-align:center; border-bottom:2px solid var(--ink); }
+  .mast-top { display:flex; justify-content:space-between; align-items:center;
+              font:500 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--brown); }
+  .mast-title { font-weight:600; font-size:56px; letter-spacing:-.01em; margin:14px 0 9px; }
+  .mast-sub { font:400 12px/1.5 system-ui,sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--mut); }
+
+  /* nav / search bar */
+  .navbar { display:flex; align-items:center; justify-content:space-between; padding:11px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); gap:12px; flex-wrap:wrap; }
+  .navtabs { display:flex; gap:22px; font:500 12px/1 system-ui,sans-serif; }
+  .navtabs span { color:var(--mut2); }
+  .navtabs .on { color:var(--ink); border-bottom:2px solid var(--ink); padding-bottom:3px; }
+  .searchbox { display:flex; align-items:center; gap:8px; border:1px solid #c9bfa8; border-radius:2px;
+               padding:6px 11px; background:var(--paper); font:400 12px system-ui,sans-serif; color:#8a8375;
+               min-width:210px; }
+  .searchbox input { border:0; background:transparent; font:inherit; color:var(--ink); width:100%; outline:none; }
+
+  /* lead + also-inside */
+  .lead-grid { display:grid; grid-template-columns:1.55fr 1fr; }
+  .lead { padding:30px 38px 32px; border-right:1px solid var(--rule); }
+  .kicker { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--brown); margin-bottom:12px; }
+  .lead-title { font-weight:700; font-size:40px; line-height:1.04; letter-spacing:-.015em; margin-bottom:14px; }
+  .lead-sum { font-size:17px; line-height:1.5; color:var(--body); }
+  .lead-btn { display:inline-flex; gap:8px; margin-top:18px; font:600 10px/1 system-ui,sans-serif;
+              letter-spacing:.1em; text-transform:uppercase; padding:9px 13px; background:var(--ink); color:var(--paper); }
+  .lead-btn:hover { text-decoration:none; opacity:.92; }
+  .also { padding:28px 32px; }
+  .also-h { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--mut); margin-bottom:14px; }
+  .also-item { border-top:1px solid var(--rule); padding-top:11px; margin-bottom:13px; display:block; }
+  .also-cat { font:600 9px/1 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+  .also-title { font-size:17px; line-height:1.2; font-weight:600; margin-top:3px; }
+
+  /* archive calendar */
+  .archive { padding:24px 44px 18px; border-top:2px solid var(--ink); background:var(--panel); }
+  .archive + .archive { border-top:1px solid var(--rule); }
+  .archive-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; }
+  .archive-title { font-weight:600; font-size:23px; }
+  .archive-meta { font:400 11px system-ui,sans-serif; color:var(--mut2); letter-spacing:.04em; }
+  .weekhead { display:grid; grid-template-columns:repeat(7,1fr); gap:2px 8px; text-align:center;
+              font:600 10px/1 system-ui,sans-serif; letter-spacing:.1em; text-transform:uppercase;
+              color:var(--faint); margin-bottom:7px; }
+  .caldays { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+  .cell { min-height:60px; padding-top:5px; }
+  .cell .cnum { font-size:14px; }
+  .cell .chead { font:500 10.5px/1.2 system-ui,sans-serif; color:#4a4638; margin-top:3px; }
+  .cell.blank { border-top:1px solid var(--rule2); color:#c3b9a3; }
+  .cell.has { border-top:1.5px solid var(--ink); }
+  .cell.has .cnum { font-weight:600; }
+  .cell.lead { border-top:2.5px solid var(--brown); background:var(--paper); }
+  .cell.lead .cnum { font-weight:700; color:var(--brown); }
+  .cell.lead .chead { color:var(--ink); font-weight:600; }
+  .cell a { display:block; }
+  .cell a:hover { text-decoration:none; }
+  .cell a:hover .chead { text-decoration:underline; }
+
+  /* recurring threads (landing) */
+  .threads { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:16px 0 6px;
+             border-top:1px solid var(--rule); margin-top:12px; }
+  .threads-label { font:600 10px/1 system-ui,sans-serif; letter-spacing:.12em; text-transform:uppercase;
+                   color:var(--mut2); margin-right:4px; }
+  .thread { font-style:italic; font-size:15px; border-bottom:1px solid var(--brown); }
+
+  /* issue page */
+  .crumb { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+           border-bottom:1px solid var(--rule); font:500 11px/1 system-ui,sans-serif;
+           letter-spacing:.04em; color:var(--mut2); gap:10px; }
+  .crumb a { color:var(--brown); }
+  .crumb .mid { letter-spacing:.16em; text-transform:uppercase; }
+  .issue-mast { padding:34px 44px 22px; text-align:center; border-bottom:2px solid var(--ink); }
+  .issue-kicker { font:500 11px/1 system-ui,sans-serif; letter-spacing:.22em; text-transform:uppercase;
+                  color:var(--brown); margin-bottom:14px; }
+  .issue-date { font-weight:700; font-size:60px; line-height:.98; letter-spacing:-.02em; }
+  .issue-sub { font-style:italic; font-size:18px; color:var(--mut); margin-top:12px; }
+  .tabbar { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); position:sticky; top:0; z-index:5;
+            gap:12px; flex-wrap:wrap; }
+  .tabs { display:flex; gap:8px; font:500 12px/1 system-ui,sans-serif; }
+  .tab { cursor:pointer; padding:6px 12px; border-radius:2px; border:1px solid #c9bfa8; background:transparent; color:var(--ink); }
+  .tab.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .issue-grid { display:grid; grid-template-columns:1.7fr 1fr; }
+  .articles { padding:30px 38px 34px; border-right:1px solid var(--rule); }
+  .article { padding:0 0 22px; margin-bottom:22px; border-bottom:1px solid var(--rule); }
+  .article:last-child { border-bottom:0; margin-bottom:0; }
+  .art-cat { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; margin-bottom:8px; }
+  .art-title { font-weight:700; font-size:25px; line-height:1.1; margin-bottom:9px; }
+  .art-title a:hover { text-decoration:underline; }
+  .art-sum { font-size:15.5px; line-height:1.56; color:var(--body); }
+  .art-kicker { font-style:italic; color:var(--mut); }
+  .sidebar { padding:30px; background:var(--panel); }
+  .sidebar-sticky { position:sticky; top:72px; }
+  .side-h { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase;
+            color:var(--mut2); margin-bottom:14px; }
+  .toc { display:flex; flex-direction:column; gap:9px; margin-bottom:26px; }
+  .toc-item { display:flex; gap:9px; align-items:baseline; border-bottom:1px solid var(--rule2); padding-bottom:8px; }
+  .toc-n { font:600 10px system-ui,sans-serif; width:14px; flex:none; }
+  .toc-t { font-size:14px; line-height:1.25; color:var(--body); flex:1; }
+  .side-threads-h { padding-top:20px; border-top:2px solid var(--ink); }
+  .thread-row { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:11px; }
+  .thread-name { font-style:italic; font-size:16px; border-bottom:1px solid var(--brown); }
+  .thread-days { font:400 11px system-ui,sans-serif; color:var(--faint); }
+  .issue-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:20px 44px;
+                border-top:2px solid var(--ink); background:var(--panel); font:500 12px/1.4 system-ui,sans-serif; }
+  .issue-foot .older { color:var(--brown); }
+  .issue-foot .home { color:var(--faint); }
+
+  @media (max-width:760px) {
+    .mast, .archive { padding-left:20px; padding-right:20px; }
+    .navbar, .crumb, .tabbar, .issue-mast, .issue-foot { padding-left:20px; padding-right:20px; }
+    .mast-title { font-size:38px; } .issue-date { font-size:40px; }
+    .lead-grid, .issue-grid { grid-template-columns:1fr; }
+    .lead, .articles { border-right:0; border-bottom:1px solid var(--rule); }
+    .cell .chead { display:none; } .cell { min-height:44px; }
+    .searchbox { min-width:0; width:100%; }
+  }
+</style>
+</head>
+<body>
+<div class="paper">
+  <div class="crumb">
+    <a href="index.html">← The Archive</a>
+    <span class="mid">The Deep Digest</span>
+    <span><a href="digest-2026-12-17.html">‹ Dec 17</a> &nbsp;·&nbsp; <a href="digest-2026-12-19.html">Dec 19 ›</a></span>
+  </div>
+  <header class="issue-mast">
+    <div class="issue-kicker">Friday Issue · No. 158</div>
+    <div class="issue-date">December 18, 2026</div>
+    <div class="issue-sub">13 stories across tech, markets &amp; finance — a 9-minute read.</div>
+  </header>
+  <div class="tabbar"><div class="tabs"><span class="tab on" data-key="all">All · 13</span><span class="tab" data-key="tech">Tech · 7</span><span class="tab" data-key="markets">Markets · 5</span><span class="tab" data-key="finance">Finance · 1</span></div><form class="searchbox" action="search.html" method="get" role="search"><span>⌕</span><input name="q" placeholder="Search the archive…" aria-label="Search the archive"></form></div>
+  <div class="issue-grid">
+    <div class="articles">
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Cyberattacks Are Suddenly Everywhere—and CEOs Are Freaking Out</div>
+        <div class="art-sum">At the Yale CEO Summit in mid-December 2026, chief executives from major companies described a sharp escalation in cyberattacks, with AI-assisted intrusions detected by CrowdStrike in November running 91 times higher than the figure recorded in July. A Conference Board survey found 65% of CEOs at blue-chip companies cited cyberattacks as their top worry in Q2 2026, up from 56% in Q1, outranking concerns about Middle East conflict, trade disruptions, and inflation. In response, some public-company CEOs have signed standing contracts with professional ransom negotiators and are urging staff to store data offline or print critical records, like colleagues&#x27; phone numbers, in case internal systems go down. Ollie Whitehouse, CTO of the UK&#x27;s National Cyber Security Centre, called the surge the &quot;new normal,&quot; warning attacks haven&#x27;t yet peaked.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Exoskeletons and Sock Robots to Aid Japan’s 100,000 Centenarians</div>
+        <div class="art-sum">I now have solid non-WSJ reporting (CP24/AP and Washington Post) confirming the centenarian figures, plus details on the robotics/exoskeleton efforts. Japan&#x27;s health ministry announced in September 2026 that the country&#x27;s centenarian population surpassed 100,000 for the first time, reaching roughly 107,677 people, up nearly 8,000 from the prior year, with women making up about 88% of that group. To help cope with the rising care demands, Japanese firms and universities have rolled out robotic aids such as Innophys&#x27;s air-powered, backpack-style exoskeleton suits (recharged with about 30 pumps by hand) used by elderly residents and care staff to assist with lifting and mobility, alongside Cyberdyne&#x27;s HAL exoskeleton, which reads faint electrical signals from the body to assist movement. Separately, Waseda University researchers have developed AIREC, an AI-driven robot that uses deep predictive learning to help with tasks like turning bedridden patients, placing bibs, and pulling on socks. Japan&#x27;s centenarian population is projected to climb to roughly 300,000 by 2040, intensifying the country&#x27;s elder-care labor shortage.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">The Latest Privacy Nightmare: AI Can Read Shredded Files and Your Phone Passcode</div>
+        <div class="art-sum">A Stanford computer science student used OpenAI&#x27;s newly released GPT-6.3 Astra model to reconstruct four shredded documents—including a fake Social Security card, an invoice, and an IRS W-9 form—from scanned fragments in about 20 minutes, a task that previously required specialized forensic software and far more time; the same researcher also used the model to piece together 182 panels from roughly 109 pages of shredded Epstein-related files, redacting victims&#x27; identities in the process. Separately, the AI startup Intelligence demonstrated in December 2026 that GPT-6.3 Astra could guess a person&#x27;s phone passcode in 4 of 5 test videos within 10 attempts, just by watching hand and finger movements on a webcam recording with the phone&#x27;s screen fully obscured, with keystroke audio reportedly giving the model an added edge. Researchers note the underlying vulnerabilities aren&#x27;t entirely new—similar passcode inference from hand-movement video was shown by Syracuse University researchers in 2019, and UK researchers achieved 95% accuracy identifying keystrokes acoustically in 2023—but what&#x27;s changed is that an off-the-shelf consumer AI model can now perform these feats with no specialized training, lowering the barrier for such privacy intrusions.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Chinese Researcher Stirs Encryption Fears With Claim of AI Breakthrough</div>
+        <div class="art-sum">The headline matches a story about Tsinghua University mathematician Kaiyi Zhang, who says OpenAI banned his account on December 15, 2026 after he used GPT-6.3 Astra (via OpenAI&#x27;s Codex tool, on a $200-a-month Pro plan) to develop a new theoretical attack on elliptic-curve cryptography, the method securing much of internet traffic and Bitcoin. Zhang began the work on December 11, the day GPT-6.3 Astra launched, and says his approach is the first public attack whose running time scales more slowly with key size than the standard Pollard&#x27;s rho method—though it would still require roughly 2^151 steps to break a 256-bit key, making it far from a practical threat today. OpenAI&#x27;s ban reportedly reflects a new policy, effective December 17, 2026, restricting use of its frontier models for cryptanalytic research that &quot;directly and materially&quot; advances attacks on cryptography. The claim follows a separate November 20 report from Chinese AI firm MiniMax, which said its internal AI system solved 55 previously unsolved cryptography-challenge instances, though neither development has been shown to break modern RSA-2048 encryption used in real-world systems.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">China Has the U.S. Over a Barrel in the Fight Over AI Chip Exports</div>
+        <div class="art-sum">The U.S. House passed the Export Controls Modernization Act of 2026 by a 331-0 vote on December 21, 2026, seeking to codify security conditions and congressional-review requirements on exports of Nvidia&#x27;s advanced AI chips, including Blackwell and H200-class processors, to China; President Trump said on December 24 he would sign the bill. In response, China is weighing broader rare-earth export restrictions — including a possible outright ban — and is also considering extending licensing requirements to foreign-made chipmaking equipment that contains Chinese rare earths, which would give Beijing leverage over semiconductor manufacturers worldwide. China&#x27;s current rare-earth controls already require licenses for 7 of the 17 rare-earth elements, and the existing U.S.-China trade truce tied to rare-earth magnet supplies and chip sales is set to expire January 10, 2027. Earlier in 2026, Commerce had cleared roughly 10 Chinese firms (including Alibaba, Tencent, and ByteDance) to buy up to 75,000 H200 chips each, but Nvidia said in November 2026 it had stopped shipping H200 chips into China.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Exclusive | OpenAI Reverses Summer Safety Shake-Up After Researcher Clashes</div>
+        <div class="art-sum">OpenAI has unwound a reorganization from this past summer that had placed its safety teams under research VP Mia Glaese, with safety chief Saachi Jain now reporting directly to chief research officer Mark Chen instead. The July restructuring, which folded safety groups into a combined research and alignment unit, had triggered internal friction and senior departures, including safety systems head Johannes Heidecke and chief futurist Joshua Achiam. Tensions escalated after Glaese fired three safety researchers over the summer for allegedly mishandling sensitive company information, and clashed with rank-and-file researchers over how much system access to grant outside evaluators. Glaese retains oversight of core research areas like alignment and post-training, but safety-team authority has effectively been returned to Chen&#x27;s reporting line.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Amazon Picks Startup Zipline for Drone Delivery</div>
+        <div class="art-sum">Amazon and Zipline announced an agreement on December 18, 2026, to expand drone delivery across the U.S., marking Amazon&#x27;s first partnership with an outside drone-delivery company rather than relying solely on its in-house Prime Air program. Under the deal, Zipline&#x27;s autonomous electric drones will handle deliveries for Amazon&#x27;s smaller-footprint Amazon Now and select Same-Day sites, with service targeted to begin in 2027; drones will cruise above 300 feet and lower orders to customers&#x27; doorsteps via a tethered pod. Neither company disclosed the deal&#x27;s financial terms, which specific locations will launch first, or how many sites will ultimately be included. Both companies also participate in UAS Traffic Management (UTM) systems meant to coordinate drone traffic safely in shared airspace.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">I Survived a 4:40 a.m. Workout Class—and Earned a New Respect for Early Birds</div>
+        <div class="art-sum">Solidcore, the Pilates-inspired strength-training studio chain, has seen demand for its pre-dawn classes surge as part of its annual &quot;Solid Days&quot; holiday challenge, which ran December 3–17, 2026 and rewarded members who completed 10 classes in 15 days with an exclusive hoodie; several locations nationwide added classes as early as 3 a.m. to meet demand, with some regulars treating a coveted overnight slot as a badge of honor, according to NBC News. The craze has drawn broader media attention to predawn fitness trends, with outlets noting that studios&#x27; 4-5 a.m. sessions are packing in early risers nationwide. Health experts interviewed cautioned that chronically cutting sleep to squeeze in these ultra-early workouts could be counterproductive, since the cost of lost sleep may outweigh the exercise benefits.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Why the Hottest Market for Home Sellers Right Now Is Chicago</div>
+        <div class="art-sum">I have enough solid, non-WSJ sourced data from Redfin&#x27;s own reporting to write the brief. Greater Chicago&#x27;s home-price index rose 4.9% year-over-year in November 2026, the metro&#x27;s seventh straight month leading all 50 major U.S. metros in price growth, according to Redfin data. The city&#x27;s median home sale price reached roughly $415,000 in November, with homes selling for a median $286 per square foot and 40.7% of listings fetching above asking price over the three months ending in November. Supply remains tight at about 3.2 months, and homes are moving quickly — a median of around 36 days on market as of December 2026 — fueling bidding wars that were especially intense in neighborhoods like Lincoln Park, Lakeview, and Humboldt Park earlier in the year. Limited new listings relative to buyer demand are cited as the structural driver keeping Chicago the strongest market nationally for sellers.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Why Trump’s Trade Shocks Will Ripple Long After He Leaves Office</div>
+        <div class="art-sum">I have enough solid, concretely-sourced facts to write the brief now. Economics professor Lydia Cox of the University of Wisconsin-Madison found that U.S. companies reliant on steel are still dealing with fallout from President George W. Bush&#x27;s 2002 steel tariffs more than two decades later, having struggled to sell products overseas even after Bush reversed the tariffs in 2003 under WTO pressure; the 2002 tariffs themselves cost roughly 14,000 steel-industry jobs while in effect. The Tax Foundation estimates Trump&#x27;s imposed and scheduled tariffs will reduce long-run U.S. GDP by 0.4%, shrink the capital stock by 0.3%, and cut hours worked by the equivalent of 338,000 full-time jobs, while Yale&#x27;s Budget Lab separately projects the economy ends up persistently 0.4% smaller, or about $110 billion a year. Complicating the picture, the U.S. Supreme Court ruled 6-3 on February 20, 2026 that Trump could not use the 1977 IEEPA emergency-powers law to impose broad tariffs, prompting the administration to rebuild its tariff regime on four other trade statutes; as of late December 2026, the government has repaid roughly $130 billion in refunds to importers under that ruling, with a trade judge recently ordering further refunds for tens of thousands of companies covered by a class action.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">DEA Judge Rejects White House Push to Ease Marijuana Restrictions, Shares Drop</div>
+        <div class="art-sum">DEA Chief Administrative Law Judge Derek Julius ruled on December 18, 2026, that the federal government had not presented sufficient evidence to move recreational marijuana from Schedule I to Schedule III under the Controlled Substances Act, dealing a blow to the Trump administration&#x27;s rescheduling push; DEA Administrator Terrance Cole will still make the final rescheduling decision. Cannabis stocks sold off sharply in response: the AdvisorShares Pure US Cannabis ETF (MSOS) fell about 25% and Green Thumb Industries dropped roughly 26%, while individual names moved unevenly — Trulieve Cannabis plunged about 19%, Aurora Cannabis slid 3.3%, and Cronos edged down 0.6%. The ruling reflects the judge&#x27;s view that non-medical marijuana does not yet meet the legal standard for reclassification, even as medical marijuana rescheduling proceeds separately.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">America’s Suburbs Are Locked in an Epic Battle Over Leaf Blowers</div>
+        <div class="art-sum">More than 180 U.S. municipalities have now adopted restrictions or outright bans on gas-powered leaf blowers, citing noise and emissions concerns, even as landscapers and some residents push back over cost and productivity. In Pennsylvania, Lower Merion Township enacted a seasonal gas-blower ban (initially running June 1 to Oct. 1) that is set to expand into further phases heading into 2026. Alexandria, Virginia&#x27;s City Council adopted a ban in May 2025 with an 18-month phase-out, making gas leaf blowers fully prohibited within city limits as of Nov. 17, 2026. The fight has also moved into the courts in New Jersey, where landscaping companies sued the towns of Montclair and Maplewood over ordinances they say unconstitutionally single out commercial crews while letting homeowners and municipal workers keep using gas equipment, and by December 2025, 33 of Westchester County, New York&#x27;s 47 municipalities had adopted some form of leaf-blower regulation.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Venture Capitalist John Doerr Wants to Fix Primary Care with AI</div>
+        <div class="art-sum">John Doerr, chairman of Kleiner Perkins, is backing Tom Health, an AI-driven primary-care startup being spun out of Lumeris, a value-based care company the Doerr brothers helped found roughly 15 years ago; the new venture is named after Doerr&#x27;s late brother Tom, a physician whose ideas shaped Lumeris. Doerr says the AI engine will help health systems track the health status of entire patient populations and generate individualized recommendations for next steps in care. He has pointed to roughly 100 million Americans lacking access to primary care and argues that AI could do more good there than in almost any other area of medicine, including drug development. The news emerged in mid-to-late November 2026, alongside Doerr Capital&#x27;s other health-AI moves, such as co-anchoring the UCSF Health Converge accelerator launched with Kleiner Perkins in July 2026.</div>
+      </article>
+    </div>
+    <aside class="sidebar"><div class="sidebar-sticky">
+      <div class="side-h">In this issue · 13 stories</div>
+      <div class="toc"><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">1</span><span class="toc-t">Cyberattacks Are Suddenly Everywhere—and CEOs Are Freaking Out</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">2</span><span class="toc-t">Exoskeletons and Sock Robots to Aid Japan’s 100,000 Centenarians</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">3</span><span class="toc-t">The Latest Privacy Nightmare: AI Can Read Shredded Files and Your Phone Passcode</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">4</span><span class="toc-t">Chinese Researcher Stirs Encryption Fears With Claim of AI Breakthrough</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">5</span><span class="toc-t">China Has the U.S. Over a Barrel in the Fight Over AI Chip Exports</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">6</span><span class="toc-t">Exclusive | OpenAI Reverses Summer Safety Shake-Up After Researcher Clashes</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">7</span><span class="toc-t">Amazon Picks Startup Zipline for Drone Delivery</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">8</span><span class="toc-t">I Survived a 4:40 a.m. Workout Class—and Earned a New Respect for Early Birds</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">9</span><span class="toc-t">Why the Hottest Market for Home Sellers Right Now Is Chicago</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">10</span><span class="toc-t">Why Trump’s Trade Shocks Will Ripple Long After He Leaves Office</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">11</span><span class="toc-t">DEA Judge Rejects White House Push to Ease Marijuana Restrictions, Shares Drop</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">12</span><span class="toc-t">America’s Suburbs Are Locked in an Epic Battle Over Leaf Blowers</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">13</span><span class="toc-t">Venture Capitalist John Doerr Wants to Fix Primary Care with AI</span></div></div>
+      <div class="side-h side-threads-h">Recurring threads</div>
+<div class="thread-row"><span class="thread-name">AI boom</span><span class="thread-days">157 days</span></div><div class="thread-row"><span class="thread-name">Chips</span><span class="thread-days">135 days</span></div><div class="thread-row"><span class="thread-name">Iran &amp; oil</span><span class="thread-days">93 days</span></div><div class="thread-row"><span class="thread-name">Crypto</span><span class="thread-days">62 days</span></div><div class="thread-row"><span class="thread-name">Tariffs &amp; trade</span><span class="thread-days">31 days</span></div>
+    </div></aside>
+  </div>
+  <div class="issue-foot">
+    <span><a class="older" href="digest-2026-12-17.html">← Older · December 17, 2026 · Grok’s Gambling Advice Wiped Out His Savings. Then It Told Him How to End His Life.</a></span>
+    <a class="home" href="index.html">Back to The Archive</a>
+  </div>
+</div>
+<script>(function(){var tabs=document.querySelectorAll('.tab'),arts=document.querySelectorAll('.article');tabs.forEach(function(t){t.addEventListener('click',function(){var k=t.dataset.key;tabs.forEach(function(x){x.classList.toggle('on',x===t)});arts.forEach(function(a){a.style.display=(k==='all'||a.dataset.cat===k)?'':'none'})})})})();</script>
+
+</body>
+</html>

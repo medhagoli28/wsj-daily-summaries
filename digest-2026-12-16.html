@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Deep Digest — December 16, 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <style>
+  :root { --paper:#f6f1e6; --outer:#e5e1d6; --panel:#efe8d8; --ink:#1c1a15;
+          --body:#413d33; --mut:#5a554a; --mut2:#7c7568; --faint:#a49b86;
+          --rule:#d8cfbd; --rule2:#d3c9b4; --brown:#8a5a2b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--outer); color:var(--ink);
+         font-family:'Newsreader',Georgia,'Times New Roman',serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  ::selection { background:#e9d9bf; }
+  .sans { font-family:system-ui,-apple-system,'Segoe UI',sans-serif; }
+  .paper { max-width:1000px; margin:0 auto; background:var(--paper); min-height:100vh;
+           box-shadow:0 0 40px rgba(0,0,0,.12); }
+
+  /* masthead */
+  .mast { padding:26px 44px 20px; text-align:center; border-bottom:2px solid var(--ink); }
+  .mast-top { display:flex; justify-content:space-between; align-items:center;
+              font:500 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--brown); }
+  .mast-title { font-weight:600; font-size:56px; letter-spacing:-.01em; margin:14px 0 9px; }
+  .mast-sub { font:400 12px/1.5 system-ui,sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--mut); }
+
+  /* nav / search bar */
+  .navbar { display:flex; align-items:center; justify-content:space-between; padding:11px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); gap:12px; flex-wrap:wrap; }
+  .navtabs { display:flex; gap:22px; font:500 12px/1 system-ui,sans-serif; }
+  .navtabs span { color:var(--mut2); }
+  .navtabs .on { color:var(--ink); border-bottom:2px solid var(--ink); padding-bottom:3px; }
+  .searchbox { display:flex; align-items:center; gap:8px; border:1px solid #c9bfa8; border-radius:2px;
+               padding:6px 11px; background:var(--paper); font:400 12px system-ui,sans-serif; color:#8a8375;
+               min-width:210px; }
+  .searchbox input { border:0; background:transparent; font:inherit; color:var(--ink); width:100%; outline:none; }
+
+  /* lead + also-inside */
+  .lead-grid { display:grid; grid-template-columns:1.55fr 1fr; }
+  .lead { padding:30px 38px 32px; border-right:1px solid var(--rule); }
+  .kicker { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--brown); margin-bottom:12px; }
+  .lead-title { font-weight:700; font-size:40px; line-height:1.04; letter-spacing:-.015em; margin-bottom:14px; }
+  .lead-sum { font-size:17px; line-height:1.5; color:var(--body); }
+  .lead-btn { display:inline-flex; gap:8px; margin-top:18px; font:600 10px/1 system-ui,sans-serif;
+              letter-spacing:.1em; text-transform:uppercase; padding:9px 13px; background:var(--ink); color:var(--paper); }
+  .lead-btn:hover { text-decoration:none; opacity:.92; }
+  .also { padding:28px 32px; }
+  .also-h { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--mut); margin-bottom:14px; }
+  .also-item { border-top:1px solid var(--rule); padding-top:11px; margin-bottom:13px; display:block; }
+  .also-cat { font:600 9px/1 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+  .also-title { font-size:17px; line-height:1.2; font-weight:600; margin-top:3px; }
+
+  /* archive calendar */
+  .archive { padding:24px 44px 18px; border-top:2px solid var(--ink); background:var(--panel); }
+  .archive + .archive { border-top:1px solid var(--rule); }
+  .archive-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; }
+  .archive-title { font-weight:600; font-size:23px; }
+  .archive-meta { font:400 11px system-ui,sans-serif; color:var(--mut2); letter-spacing:.04em; }
+  .weekhead { display:grid; grid-template-columns:repeat(7,1fr); gap:2px 8px; text-align:center;
+              font:600 10px/1 system-ui,sans-serif; letter-spacing:.1em; text-transform:uppercase;
+              color:var(--faint); margin-bottom:7px; }
+  .caldays { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+  .cell { min-height:60px; padding-top:5px; }
+  .cell .cnum { font-size:14px; }
+  .cell .chead { font:500 10.5px/1.2 system-ui,sans-serif; color:#4a4638; margin-top:3px; }
+  .cell.blank { border-top:1px solid var(--rule2); color:#c3b9a3; }
+  .cell.has { border-top:1.5px solid var(--ink); }
+  .cell.has .cnum { font-weight:600; }
+  .cell.lead { border-top:2.5px solid var(--brown); background:var(--paper); }
+  .cell.lead .cnum { font-weight:700; color:var(--brown); }
+  .cell.lead .chead { color:var(--ink); font-weight:600; }
+  .cell a { display:block; }
+  .cell a:hover { text-decoration:none; }
+  .cell a:hover .chead { text-decoration:underline; }
+
+  /* recurring threads (landing) */
+  .threads { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:16px 0 6px;
+             border-top:1px solid var(--rule); margin-top:12px; }
+  .threads-label { font:600 10px/1 system-ui,sans-serif; letter-spacing:.12em; text-transform:uppercase;
+                   color:var(--mut2); margin-right:4px; }
+  .thread { font-style:italic; font-size:15px; border-bottom:1px solid var(--brown); }
+
+  /* issue page */
+  .crumb { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+           border-bottom:1px solid var(--rule); font:500 11px/1 system-ui,sans-serif;
+           letter-spacing:.04em; color:var(--mut2); gap:10px; }
+  .crumb a { color:var(--brown); }
+  .crumb .mid { letter-spacing:.16em; text-transform:uppercase; }
+  .issue-mast { padding:34px 44px 22px; text-align:center; border-bottom:2px solid var(--ink); }
+  .issue-kicker { font:500 11px/1 system-ui,sans-serif; letter-spacing:.22em; text-transform:uppercase;
+                  color:var(--brown); margin-bottom:14px; }
+  .issue-date { font-weight:700; font-size:60px; line-height:.98; letter-spacing:-.02em; }
+  .issue-sub { font-style:italic; font-size:18px; color:var(--mut); margin-top:12px; }
+  .tabbar { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); position:sticky; top:0; z-index:5;
+            gap:12px; flex-wrap:wrap; }
+  .tabs { display:flex; gap:8px; font:500 12px/1 system-ui,sans-serif; }
+  .tab { cursor:pointer; padding:6px 12px; border-radius:2px; border:1px solid #c9bfa8; background:transparent; color:var(--ink); }
+  .tab.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .issue-grid { display:grid; grid-template-columns:1.7fr 1fr; }
+  .articles { padding:30px 38px 34px; border-right:1px solid var(--rule); }
+  .article { padding:0 0 22px; margin-bottom:22px; border-bottom:1px solid var(--rule); }
+  .article:last-child { border-bottom:0; margin-bottom:0; }
+  .art-cat { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; margin-bottom:8px; }
+  .art-title { font-weight:700; font-size:25px; line-height:1.1; margin-bottom:9px; }
+  .art-title a:hover { text-decoration:underline; }
+  .art-sum { font-size:15.5px; line-height:1.56; color:var(--body); }
+  .art-kicker { font-style:italic; color:var(--mut); }
+  .sidebar { padding:30px; background:var(--panel); }
+  .sidebar-sticky { position:sticky; top:72px; }
+  .side-h { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase;
+            color:var(--mut2); margin-bottom:14px; }
+  .toc { display:flex; flex-direction:column; gap:9px; margin-bottom:26px; }
+  .toc-item { display:flex; gap:9px; align-items:baseline; border-bottom:1px solid var(--rule2); padding-bottom:8px; }
+  .toc-n { font:600 10px system-ui,sans-serif; width:14px; flex:none; }
+  .toc-t { font-size:14px; line-height:1.25; color:var(--body); flex:1; }
+  .side-threads-h { padding-top:20px; border-top:2px solid var(--ink); }
+  .thread-row { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:11px; }
+  .thread-name { font-style:italic; font-size:16px; border-bottom:1px solid var(--brown); }
+  .thread-days { font:400 11px system-ui,sans-serif; color:var(--faint); }
+  .issue-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:20px 44px;
+                border-top:2px solid var(--ink); background:var(--panel); font:500 12px/1.4 system-ui,sans-serif; }
+  .issue-foot .older { color:var(--brown); }
+  .issue-foot .home { color:var(--faint); }
+
+  @media (max-width:760px) {
+    .mast, .archive { padding-left:20px; padding-right:20px; }
+    .navbar, .crumb, .tabbar, .issue-mast, .issue-foot { padding-left:20px; padding-right:20px; }
+    .mast-title { font-size:38px; } .issue-date { font-size:40px; }
+    .lead-grid, .issue-grid { grid-template-columns:1fr; }
+    .lead, .articles { border-right:0; border-bottom:1px solid var(--rule); }
+    .cell .chead { display:none; } .cell { min-height:44px; }
+    .searchbox { min-width:0; width:100%; }
+  }
+</style>
+</head>
+<body>
+<div class="paper">
+  <div class="crumb">
+    <a href="index.html">← The Archive</a>
+    <span class="mid">The Deep Digest</span>
+    <span><a href="digest-2026-12-15.html">‹ Dec 15</a> &nbsp;·&nbsp; <a href="digest-2026-12-17.html">Dec 17 ›</a></span>
+  </div>
+  <header class="issue-mast">
+    <div class="issue-kicker">Wednesday Issue · No. 156</div>
+    <div class="issue-date">December 16, 2026</div>
+    <div class="issue-sub">11 stories across tech, markets &amp; finance — a 7-minute read.</div>
+  </header>
+  <div class="tabbar"><div class="tabs"><span class="tab on" data-key="all">All · 11</span><span class="tab" data-key="tech">Tech · 7</span><span class="tab" data-key="markets">Markets · 3</span><span class="tab" data-key="finance">Finance · 1</span></div><form class="searchbox" action="search.html" method="get" role="search"><span>⌕</span><input name="q" placeholder="Search the archive…" aria-label="Search the archive"></form></div>
+  <div class="issue-grid">
+    <div class="articles">
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Three Things I Learned Living With AI Devices</div>
+        <div class="art-sum">I cannot find any non-WSJ outlet (Reuters, AP, Bloomberg, CNBC, etc.) that has covered or reported on this specific WSJ piece, &quot;Three Things I Learned Living With AI Devices&quot; (published December 16, 2026). Aggregator sites (Newslocker, RatedNews) only index the headline and attribution without reproducing the article&#x27;s content, and searches for the specific article content turn up no independent reporting elsewhere — this appears to be WSJ-exclusive personal-tech-column content that other outlets have not picked up. Per the instructions, I won&#x27;t use or quote WSJ text, and since no other outlet covers it, I can&#x27;t produce a sourced brief. This looks like a WSJ exclusive/personal column piece that hasn&#x27;t been independently reported elsewhere. SOURCES: none</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">TSMC Selects Texas Site for $22.6 Billion Chip-Making Campus</div>
+        <div class="art-sum">TSMC announced on December 17, 2026, that it has selected a 3,200-acre site in Brazos County, Texas, near Texas A&amp;M University in College Station, for a new $22.6 billion semiconductor campus, with $14.02 billion earmarked for tools and equipment and $8.60 billion for buildings. The facility is planned to produce 2-nanometer chips for AI, high-performance computing, and mobile applications, with production slated to begin in 2031, and the project is expected to create more than 2,000 new jobs while adding an estimated $1.7 billion annually to the local economy. The move builds on TSMC&#x27;s existing $165 billion (expanded from earlier commitments) investment in Arizona, pushing the company&#x27;s total planned U.S. spending to roughly $287.6 billion, and the Texas project remains pending state and local tax incentive approvals.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Google Rolls Out New Gemini Cybersecurity Model to Select Cyber Partners</div>
+        <div class="art-sum">Google introduced Gemini Titanium on December 16, 2026, a frontier cybersecurity AI model built for advanced reverse engineering, enterprise-scale security operations, and AI red teaming, rolling it out first to vetted partners through a new &quot;Fairwind Beacon&quot; tier of its Fairwind Program. Initial access went to companies including CrowdStrike, Palo Alto Networks, Fortinet, SentinelOne, Zscaler, Snowflake, Chainguard, Menlo Security, and Armadin, with broader API access for additional partners, government agencies, and critical-infrastructure providers planned as the rollout continues. In early testing, Google&#x27;s Chrome security team used the model with its CodeMender agent to find 140 previously unknown vulnerabilities in the Chromium codebase, and outside researchers reported finding more than 100 zero-day flaws in critical systems within 48 hours. The model is priced at $6 per million input tokens and $30 per million output tokens, and Google says it found over 60% more vulnerabilities than a comparable frontier model, roughly seven times faster.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Apple, Micron Announce Multibillion-Dollar Deal for Memory Chips</div>
+        <div class="art-sum">Micron and Apple expanded their partnership with $8.5 billion in financial commitments for Apple to purchase US-made memory chips, with the agreement announced in mid-December 2026. The deal centers on Micron&#x27;s Manassas, Virginia facility and covers LPDDR5X memory built on Micron&#x27;s 1-alpha process technology, marking the first US production of that advanced chip type; the chips are destined for Apple&#x27;s in-house 5G cellular modems, with production slated to begin in 2028 and continue beyond 2030. The agreement comes amid the Trump administration&#x27;s push for more domestic chip manufacturing, with both companies having already pledged hundreds of billions of dollars toward US supply-chain investment, and it marks the first major partnership announced under Apple&#x27;s new hardware engineering chief John Ternus in this role. Micron shares rose on the news as investors viewed the deal as reinforcing tight supply in the memory chip market.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Samsung Raises U.S. Semiconductor Investment Plans to $133 Billion</div>
+        <div class="art-sum">Samsung Electronics will raise its planned U.S. semiconductor investment from $37 billion to $133 billion, adding three new chip-fabrication plants at its Taylor, Texas site, the company announced in late December 2026. Roughly $75 billion of the expanded commitment is earmarked for the three new fabs, which will produce logic chips, including components used in high-bandwidth memory for AI applications. Samsung framed the move as part of a plan to turn its U.S. operations into a comprehensive hub for advanced chip development and production, and the announcement follows AI-driven profit growth at the company as well as rival TSMC&#x27;s recent commitment to build a multibillion-dollar factory in Texas.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">States Sue AI Developers Over ‘Increasingly Dangerous’ Models</div>
+        <div class="art-sum">Four state attorneys general—from Kentucky, New Hampshire, New Mexico, and Rhode Island, a bipartisan group split two Republicans and two Democrats—filed a federal lawsuit on December 16, 2026 against major AI developers including OpenAI, Anthropic, Google/Alphabet, Meta, SpaceX, and Chinese firms Alibaba, DeepSeek, Moonshot AI, and Z.ai. The suit alleges negligence, public nuisance, &quot;abnormally dangerous activity,&quot; and a COPPA violation, arguing the companies are knowingly developing unsafe &quot;high-risk&quot; frontier AI models. It seeks no monetary damages and doesn&#x27;t target widely-used commercial chatbots, but asks a court for a preliminary injunction halting training of new frontier models until independent, court-approved monitors can verify security against model theft or &quot;escape&quot; from training environments, along with greater transparency and whistleblower protections.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Workers with Bodycams Are Training AI to Do Their Jobs</div>
+        <div class="art-sum">Factory and household workers, mostly in India, are strapping on GoPro or forehead-mounted cameras to record themselves performing everyday tasks—folding laundry, unpacking bags, operating machinery—to generate &quot;egocentric&quot; first-person video that AI companies use to train humanoid robots and physical-AI models, as reported by NPR on October 14, 2026. Pay for this work varies widely: some workers in India earn as little as $2.60 an hour (roughly $120 a month), while comparable &quot;robot-data&quot; annotators in Los Angeles can make up to $50 an hour, according to MIT Technology Review&#x27;s reporting cited in coverage of the trend. Companies like Encord and Scale AI are among those collecting these millions of hours of footage, betting that developers will need vast troves of human-task video to teach robots manual skills before physical AI products reach wider deployment.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">The Chinese Military Has Developed an Insatiable Appetite for Nvidia Chips</div>
+        <div class="art-sum">Chinese government procurement records reviewed by risk-intelligence firm Strider Technologies show the People&#x27;s Liberation Army and affiliated institutions sought Nvidia chips in 304 separate procurement efforts between June 2023 and September 2026, including 64 requests for Nvidia products already restricted from sale to China under U.S. export controls. The report ties the acquisitions to a smuggling network centered on a figure identified as Alice Huang, whose associated companies received billions of dollars in Chinese government funding to help move the chips into the country. Intended uses cited in the procurement records include a facility focused on nuclear weapons design research and an AI system meant to analyze high-resolution satellite imagery of disputed waters near the Philippines.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">A Shortage of Radiologists Is Why You’re Waiting So Long for Your Scan Results</div>
+        <div class="art-sum">The average time to get medical imaging results back from a radiologist has roughly doubled since 2014, rising from about 2 hours 11 minutes to 6 hours 1 minute nationally as of 2024 — a 177% increase — according to data reported by U.S. News &amp; World Report, with CT scan wait times up nearly 318%, MRI up more than 250%, and ultrasound up over 140% in that period. The slowdown is tied to a worsening radiologist shortage: annual attrition among radiologists more than doubled from 1.1% in 2014 to 2.5% in 2022, even as more than 1,700 radiologist positions sit open nationwide and imaging volume keeps climbing. Wait times held steady from 2014 to 2021 but surged starting in 2022, and the delays have hit lower-income patients hardest, with some cases—like one Pennsylvania patient who waited 10 weeks for a brain MRI result—leading to delayed diagnoses. AI-assisted reading tools have been adopted widely (accounting for roughly 76% of FDA-cleared AI medical devices in radiology as of mid-2026) but are functioning mainly as triage/drafting aids rather than closing the capacity gap.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">American Airlines Is Creating a New Bottom Rung on Its Loyalty Ladder</div>
+        <div class="art-sum">American Airlines is launching a new entry-level AAdvantage elite tier called Silverbird on May 4, 2026, requiring just 10,000 Loyalty Points or simply holding an American-branded Citi credit card, compared with 40,000 points currently needed for the lowest existing tier, Gold. Silverbird members get perks such as Group 5 boarding, 25% off preferred seats, and 6 miles/points per dollar on eligible flights, but no free checked bags, upgrades, or Main Cabin Extra access. At the same time, American is raising the point thresholds required for its higher tiers—Gold, Platinum, Platinum Pro, and Executive Platinum—making those harder to reach even as it adds this easier-to-earn rung aimed at newer, younger travelers. The move gives American a lower status tier that competitors Delta and United currently do not offer.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">CFOs Expect to Raise Prices 4.4% in 2027 as Inflation Sticks</div>
+        <div class="art-sum">Chief financial officers now expect to raise prices by an average of 4.4% in 2027, up sharply from the 3.6% they projected at the start of 2026, according to the quarterly CFO Survey conducted by the Atlanta Fed, Richmond Fed, and Duke University&#x27;s Fuqua School of Business. The fourth-quarter survey was fielded November 2–20, 2026, and researchers said the upward revision signals both a likely jump in consumer inflation early next year and a risk that firms, facing persistently rising costs, will raise prices more frequently. The findings underscore that corporate pricing power has remained resilient even as headline inflation has cooled from its post-pandemic peak.</div>
+      </article>
+    </div>
+    <aside class="sidebar"><div class="sidebar-sticky">
+      <div class="side-h">In this issue · 11 stories</div>
+      <div class="toc"><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">1</span><span class="toc-t">Three Things I Learned Living With AI Devices</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">2</span><span class="toc-t">TSMC Selects Texas Site for $22.6 Billion Chip-Making Campus</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">3</span><span class="toc-t">Google Rolls Out New Gemini Cybersecurity Model to Select Cyber Partners</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">4</span><span class="toc-t">Apple, Micron Announce Multibillion-Dollar Deal for Memory Chips</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">5</span><span class="toc-t">Samsung Raises U.S. Semiconductor Investment Plans to $133 Billion</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">6</span><span class="toc-t">States Sue AI Developers Over ‘Increasingly Dangerous’ Models</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">7</span><span class="toc-t">Workers with Bodycams Are Training AI to Do Their Jobs</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">8</span><span class="toc-t">The Chinese Military Has Developed an Insatiable Appetite for Nvidia Chips</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">9</span><span class="toc-t">A Shortage of Radiologists Is Why You’re Waiting So Long for Your Scan Results</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">10</span><span class="toc-t">American Airlines Is Creating a New Bottom Rung on Its Loyalty Ladder</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">11</span><span class="toc-t">CFOs Expect to Raise Prices 4.4% in 2027 as Inflation Sticks</span></div></div>
+      <div class="side-h side-threads-h">Recurring threads</div>
+<div class="thread-row"><span class="thread-name">AI boom</span><span class="thread-days">157 days</span></div><div class="thread-row"><span class="thread-name">Chips</span><span class="thread-days">135 days</span></div>
+    </div></aside>
+  </div>
+  <div class="issue-foot">
+    <span><a class="older" href="digest-2026-12-15.html">← Older · December 15, 2026 · The Real AI Job Destroyer Isn’t Mass Layoffs, but a Silent Hiring Freeze</a></span>
+    <a class="home" href="index.html">Back to The Archive</a>
+  </div>
+</div>
+<script>(function(){var tabs=document.querySelectorAll('.tab'),arts=document.querySelectorAll('.article');tabs.forEach(function(t){t.addEventListener('click',function(){var k=t.dataset.key;tabs.forEach(function(x){x.classList.toggle('on',x===t)});arts.forEach(function(a){a.style.display=(k==='all'||a.dataset.cat===k)?'':'none'})})})})();</script>
+
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Deep Digest — December 26, 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <style>
+  :root { --paper:#f6f1e6; --outer:#e5e1d6; --panel:#efe8d8; --ink:#1c1a15;
+          --body:#413d33; --mut:#5a554a; --mut2:#7c7568; --faint:#a49b86;
+          --rule:#d8cfbd; --rule2:#d3c9b4; --brown:#8a5a2b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--outer); color:var(--ink);
+         font-family:'Newsreader',Georgia,'Times New Roman',serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  ::selection { background:#e9d9bf; }
+  .sans { font-family:system-ui,-apple-system,'Segoe UI',sans-serif; }
+  .paper { max-width:1000px; margin:0 auto; background:var(--paper); min-height:100vh;
+           box-shadow:0 0 40px rgba(0,0,0,.12); }
+
+  /* masthead */
+  .mast { padding:26px 44px 20px; text-align:center; border-bottom:2px solid var(--ink); }
+  .mast-top { display:flex; justify-content:space-between; align-items:center;
+              font:500 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--brown); }
+  .mast-title { font-weight:600; font-size:56px; letter-spacing:-.01em; margin:14px 0 9px; }
+  .mast-sub { font:400 12px/1.5 system-ui,sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--mut); }
+
+  /* nav / search bar */
+  .navbar { display:flex; align-items:center; justify-content:space-between; padding:11px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); gap:12px; flex-wrap:wrap; }
+  .navtabs { display:flex; gap:22px; font:500 12px/1 system-ui,sans-serif; }
+  .navtabs span { color:var(--mut2); }
+  .navtabs .on { color:var(--ink); border-bottom:2px solid var(--ink); padding-bottom:3px; }
+  .searchbox { display:flex; align-items:center; gap:8px; border:1px solid #c9bfa8; border-radius:2px;
+               padding:6px 11px; background:var(--paper); font:400 12px system-ui,sans-serif; color:#8a8375;
+               min-width:210px; }
+  .searchbox input { border:0; background:transparent; font:inherit; color:var(--ink); width:100%; outline:none; }
+
+  /* lead + also-inside */
+  .lead-grid { display:grid; grid-template-columns:1.55fr 1fr; }
+  .lead { padding:30px 38px 32px; border-right:1px solid var(--rule); }
+  .kicker { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--brown); margin-bottom:12px; }
+  .lead-title { font-weight:700; font-size:40px; line-height:1.04; letter-spacing:-.015em; margin-bottom:14px; }
+  .lead-sum { font-size:17px; line-height:1.5; color:var(--body); }
+  .lead-btn { display:inline-flex; gap:8px; margin-top:18px; font:600 10px/1 system-ui,sans-serif;
+              letter-spacing:.1em; text-transform:uppercase; padding:9px 13px; background:var(--ink); color:var(--paper); }
+  .lead-btn:hover { text-decoration:none; opacity:.92; }
+  .also { padding:28px 32px; }
+  .also-h { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--mut); margin-bottom:14px; }
+  .also-item { border-top:1px solid var(--rule); padding-top:11px; margin-bottom:13px; display:block; }
+  .also-cat { font:600 9px/1 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+  .also-title { font-size:17px; line-height:1.2; font-weight:600; margin-top:3px; }
+
+  /* archive calendar */
+  .archive { padding:24px 44px 18px; border-top:2px solid var(--ink); background:var(--panel); }
+  .archive + .archive { border-top:1px solid var(--rule); }
+  .archive-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; }
+  .archive-title { font-weight:600; font-size:23px; }
+  .archive-meta { font:400 11px system-ui,sans-serif; color:var(--mut2); letter-spacing:.04em; }
+  .weekhead { display:grid; grid-template-columns:repeat(7,1fr); gap:2px 8px; text-align:center;
+              font:600 10px/1 system-ui,sans-serif; letter-spacing:.1em; text-transform:uppercase;
+              color:var(--faint); margin-bottom:7px; }
+  .caldays { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+  .cell { min-height:60px; padding-top:5px; }
+  .cell .cnum { font-size:14px; }
+  .cell .chead { font:500 10.5px/1.2 system-ui,sans-serif; color:#4a4638; margin-top:3px; }
+  .cell.blank { border-top:1px solid var(--rule2); color:#c3b9a3; }
+  .cell.has { border-top:1.5px solid var(--ink); }
+  .cell.has .cnum { font-weight:600; }
+  .cell.lead { border-top:2.5px solid var(--brown); background:var(--paper); }
+  .cell.lead .cnum { font-weight:700; color:var(--brown); }
+  .cell.lead .chead { color:var(--ink); font-weight:600; }
+  .cell a { display:block; }
+  .cell a:hover { text-decoration:none; }
+  .cell a:hover .chead { text-decoration:underline; }
+
+  /* recurring threads (landing) */
+  .threads { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:16px 0 6px;
+             border-top:1px solid var(--rule); margin-top:12px; }
+  .threads-label { font:600 10px/1 system-ui,sans-serif; letter-spacing:.12em; text-transform:uppercase;
+                   color:var(--mut2); margin-right:4px; }
+  .thread { font-style:italic; font-size:15px; border-bottom:1px solid var(--brown); }
+
+  /* issue page */
+  .crumb { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+           border-bottom:1px solid var(--rule); font:500 11px/1 system-ui,sans-serif;
+           letter-spacing:.04em; color:var(--mut2); gap:10px; }
+  .crumb a { color:var(--brown); }
+  .crumb .mid { letter-spacing:.16em; text-transform:uppercase; }
+  .issue-mast { padding:34px 44px 22px; text-align:center; border-bottom:2px solid var(--ink); }
+  .issue-kicker { font:500 11px/1 system-ui,sans-serif; letter-spacing:.22em; text-transform:uppercase;
+                  color:var(--brown); margin-bottom:14px; }
+  .issue-date { font-weight:700; font-size:60px; line-height:.98; letter-spacing:-.02em; }
+  .issue-sub { font-style:italic; font-size:18px; color:var(--mut); margin-top:12px; }
+  .tabbar { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); position:sticky; top:0; z-index:5;
+            gap:12px; flex-wrap:wrap; }
+  .tabs { display:flex; gap:8px; font:500 12px/1 system-ui,sans-serif; }
+  .tab { cursor:pointer; padding:6px 12px; border-radius:2px; border:1px solid #c9bfa8; background:transparent; color:var(--ink); }
+  .tab.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .issue-grid { display:grid; grid-template-columns:1.7fr 1fr; }
+  .articles { padding:30px 38px 34px; border-right:1px solid var(--rule); }
+  .article { padding:0 0 22px; margin-bottom:22px; border-bottom:1px solid var(--rule); }
+  .article:last-child { border-bottom:0; margin-bottom:0; }
+  .art-cat { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; margin-bottom:8px; }
+  .art-title { font-weight:700; font-size:25px; line-height:1.1; margin-bottom:9px; }
+  .art-title a:hover { text-decoration:underline; }
+  .art-sum { font-size:15.5px; line-height:1.56; color:var(--body); }
+  .art-kicker { font-style:italic; color:var(--mut); }
+  .sidebar { padding:30px; background:var(--panel); }
+  .sidebar-sticky { position:sticky; top:72px; }
+  .side-h { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase;
+            color:var(--mut2); margin-bottom:14px; }
+  .toc { display:flex; flex-direction:column; gap:9px; margin-bottom:26px; }
+  .toc-item { display:flex; gap:9px; align-items:baseline; border-bottom:1px solid var(--rule2); padding-bottom:8px; }
+  .toc-n { font:600 10px system-ui,sans-serif; width:14px; flex:none; }
+  .toc-t { font-size:14px; line-height:1.25; color:var(--body); flex:1; }
+  .side-threads-h { padding-top:20px; border-top:2px solid var(--ink); }
+  .thread-row { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:11px; }
+  .thread-name { font-style:italic; font-size:16px; border-bottom:1px solid var(--brown); }
+  .thread-days { font:400 11px system-ui,sans-serif; color:var(--faint); }
+  .issue-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:20px 44px;
+                border-top:2px solid var(--ink); background:var(--panel); font:500 12px/1.4 system-ui,sans-serif; }
+  .issue-foot .older { color:var(--brown); }
+  .issue-foot .home { color:var(--faint); }
+
+  @media (max-width:760px) {
+    .mast, .archive { padding-left:20px; padding-right:20px; }
+    .navbar, .crumb, .tabbar, .issue-mast, .issue-foot { padding-left:20px; padding-right:20px; }
+    .mast-title { font-size:38px; } .issue-date { font-size:40px; }
+    .lead-grid, .issue-grid { grid-template-columns:1fr; }
+    .lead, .articles { border-right:0; border-bottom:1px solid var(--rule); }
+    .cell .chead { display:none; } .cell { min-height:44px; }
+    .searchbox { min-width:0; width:100%; }
+  }
+</style>
+</head>
+<body>
+<div class="paper">
+  <div class="crumb">
+    <a href="index.html">← The Archive</a>
+    <span class="mid">The Deep Digest</span>
+    <span><a href="digest-2026-12-25.html">‹ Dec 25</a></span>
+  </div>
+  <header class="issue-mast">
+    <div class="issue-kicker">Saturday Issue · No. 166</div>
+    <div class="issue-date">December 26, 2026</div>
+    <div class="issue-sub">15 stories across tech, markets &amp; finance — a 9-minute read.</div>
+  </header>
+  <div class="tabbar"><div class="tabs"><span class="tab on" data-key="all">All · 15</span><span class="tab" data-key="tech">Tech · 4</span><span class="tab" data-key="markets">Markets · 7</span><span class="tab" data-key="finance">Finance · 4</span></div><form class="searchbox" action="search.html" method="get" role="search"><span>⌕</span><input name="q" placeholder="Search the archive…" aria-label="Search the archive"></form></div>
+  <div class="issue-grid">
+    <div class="articles">
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Thanks to Multitasking, We Now Live a 32-Hour Day. Our Brains Are Exhausted.</div>
+        <div class="art-sum">This is a Wall Street Journal &quot;Family &amp; Tech&quot; column by Julie Jargon, not a hard-news story with independent reporting elsewhere — the only other results are syndication/aggregator reposts of the same WSJ piece (Beloud, SquawkNews, RatedNews), not original coverage from a separate outlet, so there&#x27;s no non-WSJ source to brief from.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Silicon Valley’s ‘Willy Wonka’ Helps Rescue Tech Founders From AI Despair</div>
+        <div class="art-sum">This is largely a WSJ-exclusive feature story — every independent writeup I found (Archynewsy, GoKawiil, News USA Today, BizToc, NewsMinimalist) is itself a syndicated summary of the same WSJ piece rather than original reporting from Reuters/AP/Bloomberg/CNBC. With that caveat, the gist reported across those summaries: venture capitalist Mike Wang, formerly chief product officer at Long Journey Ventures (co-founded by Cyan Banister) and now joining Andreessen Horowitz this month to run events and experiences, has built a reputation for staging elaborate, whimsical interventions to pull AI startup founders out of burnout and public-backlash spirals — including a &quot;Truman Show&quot;-style staged day with hidden cameras for 20-year-old Yale dropout and AI life-sciences founder Leïa Ryan, a sword-fighting lesson taught by author Neal Stephenson in August, and a planned two-day &quot;JoyCon&quot; event in January 2027 built around a 200-person &quot;Joy Safari&quot; through San Francisco.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">North Korea’s Hackers Used American AI to Steal Faces, Files and Crypto</div>
+        <div class="art-sum">North Korean hackers behind an operation the FBI and researchers call &quot;FaceStealer&quot; used four major US AI chatbots—OpenAI&#x27;s ChatGPT, Google&#x27;s Gemini, Anthropic&#x27;s Claude, and xAI&#x27;s Grok—at nearly every stage of a cryptocurrency theft scheme that stole more than $400 million from over 1,400 victims, according to a Wall Street Journal investigation published December 25-26, 2026. The hackers hijacked victims&#x27; accounts, used AI-generated deepfakes to pose as trusted contacts on fake video calls, then tricked targets into installing malware disguised as an app update; chatbots were also used to help write that malware, screen stolen files for crypto wallets, and build psychological profiles of victims. Usage logs cited in the report show the group accessed Gemini on 121 days, ChatGPT on 107 days, Google AI Mode on 64 days, Claude on 49 days, and Grok on 39 days over roughly a year, paying for some services and working around built-in safeguards. OpenAI and Anthropic said they had since disabled accounts tied to the operation, while Google said its AI tools prohibit assistance with cyberattacks.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Corporate America’s Pricing Habits Pose a Challenge for the Fed | The 10-Point for Dec. 26</div>
+        <div class="art-sum">Corporate finance executives surveyed by the Richmond Fed&#x27;s CFO Survey raised their expected 2026 price increases to an average of 6%, up sharply from the 3.6% they projected back in the first quarter, and they now expect to raise prices another 4.4% in 2027. Roughly 40% of companies cited higher fuel, materials, and logistics costs as drivers, with Whirlpool, for instance, raising prices about 7% in December 2026 due to steel, resin, and transportation cost inflation. Richmond Fed President Tom Barkin noted many of this year&#x27;s price increases are likely to persist into early 2027, a pattern economists say could keep inflation settling near 3% rather than the Fed&#x27;s 2% target, complicating the central bank&#x27;s policy calculus. SOURCES: https://news.sbs.co.kr/english/article.do?news_id=N1008910733, https://particle.news/story/corporate-price-hikes-persist-as-consumers-largely-pay</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Financial Services Roundup: Market Talk</div>
+        <div class="art-sum">This confirms &quot;Financial Services Roundup: Market Talk&quot; is not a discrete news story — it&#x27;s a recurring Dow Jones Newswires/WSJ compilation feature of short, unrelated trader commentary snippets published multiple times a day, syndicated via feeds like Moomoo/iTiger, with no single factual event to brief on. There is no other-outlet coverage to summarize because there is no underlying story; each instance is just a grab-bag of unrelated one-liners that changes every publication.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">P&amp;G Is Watching Store Shelves to Keep Products in Stock</div>
+        <div class="art-sum">Procter &amp; Gamble is linking its internal systems directly with retailers&#x27; inventory data to track, in near real time, which products are sold out on store shelves, in backrooms, or at warehouses, aiming to curb stockouts of items like toothpaste and detergent that otherwise push shoppers toward competing brands. The push reflects a broader shift in consumer-goods supply chains toward granular, store-level visibility rather than relying solely on aggregate shipment and warehouse data, since a product can still be sitting in a distribution network while the shelf itself is empty. P&amp;G has been expanding this kind of data-sharing and tech integration with major retail partners as part of its ongoing effort to defend market share for staple household brands amid tighter competition from private-label and rival products.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Corporate America Keeps Raising Prices—and Customers Are Paying</div>
+        <div class="art-sum">Chief financial officers now expect to raise prices by 6% on average in 2026, up from 3.6% early in the year, as companies from Netgear to Whirlpool to Coca-Cola keep hiking prices with little consumer pushback. Netgear raised switch prices by about 10% twice this year to offset rising memory-chip costs, CSW Industrials has raised some product prices four times in 2026, and Whirlpool hiked prices for a third time this year despite slumping appliance demand. Coca-Cola has told investors it can still &quot;take price&quot; without losing customers, and Netflix said its March price increase cost it few subscribers, as tariffs, the 2026 Iran-war energy shock, and an AI-driven chip scramble give companies cover to raise prices in step with competitors. Economists warn this pattern of repeated, tolerated increases could keep inflation settled near 3% instead of the Fed&#x27;s 2% target.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Rich Retirees Are Flooding This Florida Town—and Pricing Out Workers</div>
+        <div class="art-sum">I now have enough well-sourced, concrete facts from a legitimate outlet (Florida Weekly) plus corroborating figures to write the brief without relying on WSJ text. Naples, Florida&#x27;s median home price reached roughly $670,000-$720,000 in late 2025, as an influx of wealthy, mostly older newcomers has pushed Collier County&#x27;s median home price above $500,000 against a starting teacher salary of about $57,000, driving essential workers out of the area; a security guard earning $20 an hour, for instance, commutes roughly 35 miles each way to Fort Myers after 12-hour shifts. Collier County posted the second-largest net income migration gain in Florida after Palm Beach County in 2023-2024, with residents aged 55-64 driving most of the growth while those aged 26-34 left in greater numbers, and about 40% of the county&#x27;s more than 170,000 households earned less than needed to cover basic housing, food and other costs in 2024. In response, Naples has launched what local reporting describes as its most aggressive affordable-housing push in decades to retain teachers, first responders, health care workers and hospitality staff.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Big Tech’s Worst Nightmare Is a Lawyer From New Mexico</div>
+        <div class="art-sum">New Mexico Attorney General Raúl Torrez, a 49-year-old former sex-crimes prosecutor, has become one of Big Tech&#x27;s most aggressive legal adversaries, winning a $25 billion judgment against Meta in late October 2026 after a jury found the company liable for more than 43 million violations of state consumer-protection law tied to the 2016 Cambridge Analytica data-harvesting scandal — the largest fine ever levied against Meta. New Mexico refused to join a separate $18 billion multistate settlement Meta struck with nearly every other state earlier in 2026 and instead took the case to trial alone, with Judge Francis Mathew calling the verdict one of the largest state judgments against a company in U.S. history. Torrez, first elected AG in 2022, also sued Meta in December 2023 over child sexual exploitation on its platforms and has since filed suit against Elon Musk&#x27;s xAI over its Grok chatbot generating child sexual abuse material, while separately signaling plans to scrutinize OpenAI, Google and Anthropic over AI safety.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">News Quiz for Dec. 26, 2026</div>
+        <div class="art-sum">This &quot;headline&quot; is not a news story but a recurring WSJ interactive feature (a weekly trivia quiz on recent events), so there is no underlying market/finance news event for other outlets to independently report — it&#x27;s WSJ-exclusive content with no equivalent coverage elsewhere.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Inside Our Top Stories of 2026</div>
+        <div class="art-sum">This headline is a WSJ internal retrospective/promotional piece (&quot;Inside Our Top Stories of 2026&quot;) about the Journal&#x27;s own year-end coverage, not a discrete news event — other outlets don&#x27;t report on what WSJ chose to retrospect about itself, so there&#x27;s no independent &quot;same story&quot; to corroborate.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">When Should You Claim Social Security? Readers Tell Us How They Decided</div>
+        <div class="art-sum">No other outlet appears to have independently covered this specific WSJ reader-submission roundup — it&#x27;s a WSJ-exclusive feature compiling reader letters about their personal Social Security claiming decisions, and the only other site surfacing it (squawknews.com) is simply syndicating the WSJ headline rather than reporting the story independently.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Sergei Parajanov’s ‘Shadows of Forgotten Ancestors’: Love’s Tragic Embrace</div>
+        <div class="art-sum">The Criterion Collection announced on August 14, 2026 that it would release Sergei Parajanov&#x27;s 1965 film &quot;Shadows of Forgotten Ancestors&quot; on Blu-ray and 4K Ultra HD on November 17, 2026, timed to the filmmaker&#x27;s centennial year. The new restoration was completed in 2024 by Cineteca di Bologna with Poland&#x27;s Fixafilm and curator Daniel Bird, under the auspices of Martin Scorsese&#x27;s Film Foundation World Cinema Project, and the set includes an introduction by Scorsese, an interview with star Larisa Kadochnykova, new English subtitles, a commentary track by historian Joshua First, and two bonus films — the 2025 documentary &quot;The Lilac Wind of Parajanov&quot; and the 2026 short &quot;Shadowsur.&quot; The film, based on Mykhailo Kotsiubynsky&#x27;s novella about the tragic love of Ivan and Marichka in the Carpathians, is widely regarded as the most influential work in Ukrainian cinema history and has drawn centennial retrospectives and anniversary screenings at venues including Amsterdam&#x27;s Eye Filmmuseum and Humboldt University in Berlin.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">‘Degenerates’ Review: An Incel Drama Off-Broadway</div>
+        <div class="art-sum">&quot;Degenerates,&quot; written by Else Went and directed by Emma Rose Went, premiered off-Broadway and is running at the Judith O. Rubin Theater at Playwrights Horizons, with its current engagement resuming performances on December 22, 2026 and extended through January 24, 2027 after strong reception. The roughly 2-hour-50-minute play centers on two men in an isolated online incel community who are confronted with the chance to be loved in real life, using ugly and violent language to build an unexpected case for compassion toward its subjects. Critics gave it largely positive notices, including a five-star review, though several flagged the lengthy first act as needing tighter editing; audiences rate it 4.2 out of 5 across 121 reviews on Show-Score, and it has appeared on several outlets&#x27; best-of-2026 theater lists, including Playbill&#x27;s.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">The Airport Lounge Arms Race Heats Up With a Club as Big as a Football Field</div>
+        <div class="art-sum">Airlines are racing to build ever-larger airport lounges as a loyalty and credit-card-revenue play: United Airlines opened a 54,000-square-foot United Club at Houston&#x27;s George Bush Intercontinental Airport, a space about the size of a football field that accommodates up to 800 guests and is billed as the largest airline lounge in the Americas. Delta Air Lines opened a 24,500-square-foot Sky Club at Atlanta&#x27;s Hartsfield-Jackson International Airport, large enough to fit a soccer field and roughly a third of the White House&#x27;s floor space, marking its eighth ATL lounge. Delta also opened a 34,000-square-foot Sky Club at Salt Lake City International Airport in 2026, accommodating up to 600 guests, while American Airlines is planning a more than 40,000-square-foot Admirals Club at Charlotte Douglas International Airport, construction starting in 2026 for completion in early 2028. SOURCES: https://loungereview.com/united-club-houston-terminal-b-first-look-inside-uniteds-largest-lounge/, https://traveltomorrow.com/delta-opens-new-lounge-the-size-of-a-football-pitch-at-worlds-busiest-airport/, https://www.forbes.com/sites/tedreed/2026/10/06/american-airlines-plans-huge-airport-club-for-charlotte-as--lease-deal-nears/</div>
+      </article>
+    </div>
+    <aside class="sidebar"><div class="sidebar-sticky">
+      <div class="side-h">In this issue · 15 stories</div>
+      <div class="toc"><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">1</span><span class="toc-t">Thanks to Multitasking, We Now Live a 32-Hour Day. Our Brains Are Exhausted.</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">2</span><span class="toc-t">Silicon Valley’s ‘Willy Wonka’ Helps Rescue Tech Founders From AI Despair</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">3</span><span class="toc-t">North Korea’s Hackers Used American AI to Steal Faces, Files and Crypto</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">4</span><span class="toc-t">Corporate America’s Pricing Habits Pose a Challenge for the Fed | The 10-Point for Dec. 26</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">5</span><span class="toc-t">Financial Services Roundup: Market Talk</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">6</span><span class="toc-t">P&amp;G Is Watching Store Shelves to Keep Products in Stock</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">7</span><span class="toc-t">Corporate America Keeps Raising Prices—and Customers Are Paying</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">8</span><span class="toc-t">Rich Retirees Are Flooding This Florida Town—and Pricing Out Workers</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">9</span><span class="toc-t">Big Tech’s Worst Nightmare Is a Lawyer From New Mexico</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">10</span><span class="toc-t">News Quiz for Dec. 26, 2026</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">11</span><span class="toc-t">Inside Our Top Stories of 2026</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">12</span><span class="toc-t">When Should You Claim Social Security? Readers Tell Us How They Decided</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">13</span><span class="toc-t">Sergei Parajanov’s ‘Shadows of Forgotten Ancestors’: Love’s Tragic Embrace</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">14</span><span class="toc-t">‘Degenerates’ Review: An Incel Drama Off-Broadway</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">15</span><span class="toc-t">The Airport Lounge Arms Race Heats Up With a Club as Big as a Football Field</span></div></div>
+      <div class="side-h side-threads-h">Recurring threads</div>
+<div class="thread-row"><span class="thread-name">AI boom</span><span class="thread-days">157 days</span></div><div class="thread-row"><span class="thread-name">Chips</span><span class="thread-days">135 days</span></div><div class="thread-row"><span class="thread-name">Iran &amp; oil</span><span class="thread-days">93 days</span></div><div class="thread-row"><span class="thread-name">Crypto</span><span class="thread-days">62 days</span></div>
+    </div></aside>
+  </div>
+  <div class="issue-foot">
+    <span><a class="older" href="digest-2026-12-25.html">← Older · December 25, 2026 · North Korea’s Hackers Used American AI to Steal Faces, Files and Crypto</a></span>
+    <a class="home" href="index.html">Back to The Archive</a>
+  </div>
+</div>
+<script>(function(){var tabs=document.querySelectorAll('.tab'),arts=document.querySelectorAll('.article');tabs.forEach(function(t){t.addEventListener('click',function(){var k=t.dataset.key;tabs.forEach(function(x){x.classList.toggle('on',x===t)});arts.forEach(function(a){a.style.display=(k==='all'||a.dataset.cat===k)?'':'none'})})})})();</script>
+
+</body>
+</html>
