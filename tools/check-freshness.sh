@@ -75,9 +75,30 @@ entries=${entries:-0}; failures=${failures:-0}; deep=${deep:-0}
 
 if [ "$age_hours" -gt "$STALE_HOURS" ]; then
   days=$(( age_hours / 24 ))
-  log "STALE: newest digest is $newest (${days}d old, ${age_hours}h)"
-  notify "WSJ digest is stale" \
-         "Newest is $newest — ${days} days old. Check: tail digest-run.log"
+
+  # Name the cause, not just the symptom. "Digest is stale" doesn't tell her what
+  # to DO; "you're logged out, run claude auth login" does. An expired OAuth
+  # session has now caused two long outages (2026-10-27, 19 days; 2026-12-14,
+  # 12 days) and it is by far the most likely reason. `auth status` is a local
+  # read: no API call, no quota, and it works while logged out.
+  reason=""
+  fix=""
+  # Capture, then match. Don't pipe into `grep -q` here: it exits as soon as it
+  # matches, `claude` takes SIGPIPE, and `set -o pipefail` turns the whole
+  # pipeline non-zero — so the branch never ran and the reason went missing.
+  if [ -x /Users/medhagoli/.local/bin/claude ]; then
+    auth_status=$(/Users/medhagoli/.local/bin/claude auth status 2>/dev/null || true)
+    case "$auth_status" in
+      *'"loggedIn": false'*|*'"loggedIn":false'*)
+        reason=" — Claude Code is LOGGED OUT"
+        fix=" Run: claude auth login"
+        ;;
+    esac
+  fi
+
+  log "STALE: newest digest is $newest (${days}d old, ${age_hours}h)${reason}"
+  notify "WSJ digest stale: ${days}d${reason}" \
+         "Newest is $newest.${fix:- Check: tail digest-run.log}"
   exit 1
 fi
 
