@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Deep Digest — December 27, 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <style>
+  :root { --paper:#f6f1e6; --outer:#e5e1d6; --panel:#efe8d8; --ink:#1c1a15;
+          --body:#413d33; --mut:#5a554a; --mut2:#7c7568; --faint:#a49b86;
+          --rule:#d8cfbd; --rule2:#d3c9b4; --brown:#8a5a2b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--outer); color:var(--ink);
+         font-family:'Newsreader',Georgia,'Times New Roman',serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  ::selection { background:#e9d9bf; }
+  .sans { font-family:system-ui,-apple-system,'Segoe UI',sans-serif; }
+  .paper { max-width:1000px; margin:0 auto; background:var(--paper); min-height:100vh;
+           box-shadow:0 0 40px rgba(0,0,0,.12); }
+
+  /* masthead */
+  .mast { padding:26px 44px 20px; text-align:center; border-bottom:2px solid var(--ink); }
+  .mast-top { display:flex; justify-content:space-between; align-items:center;
+              font:500 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--brown); }
+  .mast-title { font-weight:600; font-size:56px; letter-spacing:-.01em; margin:14px 0 9px; }
+  .mast-sub { font:400 12px/1.5 system-ui,sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--mut); }
+
+  /* nav / search bar */
+  .navbar { display:flex; align-items:center; justify-content:space-between; padding:11px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); gap:12px; flex-wrap:wrap; }
+  .navtabs { display:flex; gap:22px; font:500 12px/1 system-ui,sans-serif; }
+  .navtabs span { color:var(--mut2); }
+  .navtabs .on { color:var(--ink); border-bottom:2px solid var(--ink); padding-bottom:3px; }
+  .searchbox { display:flex; align-items:center; gap:8px; border:1px solid #c9bfa8; border-radius:2px;
+               padding:6px 11px; background:var(--paper); font:400 12px system-ui,sans-serif; color:#8a8375;
+               min-width:210px; }
+  .searchbox input { border:0; background:transparent; font:inherit; color:var(--ink); width:100%; outline:none; }
+
+  /* lead + also-inside */
+  .lead-grid { display:grid; grid-template-columns:1.55fr 1fr; }
+  .lead { padding:30px 38px 32px; border-right:1px solid var(--rule); }
+  .kicker { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--brown); margin-bottom:12px; }
+  .lead-title { font-weight:700; font-size:40px; line-height:1.04; letter-spacing:-.015em; margin-bottom:14px; }
+  .lead-sum { font-size:17px; line-height:1.5; color:var(--body); }
+  .lead-btn { display:inline-flex; gap:8px; margin-top:18px; font:600 10px/1 system-ui,sans-serif;
+              letter-spacing:.1em; text-transform:uppercase; padding:9px 13px; background:var(--ink); color:var(--paper); }
+  .lead-btn:hover { text-decoration:none; opacity:.92; }
+  .also { padding:28px 32px; }
+  .also-h { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--mut); margin-bottom:14px; }
+  .also-item { border-top:1px solid var(--rule); padding-top:11px; margin-bottom:13px; display:block; }
+  .also-cat { font:600 9px/1 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+  .also-title { font-size:17px; line-height:1.2; font-weight:600; margin-top:3px; }
+
+  /* archive calendar */
+  .archive { padding:24px 44px 18px; border-top:2px solid var(--ink); background:var(--panel); }
+  .archive + .archive { border-top:1px solid var(--rule); }
+  .archive-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; }
+  .archive-title { font-weight:600; font-size:23px; }
+  .archive-meta { font:400 11px system-ui,sans-serif; color:var(--mut2); letter-spacing:.04em; }
+  .weekhead { display:grid; grid-template-columns:repeat(7,1fr); gap:2px 8px; text-align:center;
+              font:600 10px/1 system-ui,sans-serif; letter-spacing:.1em; text-transform:uppercase;
+              color:var(--faint); margin-bottom:7px; }
+  .caldays { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+  .cell { min-height:60px; padding-top:5px; }
+  .cell .cnum { font-size:14px; }
+  .cell .chead { font:500 10.5px/1.2 system-ui,sans-serif; color:#4a4638; margin-top:3px; }
+  .cell.blank { border-top:1px solid var(--rule2); color:#c3b9a3; }
+  .cell.has { border-top:1.5px solid var(--ink); }
+  .cell.has .cnum { font-weight:600; }
+  .cell.lead { border-top:2.5px solid var(--brown); background:var(--paper); }
+  .cell.lead .cnum { font-weight:700; color:var(--brown); }
+  .cell.lead .chead { color:var(--ink); font-weight:600; }
+  .cell a { display:block; }
+  .cell a:hover { text-decoration:none; }
+  .cell a:hover .chead { text-decoration:underline; }
+
+  /* recurring threads (landing) */
+  .threads { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:16px 0 6px;
+             border-top:1px solid var(--rule); margin-top:12px; }
+  .threads-label { font:600 10px/1 system-ui,sans-serif; letter-spacing:.12em; text-transform:uppercase;
+                   color:var(--mut2); margin-right:4px; }
+  .thread { font-style:italic; font-size:15px; border-bottom:1px solid var(--brown); }
+
+  /* issue page */
+  .crumb { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+           border-bottom:1px solid var(--rule); font:500 11px/1 system-ui,sans-serif;
+           letter-spacing:.04em; color:var(--mut2); gap:10px; }
+  .crumb a { color:var(--brown); }
+  .crumb .mid { letter-spacing:.16em; text-transform:uppercase; }
+  .issue-mast { padding:34px 44px 22px; text-align:center; border-bottom:2px solid var(--ink); }
+  .issue-kicker { font:500 11px/1 system-ui,sans-serif; letter-spacing:.22em; text-transform:uppercase;
+                  color:var(--brown); margin-bottom:14px; }
+  .issue-date { font-weight:700; font-size:60px; line-height:.98; letter-spacing:-.02em; }
+  .issue-sub { font-style:italic; font-size:18px; color:var(--mut); margin-top:12px; }
+  .tabbar { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); position:sticky; top:0; z-index:5;
+            gap:12px; flex-wrap:wrap; }
+  .tabs { display:flex; gap:8px; font:500 12px/1 system-ui,sans-serif; }
+  .tab { cursor:pointer; padding:6px 12px; border-radius:2px; border:1px solid #c9bfa8; background:transparent; color:var(--ink); }
+  .tab.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .issue-grid { display:grid; grid-template-columns:1.7fr 1fr; }
+  .articles { padding:30px 38px 34px; border-right:1px solid var(--rule); }
+  .article { padding:0 0 22px; margin-bottom:22px; border-bottom:1px solid var(--rule); }
+  .article:last-child { border-bottom:0; margin-bottom:0; }
+  .art-cat { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; margin-bottom:8px; }
+  .art-title { font-weight:700; font-size:25px; line-height:1.1; margin-bottom:9px; }
+  .art-title a:hover { text-decoration:underline; }
+  .art-sum { font-size:15.5px; line-height:1.56; color:var(--body); }
+  .art-kicker { font-style:italic; color:var(--mut); }
+  .sidebar { padding:30px; background:var(--panel); }
+  .sidebar-sticky { position:sticky; top:72px; }
+  .side-h { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase;
+            color:var(--mut2); margin-bottom:14px; }
+  .toc { display:flex; flex-direction:column; gap:9px; margin-bottom:26px; }
+  .toc-item { display:flex; gap:9px; align-items:baseline; border-bottom:1px solid var(--rule2); padding-bottom:8px; }
+  .toc-n { font:600 10px system-ui,sans-serif; width:14px; flex:none; }
+  .toc-t { font-size:14px; line-height:1.25; color:var(--body); flex:1; }
+  .side-threads-h { padding-top:20px; border-top:2px solid var(--ink); }
+  .thread-row { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:11px; }
+  .thread-name { font-style:italic; font-size:16px; border-bottom:1px solid var(--brown); }
+  .thread-days { font:400 11px system-ui,sans-serif; color:var(--faint); }
+  .issue-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:20px 44px;
+                border-top:2px solid var(--ink); background:var(--panel); font:500 12px/1.4 system-ui,sans-serif; }
+  .issue-foot .older { color:var(--brown); }
+  .issue-foot .home { color:var(--faint); }
+
+  @media (max-width:760px) {
+    .mast, .archive { padding-left:20px; padding-right:20px; }
+    .navbar, .crumb, .tabbar, .issue-mast, .issue-foot { padding-left:20px; padding-right:20px; }
+    .mast-title { font-size:38px; } .issue-date { font-size:40px; }
+    .lead-grid, .issue-grid { grid-template-columns:1fr; }
+    .lead, .articles { border-right:0; border-bottom:1px solid var(--rule); }
+    .cell .chead { display:none; } .cell { min-height:44px; }
+    .searchbox { min-width:0; width:100%; }
+  }
+</style>
+</head>
+<body>
+<div class="paper">
+  <div class="crumb">
+    <a href="index.html">← The Archive</a>
+    <span class="mid">The Deep Digest</span>
+    <span><a href="digest-2026-12-26.html">‹ Dec 26</a></span>
+  </div>
+  <header class="issue-mast">
+    <div class="issue-kicker">Sunday Issue · No. 167</div>
+    <div class="issue-date">December 27, 2026</div>
+    <div class="issue-sub">30 stories across tech, markets &amp; finance — a 1-minute read.</div>
+  </header>
+  <div class="tabbar"><div class="tabs"><span class="tab on" data-key="all">All · 30</span><span class="tab" data-key="tech">Tech · 10</span><span class="tab" data-key="markets">Markets · 10</span><span class="tab" data-key="finance">Finance · 10</span></div><form class="searchbox" action="search.html" method="get" role="search"><span>⌕</span><input name="q" placeholder="Search the archive…" aria-label="Search the archive"></form></div>
+  <div class="issue-grid">
+    <div class="articles">
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxQVGFXaEdJVWtDaXYyVFYtT3JybWZhblNtUnVEaWFwVVdlSi1rMVVoanJ1ZWoxLWFRQ3dNOHJTTDZSVmZNTmh1a2pmQ3lJWV9Ld196ZnMtcjFGVlpGRlZpQlVTYjBWZDRjb3FkR25VWFZEUjhkV19zS2I0VGdobVIxOU1ORQ?oc=5">Thanks to Multitasking, We Now Live a 32-Hour Day. Our Brains Are Exhausted.</a></div>
+        
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMifkFVX3lxTE1VcVFLbk9BVFpUaXVTZDRWT2R0QTFseEwzcGJ6NHJMeWJZQS1YdmRWYXB3OHdaVGRXMFVvVGhtSk1xZTlRNGJhYTMwX2ZkR1pqNktDQlZMV2MzRGxVQmxLYTRGUFhDLTNWbW82a0Ywbjh1ZDRwTVh1eF9kVEVUQQ?oc=5">Silicon Valley’s ‘Willy Wonka’ Helps Rescue Tech Founders From AI Despair</a></div>
+        
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxNU3hOdmxSVHF6T053clNvbVRVT3VNTmNaRlBLWkx1ZkIxOWN1WkphVUtzSVF1WGhrMVMydEFwckhmb0NLMlRJTktQZUdvTmhRejBzendRcnRQWGh2amM5RTR1VTd1c2MtYTZ2NlhQLTBSeGdYRjAyRW40TVZPOUpWQmNDVU83aXdqMjlFVGJnZVdxMEJ1ZXpLN0VTVFMteWZIWldkOU9DbktUNWFTWFIyU24xREFoVlZT?oc=5">North Korea’s Hackers Used American AI to Steal Faces, Files and Crypto</a></div>
+        
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxPZWxVdk1Qc1U3c0owdVFVU0xRNl9oZnZQTXczenhldVEtNXFDYy1ER3dUd1dmZEZBT0x3aFljdFpEYnNrX0oxdUtvRVlWZy1JSnR4ZDM3T1FOd212RVVPS1lvN2tmbWxTV2VTNUVWTDBPc05fbERBVXNpUk9Wa1hzVVpyNjlkbWFqd1NEbjlBY1I5T1BJY3FNQU13?oc=5">Every Business in America Wants to Know: Are You a Superuser?</a></div>
+        
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxNQjIyWHFVNXpqeFJQblo5eFd6QXp4UzB1ME1hRkZFZlBSWkVvRzZOd3EyRkZKbGFoUTBRbHIzSlE4Mm9XVlJmQTJsMlFTd0JjdUllVHRVSTdHMk81V0UzajdrbUw3SG1UU2dWbmpWUlNKc3k1bWpkbEJ0NldIRGZOdEk4d29FekRKU1VsRk1NX1p2SDdWc0JrU1ZvTVVuOC1rNnZET0JSVUZnRGM?oc=5">The Bizarre Wedding Where AI Agents Kissed, Danced and Got Back to Work</a></div>
+        
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxQQmN2TWl1NU9IVElVS2xKMGJMMFg4R0ZRUnl3SjZBNGpFRFh0MHFsNHg4X1NxM1hsWTFrQjNiR182cmc2TFdQQTBkR0pzdXBMYUs0WDEwdzU0aWxqTVU0NXVsU25jRFBGR1RyMldBcU9lSEVPT0pSZ0tsMlpDUUxEWTVqN0NVNkxmN3UxeVB2c3dPTGw0YkE?oc=5">How Apple Beat Its Rivals During a Turbulent Year in Tech</a></div>
+        
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxQMnJvX3EzZDVXQjFlUUlKcFpTSGtoWFZoUlpvVHNfaGxCS240LVQwS2dlMGpJMGYzTjlnTTZ1WkxrX3Y2Y1ZCM1dqOTNmUXVfeUtOM0pndlhDZmkxRkVfWklkczluUXBEck10LXZiVEhqZXE4RkxTS0E3Yi1sNGVfaDU5dkFPOXpFRl9ocWZRcGM1QmJqclJVckVDVQ?oc=5">Inside Anthropic, Humans Struggle to Keep Up With AI Agents</a></div>
+        
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMic0FVX3lxTFB6b1hFX2lTeFlDWk9KUXh2dWhPS1p3N3c1RlhfMi1ZLXQ1Wlk2aHJzOHhEYm9lNDZWLUl2VmF6ZHJLTVB5YVNyMVdGTW5zY2JkbWdTYkFmb2FlQmE5UTlTcnFKbFpOc0d1Qm1fRF9RUjJGSjQ?oc=5">‘Artificial’ Review: Real Drama With Sam Altman and OpenAI</a></div>
+        
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxNVWJLNHV0d3JxellZcjYxazFFUjRSMlAyN0pCUTBkY0ZGZVhYVWJHNFM2SHRmbHdNLVlHQWRfYTFkbW1QemJRWkNlVkpyMTNwUEo1UkxTSFJJNWxRUklzVHprZlVlWm80emdXbGJjaE9SMTBYZjQwUm5zaVNmR2VTbUNmMHQ?oc=5">How 2026 Became the Year of AI Discomfort</a></div>
+        
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMihgFBVV95cUxOUS1zRG9kU1JJZzJ2S21tUU5IVm5BdHhjN04yMkwzQzFwd281VTZsdWJ1QThwU3FmeFIxQTBEVlcxMGp2WTRuY2I5V2p2bDIyeWN3UEVLQ3g5SEdic2ZKc0NTdjNVWWtndUZoaTB6YXBHYm53dS01cTBjejVQWlRMdlF0amYtQQ?oc=5">Meta to Appeal Dutch Ban on Smartglasses Sale</a></div>
+        
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxON2NkNDFmVDB3c0Jxa2pQWW0yVWhSYkZhQ1BKUGsxOTJIRG8xanpWOERxSXpocGxlOHpZQTJJOUI0NzhWVmp6d2E5NnJVTHBQMEhfNWoyaF9EZGtyMzh6ZExKMEpiR0owLWhfQ3N2aHF6ODNHMDh3RklnZ2RzRmNna1h3ZVRmZGc1S05ualZ0c05SNU1acFF1WW5wV2x0V3NESldwX3lzWkFtZjhiRUMtS3JZNGdub0tMRnhaSg?oc=5">Your $1,000-a-Night Hotel Bill Is the Stock Market’s New Winning Trade</a></div>
+        
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxQd04yUjctV2RHcTJwOXdtdXFKd25UQTJ4dDVKaVE2RHBuT3RIZjUtOHQ0cm5rZVgwQTI2dzl5Q0pBdThfS1BONDIwTTczX0QwOHFuS010VkRUMG1na3dfYkwwSjJzOS11bWV3M0kxTmhqZV9SeTRMYmFicFplSFBXazRKU3g0TW8?oc=5">Trade Truce Helps Extend Stock Rally</a></div>
+        
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxOV2QyUHlIaTRfdUYzNWFSWXEzRXFHZXdaM0I3eXZVMm9wNTFydVhMdWdKb3dKYU9VQjRfLWhzM2dQb3pWUGs0OC1FTGF2S2NxZTl3dFh0OGZuMlJiUzN3aldsVGtreHd5VU1aYWxMeW1vMWROZlMwQmNTSUtvblg5d0RmMWtOTXNJMVdTXzZhQURPUQ?oc=5">U.S. Stocks Climb as Santa Rally Window Opens</a></div>
+        
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxQbVNZQUFsamcyVmd2N0tDaG9tbnFNNjlEdzlxUTRvYUduYk9TekhiOU05UV9tUGRHSTI0aW5rUUlxTkp3TXFNUE1VMUJISFdOaHJxSnhQeVhVMWdKeEpsUmZiMWY2UEpxdXozSmcyZC05OHFwNjRsLXNvTUpoaXdmcXZSQUpNRi16QkdwSVNnRUxxZzZSQjNCMlJkMTJIVUE5bmVBRkoyZUhvUEYzY0tJ?oc=5">A Year of Historic IPOs Masks a Shrinking Pool of Public Companies</a></div>
+        
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxNdC13ZjZ5QjcxNFF6cEtfYi1fenpDMDdNWWRrUFJCXy1YN1R0YVNIeTlwdGktMzIxTnFZU3pZendmNENvcWE5YmFtbmIyazhFbU1hZHlDWHBrSDhSaktoQ010M1hpOUF0cGVfY3pEQTBmZmx0MVFwb2UxMVItV2N3MzZFSExycGpFeUhxRzF6QzVmd0ViNWo0WS1nRzdKVE5Ec1pITQ?oc=5">Wall Street Banks Are Cashing In on the Wild Swings in Asian Markets</a></div>
+        
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxNb1hweEVvbFZLOXE2TjBPbTlzV0dmanlDVUx6enROdzBGUUdsZWF1SnhkRHVvMmpGS2pWb1V1aW1zNnVlbXJLXzBJNjREWXF5MzBEQ1dld0pGNXdmY1JiU29ia2tULTBGNGV1QmpST0ZhazM4enJmTlJPSFljWUhpN0x1bFNPRDFORkY1dXBGN2dldXEydzFuLWhCbXFJT2FHTU5ncEhiUQ?oc=5">Stocks Rise After U.S., China Extend Trade Truce</a></div>
+        
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxObE9EQWdFZzRRV0lpd01qdEFPY0RTZDYxQ3pYSTJRRXVhak9Qbl94Mzh2OEw1a0oxbUV2QW43Wkszc1ZlcWtwcG9YWDRiZ0hEcDVJV2tMMFhxaEhQdzlXVXlrSGk2Z19fem1mLS1rZi1ZVGZiUWdmQW5MZUVOZlVyMVRiVUxIZ2luQlE?oc=5">U.S. Stocks Rise as AI Optimism Returns</a></div>
+        
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxQR0RNemp5UzhXcy1MNWlJODgzTFV5MUxPQ2twLTFqdVdVU3l6dWZ5WVFIdll3bTBqYUw5U3dfSmdGb0tYWmJjMWZKa0NpRXJyRkdZeXR3dzNTV0lKeEMzX3ppaDJoMm1TS2ktQjBaRGl2NzZYc3dPMmFlcFhfMGdQNk5kMnp2RVNqNm1Fd0lmaW5YeDR3MFM3NnVySG9HemdUVXNWc0pn?oc=5">European Defense Stocks Regain Momentum as Russia Threats Escalate</a></div>
+        
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxQMkp6U3RtZTFOWlozeWhkOGdlOFdhRTdsRmpNdUxFTEliVmltclBnMEdxeGprdVBlaHVNUFpFTjVLRHZHOU5ESXVwU19kVXVvNFNMVGNteFVucTJ4aEUwWmlUdmN1dDB2ZHZtMzJualdMZjZ3RWtCTWx6N2RkcmtZNUpZZnJVQi1hQ2hMdURDWkc2VEtSeEJ2WXl0Q3haVl9xUTc2Xw?oc=5">Great Investing Expectations Are Boosting America’s Economy</a></div>
+        
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxQQXpFcm9XNkh1U2hpOWxlc3lPR19GMGRPNTJBMUJTbk9BalBPMWRwSXBzT2VwU2JGak95MW1CbExlYmdBTVNOQVdGTnNrWmxsWjhjRnp6VXJaai1KdW1Yby1VanFnazBZbkg5b0E5ZHpSNDZZbHZZZXhia2RzcGtjRXA1d1hwck9KVHRxN1NPRlo?oc=5">FTSE 100 Set for Sixth Straight Year of Gains</a></div>
+        
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxQLUIxRlRNY2trWUF4NXREYUpSTS1WeTRha0J3aTg2anFYYUtzV3JzQU56dE83NVV0R2E5RTl4UEZSTG1TbFV0TFYyU1Y1WXBrWE96X0NwbzRJNEZfNklPZXFPTU1TdlJSRUtwSTZPUVNyUWN4SUN6ay1LN0w1b3g0MmNHX3RoV21Xa2hfaWlLU2JCcTFMcnZ0NjNnelZWNzB0R0Eza0NjTFM4bUY1bGZBWHBBQmFtYVgwRGxF?oc=5">‘If You’re Reading This, I Must Be Dead.’ What People Put in Their ‘Death Boxes’</a></div>
+        
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMixgFBVV95cUxQMWdmbWV5cldZRWJsZWNiNzVaeFphS05Kc2haUVpZaGRYWGZaRGpUWHJCZUlaVnVXMm1VY1BaemtSLTVNdlpkVUZjS2RxdFpRemdPcnU4UFhEenNRdUQyQzFWR1drWjVLa0gyOE9FZF82Z1M0YVJSVHRHazU4Ni16dW52aE9qcF9TUUxDODgtN3puZy1pTXZxVTZqOE55NTlQS25SOXNkZ2daeUR4VzU1V0dZcDZiMEpReGdrZjFFbGhSMjVuaVE?oc=5">When Should You Claim Social Security? Readers Tell Us How They Decided</a></div>
+        
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxQQWdTQ0JBeFN1VXpRYmE0bDhrSDdTcFpsWDFfcGNYMER2dUtReWZTSHZJYkQzSHl0MFJnaU1HOEJwcTFzamdOX2hBUFNmR2MyR2Nhd0JWZkQ5djByeUVKQWZra0sxX2hFOE5MeDhJX1FtQkpPcnp2Wkk0MWdMdk5icUtWOFFRTnVXM01lMElTU0p0MFpC?oc=5">Essay | The Holiday Scandal on Fifth Avenue: Scrooges Who Don’t Tip the Doormen</a></div>
+        
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxOVFh3UG9vMThnVUNBNldRd283MFVwR0NacFBrTVUyX0RVazJPYjVOaTRZQ1REa0wxLTNBeUJyTVNRc2RINWN6LXFUdXphUFJrWnhXVjVVNmVMZlI1eFN0VjRfbndzVXZ0SDUtSEUwbVZYM0dGWDBMbzd0SF9wMWpkVkYyUTQybUs4Q0o1MTc1bGRmcDRyNTV0ay1BRXFKS0pQbi1Ra1JOVkdOUkNUNXhxeS1EUQ?oc=5">A Crypto Billionaire’s Sudden Death Has Left His Fortune and Company in Limbo</a></div>
+        
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxNT3JFeUp0UjZIRnJMR1hJajNtYmljRHgyNExvVEV2YTNEQWQ1Y1BnUXRvMy1WT2dyc0JJY3dFVVB5SWFzTlRycVJpaDRiRWx5alF0UEZZSno5Vzluc2Y4TXRQRWhqUUdTSExOV1I0eXMxM1JTZmM2Q25HMkx2UDhoTUJwTU1na2ZDdWdjUmliOVlUT2hoYWp5TGZKMG5vZFI3S2JPa3ZB?oc=5">Wall Street’s Greatest Fear for 2027? AI-Powered Cyberattacks</a></div>
+        
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxPcHQxZFFfc21OYTZBd0lnZ3VtcWdWZEsyOVg1Q2RuVUpBU082cTlQMTcxWWJUcWpoUTlEWE4tbFJNalM5eDR2bHlTV3BCOFB3bDF5TG9WTjhQdl8yeFJDc0pGLTFNWHlldnQ0THRkWVZCM2FyUVlNWDFzNjVPcVV1X3NNMmJNR0tSamxoZ1VVek5KQWRCclRzbTE0UU9PTnlSTTJJNlR3?oc=5">The Case For Moving Your Best Finance Employee Into a New Role</a></div>
+        
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxNeXUwSURhY3Q2aG0xN0dFV2wxUnBxOTNPNEFNeDBudHA5VnRydDBsalFpTUFLbzBlekNzRGhBSEVjeHZvRkVwamJhek9OZE1mX3lKMVZNbHU2aUhKS0Q5eHBRN2hlNDUtdzV0QkR2ekxFSjgzaUxSNGd4bDdjX1RnZUVWdC1sVzFSYXFIMUk3bTU?oc=5">What to Know About a Brutal Housing Market</a></div>
+        
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxQNlhDWGpYMVVqNHExVzJLeFBwUVlGMkVyZTRuNnp5a0E1QzJHSVJ2bjBzTnFaVk5DMUZBbTNnQTJnZ0djUC1PcER5enhRNkRhYkUyX3RaYTBPRGVqa2lCek1saFJVc0dQeVdRUXJqamsyazZ3ZHZieUlmNGotWVc0V1FwQ3V1d00xYk4wam90RmdKdl80cFE?oc=5">Four Charts That Defined Investing This Year</a></div>
+        
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxQQXpFcm9XNkh1U2hpOWxlc3lPR19GMGRPNTJBMUJTbk9BalBPMWRwSXBzT2VwU2JGak95MW1CbExlYmdBTVNOQVdGTnNrWmxsWjhjRnp6VXJaai1KdW1Yby1VanFnazBZbkg5b0E5ZHpSNDZZbHZZZXhia2RzcGtjRXA1d1hwck9KVHRxN1NPRlo?oc=5">FTSE 100 Set for Sixth Straight Year of Gains</a></div>
+        
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title"><a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxObE9EQWdFZzRRV0lpd01qdEFPY0RTZDYxQ3pYSTJRRXVhak9Qbl94Mzh2OEw1a0oxbUV2QW43Wkszc1ZlcWtwcG9YWDRiZ0hEcDVJV2tMMFhxaEhQdzlXVXlrSGk2Z19fem1mLS1rZi1ZVGZiUWdmQW5MZUVOZlVyMVRiVUxIZ2luQlE?oc=5">U.S. Stocks Rise as AI Optimism Returns</a></div>
+        
+      </article>
+    </div>
+    <aside class="sidebar"><div class="sidebar-sticky">
+      <div class="side-h">In this issue · 30 stories</div>
+      <div class="toc"><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">1</span><span class="toc-t">Thanks to Multitasking, We Now Live a 32-Hour Day. Our Brains Are Exhausted.</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">2</span><span class="toc-t">Silicon Valley’s ‘Willy Wonka’ Helps Rescue Tech Founders From AI Despair</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">3</span><span class="toc-t">North Korea’s Hackers Used American AI to Steal Faces, Files and Crypto</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">4</span><span class="toc-t">Every Business in America Wants to Know: Are You a Superuser?</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">5</span><span class="toc-t">The Bizarre Wedding Where AI Agents Kissed, Danced and Got Back to Work</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">6</span><span class="toc-t">How Apple Beat Its Rivals During a Turbulent Year in Tech</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">7</span><span class="toc-t">Inside Anthropic, Humans Struggle to Keep Up With AI Agents</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">8</span><span class="toc-t">‘Artificial’ Review: Real Drama With Sam Altman and OpenAI</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">9</span><span class="toc-t">How 2026 Became the Year of AI Discomfort</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">10</span><span class="toc-t">Meta to Appeal Dutch Ban on Smartglasses Sale</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">11</span><span class="toc-t">Your $1,000-a-Night Hotel Bill Is the Stock Market’s New Winning Trade</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">12</span><span class="toc-t">Trade Truce Helps Extend Stock Rally</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">13</span><span class="toc-t">U.S. Stocks Climb as Santa Rally Window Opens</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">14</span><span class="toc-t">A Year of Historic IPOs Masks a Shrinking Pool of Public Companies</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">15</span><span class="toc-t">Wall Street Banks Are Cashing In on the Wild Swings in Asian Markets</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">16</span><span class="toc-t">Stocks Rise After U.S., China Extend Trade Truce</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">17</span><span class="toc-t">U.S. Stocks Rise as AI Optimism Returns</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">18</span><span class="toc-t">European Defense Stocks Regain Momentum as Russia Threats Escalate</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">19</span><span class="toc-t">Great Investing Expectations Are Boosting America’s Economy</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">20</span><span class="toc-t">FTSE 100 Set for Sixth Straight Year of Gains</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">21</span><span class="toc-t">‘If You’re Reading This, I Must Be Dead.’ What People Put in Their ‘Death Boxes’</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">22</span><span class="toc-t">When Should You Claim Social Security? Readers Tell Us How They Decided</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">23</span><span class="toc-t">Essay | The Holiday Scandal on Fifth Avenue: Scrooges Who Don’t Tip the Doormen</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">24</span><span class="toc-t">A Crypto Billionaire’s Sudden Death Has Left His Fortune and Company in Limbo</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">25</span><span class="toc-t">Wall Street’s Greatest Fear for 2027? AI-Powered Cyberattacks</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">26</span><span class="toc-t">The Case For Moving Your Best Finance Employee Into a New Role</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">27</span><span class="toc-t">What to Know About a Brutal Housing Market</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">28</span><span class="toc-t">Four Charts That Defined Investing This Year</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">29</span><span class="toc-t">FTSE 100 Set for Sixth Straight Year of Gains</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">30</span><span class="toc-t">U.S. Stocks Rise as AI Optimism Returns</span></div></div>
+      <div class="side-h side-threads-h">Recurring threads</div>
+<div class="thread-row"><span class="thread-name">AI boom</span><span class="thread-days">158 days</span></div><div class="thread-row"><span class="thread-name">Crypto</span><span class="thread-days">63 days</span></div>
+    </div></aside>
+  </div>
+  <div class="issue-foot">
+    <span><a class="older" href="digest-2026-12-26.html">← Older · December 26, 2026 · Thanks to Multitasking, We Now Live a 32-Hour Day. Our Brains Are Exhausted.</a></span>
+    <a class="home" href="index.html">Back to The Archive</a>
+  </div>
+</div>
+<script>(function(){var tabs=document.querySelectorAll('.tab'),arts=document.querySelectorAll('.article');tabs.forEach(function(t){t.addEventListener('click',function(){var k=t.dataset.key;tabs.forEach(function(x){x.classList.toggle('on',x===t)});arts.forEach(function(a){a.style.display=(k==='all'||a.dataset.cat===k)?'':'none'})})})})();</script>
+
+</body>
+</html>
