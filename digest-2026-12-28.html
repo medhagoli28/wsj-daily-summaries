@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Deep Digest — December 28, 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <style>
+  :root { --paper:#f6f1e6; --outer:#e5e1d6; --panel:#efe8d8; --ink:#1c1a15;
+          --body:#413d33; --mut:#5a554a; --mut2:#7c7568; --faint:#a49b86;
+          --rule:#d8cfbd; --rule2:#d3c9b4; --brown:#8a5a2b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--outer); color:var(--ink);
+         font-family:'Newsreader',Georgia,'Times New Roman',serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  ::selection { background:#e9d9bf; }
+  .sans { font-family:system-ui,-apple-system,'Segoe UI',sans-serif; }
+  .paper { max-width:1000px; margin:0 auto; background:var(--paper); min-height:100vh;
+           box-shadow:0 0 40px rgba(0,0,0,.12); }
+
+  /* masthead */
+  .mast { padding:26px 44px 20px; text-align:center; border-bottom:2px solid var(--ink); }
+  .mast-top { display:flex; justify-content:space-between; align-items:center;
+              font:500 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--brown); }
+  .mast-title { font-weight:600; font-size:56px; letter-spacing:-.01em; margin:14px 0 9px; }
+  .mast-sub { font:400 12px/1.5 system-ui,sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--mut); }
+
+  /* nav / search bar */
+  .navbar { display:flex; align-items:center; justify-content:space-between; padding:11px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); gap:12px; flex-wrap:wrap; }
+  .navtabs { display:flex; gap:22px; font:500 12px/1 system-ui,sans-serif; }
+  .navtabs span { color:var(--mut2); }
+  .navtabs .on { color:var(--ink); border-bottom:2px solid var(--ink); padding-bottom:3px; }
+  .searchbox { display:flex; align-items:center; gap:8px; border:1px solid #c9bfa8; border-radius:2px;
+               padding:6px 11px; background:var(--paper); font:400 12px system-ui,sans-serif; color:#8a8375;
+               min-width:210px; }
+  .searchbox input { border:0; background:transparent; font:inherit; color:var(--ink); width:100%; outline:none; }
+
+  /* lead + also-inside */
+  .lead-grid { display:grid; grid-template-columns:1.55fr 1fr; }
+  .lead { padding:30px 38px 32px; border-right:1px solid var(--rule); }
+  .kicker { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--brown); margin-bottom:12px; }
+  .lead-title { font-weight:700; font-size:40px; line-height:1.04; letter-spacing:-.015em; margin-bottom:14px; }
+  .lead-sum { font-size:17px; line-height:1.5; color:var(--body); }
+  .lead-btn { display:inline-flex; gap:8px; margin-top:18px; font:600 10px/1 system-ui,sans-serif;
+              letter-spacing:.1em; text-transform:uppercase; padding:9px 13px; background:var(--ink); color:var(--paper); }
+  .lead-btn:hover { text-decoration:none; opacity:.92; }
+  .also { padding:28px 32px; }
+  .also-h { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--mut); margin-bottom:14px; }
+  .also-item { border-top:1px solid var(--rule); padding-top:11px; margin-bottom:13px; display:block; }
+  .also-cat { font:600 9px/1 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+  .also-title { font-size:17px; line-height:1.2; font-weight:600; margin-top:3px; }
+
+  /* archive calendar */
+  .archive { padding:24px 44px 18px; border-top:2px solid var(--ink); background:var(--panel); }
+  .archive + .archive { border-top:1px solid var(--rule); }
+  .archive-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; }
+  .archive-title { font-weight:600; font-size:23px; }
+  .archive-meta { font:400 11px system-ui,sans-serif; color:var(--mut2); letter-spacing:.04em; }
+  .weekhead { display:grid; grid-template-columns:repeat(7,1fr); gap:2px 8px; text-align:center;
+              font:600 10px/1 system-ui,sans-serif; letter-spacing:.1em; text-transform:uppercase;
+              color:var(--faint); margin-bottom:7px; }
+  .caldays { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+  .cell { min-height:60px; padding-top:5px; }
+  .cell .cnum { font-size:14px; }
+  .cell .chead { font:500 10.5px/1.2 system-ui,sans-serif; color:#4a4638; margin-top:3px; }
+  .cell.blank { border-top:1px solid var(--rule2); color:#c3b9a3; }
+  .cell.has { border-top:1.5px solid var(--ink); }
+  .cell.has .cnum { font-weight:600; }
+  .cell.lead { border-top:2.5px solid var(--brown); background:var(--paper); }
+  .cell.lead .cnum { font-weight:700; color:var(--brown); }
+  .cell.lead .chead { color:var(--ink); font-weight:600; }
+  .cell a { display:block; }
+  .cell a:hover { text-decoration:none; }
+  .cell a:hover .chead { text-decoration:underline; }
+
+  /* recurring threads (landing) */
+  .threads { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:16px 0 6px;
+             border-top:1px solid var(--rule); margin-top:12px; }
+  .threads-label { font:600 10px/1 system-ui,sans-serif; letter-spacing:.12em; text-transform:uppercase;
+                   color:var(--mut2); margin-right:4px; }
+  .thread { font-style:italic; font-size:15px; border-bottom:1px solid var(--brown); }
+
+  /* issue page */
+  .crumb { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+           border-bottom:1px solid var(--rule); font:500 11px/1 system-ui,sans-serif;
+           letter-spacing:.04em; color:var(--mut2); gap:10px; }
+  .crumb a { color:var(--brown); }
+  .crumb .mid { letter-spacing:.16em; text-transform:uppercase; }
+  .issue-mast { padding:34px 44px 22px; text-align:center; border-bottom:2px solid var(--ink); }
+  .issue-kicker { font:500 11px/1 system-ui,sans-serif; letter-spacing:.22em; text-transform:uppercase;
+                  color:var(--brown); margin-bottom:14px; }
+  .issue-date { font-weight:700; font-size:60px; line-height:.98; letter-spacing:-.02em; }
+  .issue-sub { font-style:italic; font-size:18px; color:var(--mut); margin-top:12px; }
+  .tabbar { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); position:sticky; top:0; z-index:5;
+            gap:12px; flex-wrap:wrap; }
+  .tabs { display:flex; gap:8px; font:500 12px/1 system-ui,sans-serif; }
+  .tab { cursor:pointer; padding:6px 12px; border-radius:2px; border:1px solid #c9bfa8; background:transparent; color:var(--ink); }
+  .tab.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .issue-grid { display:grid; grid-template-columns:1.7fr 1fr; }
+  .articles { padding:30px 38px 34px; border-right:1px solid var(--rule); }
+  .article { padding:0 0 22px; margin-bottom:22px; border-bottom:1px solid var(--rule); }
+  .article:last-child { border-bottom:0; margin-bottom:0; }
+  .art-cat { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; margin-bottom:8px; }
+  .art-title { font-weight:700; font-size:25px; line-height:1.1; margin-bottom:9px; }
+  .art-title a:hover { text-decoration:underline; }
+  .art-sum { font-size:15.5px; line-height:1.56; color:var(--body); }
+  .art-kicker { font-style:italic; color:var(--mut); }
+  .sidebar { padding:30px; background:var(--panel); }
+  .sidebar-sticky { position:sticky; top:72px; }
+  .side-h { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase;
+            color:var(--mut2); margin-bottom:14px; }
+  .toc { display:flex; flex-direction:column; gap:9px; margin-bottom:26px; }
+  .toc-item { display:flex; gap:9px; align-items:baseline; border-bottom:1px solid var(--rule2); padding-bottom:8px; }
+  .toc-n { font:600 10px system-ui,sans-serif; width:14px; flex:none; }
+  .toc-t { font-size:14px; line-height:1.25; color:var(--body); flex:1; }
+  .side-threads-h { padding-top:20px; border-top:2px solid var(--ink); }
+  .thread-row { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:11px; }
+  .thread-name { font-style:italic; font-size:16px; border-bottom:1px solid var(--brown); }
+  .thread-days { font:400 11px system-ui,sans-serif; color:var(--faint); }
+  .issue-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:20px 44px;
+                border-top:2px solid var(--ink); background:var(--panel); font:500 12px/1.4 system-ui,sans-serif; }
+  .issue-foot .older { color:var(--brown); }
+  .issue-foot .home { color:var(--faint); }
+
+  @media (max-width:760px) {
+    .mast, .archive { padding-left:20px; padding-right:20px; }
+    .navbar, .crumb, .tabbar, .issue-mast, .issue-foot { padding-left:20px; padding-right:20px; }
+    .mast-title { font-size:38px; } .issue-date { font-size:40px; }
+    .lead-grid, .issue-grid { grid-template-columns:1fr; }
+    .lead, .articles { border-right:0; border-bottom:1px solid var(--rule); }
+    .cell .chead { display:none; } .cell { min-height:44px; }
+    .searchbox { min-width:0; width:100%; }
+  }
+</style>
+</head>
+<body>
+<div class="paper">
+  <div class="crumb">
+    <a href="index.html">← The Archive</a>
+    <span class="mid">The Deep Digest</span>
+    <span><a href="digest-2026-12-27.html">‹ Dec 27</a></span>
+  </div>
+  <header class="issue-mast">
+    <div class="issue-kicker">Monday Issue · No. 168</div>
+    <div class="issue-date">December 28, 2026</div>
+    <div class="issue-sub">11 stories across tech, markets &amp; finance — a 7-minute read.</div>
+  </header>
+  <div class="tabbar"><div class="tabs"><span class="tab on" data-key="all">All · 11</span><span class="tab" data-key="tech">Tech · 2</span><span class="tab" data-key="markets">Markets · 4</span><span class="tab" data-key="finance">Finance · 5</span></div><form class="searchbox" action="search.html" method="get" role="search"><span>⌕</span><input name="q" placeholder="Search the archive…" aria-label="Search the archive"></form></div>
+  <div class="issue-grid">
+    <div class="articles">
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Corporate America’s Pricing Habits Pose a Challenge for the Fed</div>
+        <div class="art-sum">I have enough concrete detail from non-WSJ outlets to write the brief. A quarterly CFO survey run by Duke University with the Richmond and Atlanta Federal Reserve banks found executives&#x27; expected 2026 price increases climbed from about 3.6% in the first quarter to roughly 6% by November, with companies now planning average increases of 4.4% for 2027. Examples cited include Netgear raising prices on some networking gear by about 10% twice in 2026 and CSW Industrials lifting prices on some products four times during the year, as companies find customers largely keep paying despite repeated hikes. Richmond Fed President Tom Barkin said many of this year&#x27;s price increases are likely to persist into early 2027, leaving the Fed to choose between tolerating inflation stuck near 3% — above its 2% target — or raising rates enough to curb firms&#x27; pricing power. Separately, the FOMC raised its federal funds rate target by a quarter point to 4.00%–4.25% on December 9, 2026, and signaled two more possible hikes in 2027.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">The Facebook Files, a Podcast Series</div>
+        <div class="art-sum">This is not a current news story — &quot;The Facebook Files&quot; is a WSJ investigative series published in September 2021, based on internal Facebook documents leaked by whistleblower Frances Haugen, examining harms including Instagram&#x27;s effects on teen mental health, a &quot;whitelist&quot; shielding VIP users from moderation rules, and the platform&#x27;s role in human trafficking and misinformation; &quot;The Journal.&quot; podcast ran a companion multi-part audio series covering the same documents, which went on to win a 2022 Online Journalism Award for Excellence in Audio Digital Storytelling. Since the headline describes WSJ&#x27;s own podcast product rather than a reported news event, there is limited independent-outlet coverage beyond commentary/criticism pieces (e.g., CNN&#x27;s media analysis comparing it to Big Tobacco tactics).</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Asian Stocks Fall as U.S. Chip-Export Curbs Loom</div>
+        <div class="art-sum">Asian stock markets fell on December 28, 2026, as semiconductor shares across Taiwan, South Korea, and Japan led losses after President Trump said he would let a bill tightening chip export controls on China become law without his signature, rather than vetoing it. The legislation passed the House 331-0 after the Senate unanimously approved it, and would require allies such as Japan and the Netherlands to impose stricter curbs on chipmaking equipment sales to China or face unilateral US restrictions, a provision that could hit suppliers like ASML. China&#x27;s Commerce Ministry responded by vowing &quot;resolute countermeasures&quot; if the US persists, and rare-earth stocks in Asia jumped on expectations Beijing could retaliate by tightening exports of critical minerals.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Imperial Brands Shares Top FTSE 100 Risers as Altria, Japan Tobacco Takeover Nears</div>
+        <div class="art-sum">Imperial Brands shares rose about 5% to roughly £38 on December 26-28, 2026, topping the FTSE 100 after the company signaled it is &quot;minded to recommend&quot; a fifth, best-and-final takeover proposal from Altria Group and Japan Tobacco worth £40 per share in cash, valuing the company at about £30.2 billion ($38.5 billion). The offer represents a roughly 32% premium to Imperial&#x27;s closing price on November 25, before the offer period began, and a 47.5% premium to its three-month volume-weighted average price; the consortium had previously been rebuffed at £36.40, £37.40, £38 and £38.50 per share. A &quot;put up or shut up&quot; deadline that had been set for Christmas Eve was extended to January 15, 2027 to allow time for a firm offer and remaining terms to be agreed. If completed, it would rank as the largest takeover of a publicly listed UK company in more than eight years.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Trump Weighs Military Force in Cuba as Top Advisers Warn of Risks</div>
+        <div class="art-sum">The Trump administration is weighing military action against Cuba, with proposals reportedly ranging from targeting or capturing senior Cuban leaders to striking weapons stockpiles, as the White House seeks a way to force political change on the island roughly 90 miles from the U.S. mainland. The discussions remain preliminary and Trump has not made a final decision, but Secretary of State Marco Rubio and other top advisers have voiced skepticism, warning that strikes without a clear objective and exit strategy could destabilize an island run by a communist government entrenched for six decades. U.S. lawmakers have separately questioned whether Cuba poses an imminent threat to the United States and said any military action would require congressional approval, with opposition to a strike growing in Congress as of December 26-27, 2026.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">This Coming Year in AI, Cash Will Be King</div>
+        <div class="art-sum">Big Tech&#x27;s AI buildout is on pace to push combined capital spending from the four largest hyperscalers — Alphabet, Amazon, Microsoft, and Meta — to roughly $725 billion in 2026, up about 77% from last year&#x27;s $410 billion, with some estimates (including Oracle) reaching $790 billion; Microsoft alone guided to $190 billion, Amazon to about $200 billion, Alphabet to $180-190 billion, and Meta to $125-145 billion. That spending pace is now outrunning operating cash flow: aggregate hyperscaler capex is set to exceed combined operating cash flow for the first time in 2026, with Bank of America projecting the group&#x27;s collective free cash flow falls to roughly -$64 billion in 2026 and -$144 billion in 2027. JPMorgan estimates the combined free-cash-flow deficit across six companies (Alphabet, Amazon, Meta, SpaceX, Microsoft, and Oracle) could reach about $930 billion over 2026-2028, even as several Wall Street firms now project combined 2027 capex could top $1 trillion.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">A Guide to Picking a Continuing-Care Retirement Community</div>
+        <div class="art-sum">This is a WSJ personal-finance advice/how-to piece rather than a breaking news story, and searches turned up no comparable coverage from mainstream outlets like Reuters, AP, Bloomberg, or CNBC — only unrelated SEO content-farm pages, none of which are legitimate reporting on this specific WSJ guide.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Forget the Magnificent Seven. Wall Street Crowns AI Giants as Tech’s 2027 Champs.</div>
+        <div class="art-sum">Wall Street strategists are shifting their 2027 tech enthusiasm away from the original &quot;Magnificent Seven&quot; grouping toward the hyperscalers best positioned to profit from AI infrastructure spending, led by Amazon, Alphabet, Microsoft and Meta Platforms; JPMorgan analyst Doug Anmuth named Meta, Amazon and Alphabet his top internet picks for the year, while Yorkville Ives &amp; Co.&#x27;s Dan Ives also favors Amazon, Meta, Microsoft and Alphabet. Goldman Sachs projects combined capital spending among these AI leaders will top $1.4 trillion in 2027, up roughly 58% from the prior year, as investors look past chipmakers to focus on which companies can actually monetize AI compute. Broadcom has also emerged as a favored semiconductor pick, appearing on seven of eleven major firms&#x27; 2027 favorite-stock lists, while some strategists (including at Pence Capital Management) rank Amazon&#x27;s cloud growth as the single highest-conviction AI trade for the year.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Japanese Stocks First, Bonds Later in 2027</div>
+        <div class="art-sum">Strategists polled by Reuters between November 16-24, 2026 forecast Japan&#x27;s Nikkei 225 climbing to 65,000 by mid-2027 and 67,500 by the end of 2027, up from its close of roughly 58,644 at the time of the poll but still about 20% below its June 2026 record high of 72,831.73; the 22 strategists cited the AI/tech sector reassessment following the U.S. midterm elections as a key factor. Separately, the Bank of Japan raised its key rate to 1.5% on December 18, 2026, and Nomura economists expect the current hiking cycle to end around March 2027 at a terminal rate of 1.75%, after which long-term JGB yields are expected to ease in the second half of 2027 — underpinning the &quot;equities now, bonds later&quot; sequencing for 2027 portfolio positioning.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Your Home Insurance Claim Was Denied. Here’s What to Do Next.</div>
+        <div class="art-sum">Senators Elizabeth Warren and Josh Hawley sent letters on October 5, 2026 to six major insurers—State Farm, Allstate, USAA, Farmers, Liberty Mutual, and American Family—demanding data on homeowner and auto claims closed without payment, citing findings that the five largest home insurers failed to pay out on more than 44% of claims resolved over the past year. The bipartisan inquiry asked insurers to detail deductible thresholds, coverage exclusions, denial reasons, and any changes to claims-handling policies over the past decade, with responses due by October 16, 2026. Consumer advocates note that fewer than 1% of policyholders who receive a denial ever file a formal appeal, even though a majority of those who do appeal succeed in getting the decision reversed, and most state insurance departments allow free complaints as an escalation path after an unsuccessful internal appeal.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Rich Retirees Are Flooding This Florida Town—and Pricing Out Workers</div>
+        <div class="art-sum">I have enough confirmed facts from non-WSJ coverage to write the brief. Naples, Florida, in Collier County, is seeing an influx of wealthy retirees that is driving up housing costs and squeezing out service-sector workers, forcing many young professionals to relocate to neighboring communities or endure long commutes. Collier County received the second-largest net income migration in Florida (after Palm Beach County) in 2023-2024, with most of the area&#x27;s population and income growth coming from residents aged 55 to 64, even as people aged 26 to 34 left in greater numbers than they arrived. Statewide, Florida&#x27;s working-age population has grown by roughly 530,000 since 2023 while its labor force rose by only about 14,000, with job listings in Collier County now dominated by low-wage retail, waiter, and maintenance positions. Ron Hetrick, chief economist at labor-analytics firm Lightcast, warned the imbalance of consumers to workers is pushing Naples toward a &quot;crisis,&quot; prompting some employers to raise wages and offer sign-on bonuses to retain staff.</div>
+      </article>
+    </div>
+    <aside class="sidebar"><div class="sidebar-sticky">
+      <div class="side-h">In this issue · 11 stories</div>
+      <div class="toc"><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">1</span><span class="toc-t">Corporate America’s Pricing Habits Pose a Challenge for the Fed</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">2</span><span class="toc-t">The Facebook Files, a Podcast Series</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">3</span><span class="toc-t">Asian Stocks Fall as U.S. Chip-Export Curbs Loom</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">4</span><span class="toc-t">Imperial Brands Shares Top FTSE 100 Risers as Altria, Japan Tobacco Takeover Nears</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">5</span><span class="toc-t">Trump Weighs Military Force in Cuba as Top Advisers Warn of Risks</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">6</span><span class="toc-t">This Coming Year in AI, Cash Will Be King</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">7</span><span class="toc-t">A Guide to Picking a Continuing-Care Retirement Community</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">8</span><span class="toc-t">Forget the Magnificent Seven. Wall Street Crowns AI Giants as Tech’s 2027 Champs.</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">9</span><span class="toc-t">Japanese Stocks First, Bonds Later in 2027</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">10</span><span class="toc-t">Your Home Insurance Claim Was Denied. Here’s What to Do Next.</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">11</span><span class="toc-t">Rich Retirees Are Flooding This Florida Town—and Pricing Out Workers</span></div></div>
+      <div class="side-h side-threads-h">Recurring threads</div>
+<div class="thread-row"><span class="thread-name">AI boom</span><span class="thread-days">159 days</span></div><div class="thread-row"><span class="thread-name">Chips</span><span class="thread-days">137 days</span></div><div class="thread-row"><span class="thread-name">Fed &amp; rates</span><span class="thread-days">95 days</span></div><div class="thread-row"><span class="thread-name">Deals &amp; M&amp;A</span><span class="thread-days">70 days</span></div>
+    </div></aside>
+  </div>
+  <div class="issue-foot">
+    <span><a class="older" href="digest-2026-12-27.html">← Older · December 27, 2026 · SK Hynix to Begin Next Year With $10 Billion AI Bet</a></span>
+    <a class="home" href="index.html">Back to The Archive</a>
+  </div>
+</div>
+<script>(function(){var tabs=document.querySelectorAll('.tab'),arts=document.querySelectorAll('.article');tabs.forEach(function(t){t.addEventListener('click',function(){var k=t.dataset.key;tabs.forEach(function(x){x.classList.toggle('on',x===t)});arts.forEach(function(a){a.style.display=(k==='all'||a.dataset.cat===k)?'':'none'})})})})();</script>
+
+</body>
+</html>
