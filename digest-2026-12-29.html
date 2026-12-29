@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Deep Digest — December 29, 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <style>
+  :root { --paper:#f6f1e6; --outer:#e5e1d6; --panel:#efe8d8; --ink:#1c1a15;
+          --body:#413d33; --mut:#5a554a; --mut2:#7c7568; --faint:#a49b86;
+          --rule:#d8cfbd; --rule2:#d3c9b4; --brown:#8a5a2b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--outer); color:var(--ink);
+         font-family:'Newsreader',Georgia,'Times New Roman',serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  ::selection { background:#e9d9bf; }
+  .sans { font-family:system-ui,-apple-system,'Segoe UI',sans-serif; }
+  .paper { max-width:1000px; margin:0 auto; background:var(--paper); min-height:100vh;
+           box-shadow:0 0 40px rgba(0,0,0,.12); }
+
+  /* masthead */
+  .mast { padding:26px 44px 20px; text-align:center; border-bottom:2px solid var(--ink); }
+  .mast-top { display:flex; justify-content:space-between; align-items:center;
+              font:500 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--brown); }
+  .mast-title { font-weight:600; font-size:56px; letter-spacing:-.01em; margin:14px 0 9px; }
+  .mast-sub { font:400 12px/1.5 system-ui,sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--mut); }
+
+  /* nav / search bar */
+  .navbar { display:flex; align-items:center; justify-content:space-between; padding:11px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); gap:12px; flex-wrap:wrap; }
+  .navtabs { display:flex; gap:22px; font:500 12px/1 system-ui,sans-serif; }
+  .navtabs span { color:var(--mut2); }
+  .navtabs .on { color:var(--ink); border-bottom:2px solid var(--ink); padding-bottom:3px; }
+  .searchbox { display:flex; align-items:center; gap:8px; border:1px solid #c9bfa8; border-radius:2px;
+               padding:6px 11px; background:var(--paper); font:400 12px system-ui,sans-serif; color:#8a8375;
+               min-width:210px; }
+  .searchbox input { border:0; background:transparent; font:inherit; color:var(--ink); width:100%; outline:none; }
+
+  /* lead + also-inside */
+  .lead-grid { display:grid; grid-template-columns:1.55fr 1fr; }
+  .lead { padding:30px 38px 32px; border-right:1px solid var(--rule); }
+  .kicker { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--brown); margin-bottom:12px; }
+  .lead-title { font-weight:700; font-size:40px; line-height:1.04; letter-spacing:-.015em; margin-bottom:14px; }
+  .lead-sum { font-size:17px; line-height:1.5; color:var(--body); }
+  .lead-btn { display:inline-flex; gap:8px; margin-top:18px; font:600 10px/1 system-ui,sans-serif;
+              letter-spacing:.1em; text-transform:uppercase; padding:9px 13px; background:var(--ink); color:var(--paper); }
+  .lead-btn:hover { text-decoration:none; opacity:.92; }
+  .also { padding:28px 32px; }
+  .also-h { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--mut); margin-bottom:14px; }
+  .also-item { border-top:1px solid var(--rule); padding-top:11px; margin-bottom:13px; display:block; }
+  .also-cat { font:600 9px/1 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+  .also-title { font-size:17px; line-height:1.2; font-weight:600; margin-top:3px; }
+
+  /* archive calendar */
+  .archive { padding:24px 44px 18px; border-top:2px solid var(--ink); background:var(--panel); }
+  .archive + .archive { border-top:1px solid var(--rule); }
+  .archive-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; }
+  .archive-title { font-weight:600; font-size:23px; }
+  .archive-meta { font:400 11px system-ui,sans-serif; color:var(--mut2); letter-spacing:.04em; }
+  .weekhead { display:grid; grid-template-columns:repeat(7,1fr); gap:2px 8px; text-align:center;
+              font:600 10px/1 system-ui,sans-serif; letter-spacing:.1em; text-transform:uppercase;
+              color:var(--faint); margin-bottom:7px; }
+  .caldays { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+  .cell { min-height:60px; padding-top:5px; }
+  .cell .cnum { font-size:14px; }
+  .cell .chead { font:500 10.5px/1.2 system-ui,sans-serif; color:#4a4638; margin-top:3px; }
+  .cell.blank { border-top:1px solid var(--rule2); color:#c3b9a3; }
+  .cell.has { border-top:1.5px solid var(--ink); }
+  .cell.has .cnum { font-weight:600; }
+  .cell.lead { border-top:2.5px solid var(--brown); background:var(--paper); }
+  .cell.lead .cnum { font-weight:700; color:var(--brown); }
+  .cell.lead .chead { color:var(--ink); font-weight:600; }
+  .cell a { display:block; }
+  .cell a:hover { text-decoration:none; }
+  .cell a:hover .chead { text-decoration:underline; }
+
+  /* recurring threads (landing) */
+  .threads { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:16px 0 6px;
+             border-top:1px solid var(--rule); margin-top:12px; }
+  .threads-label { font:600 10px/1 system-ui,sans-serif; letter-spacing:.12em; text-transform:uppercase;
+                   color:var(--mut2); margin-right:4px; }
+  .thread { font-style:italic; font-size:15px; border-bottom:1px solid var(--brown); }
+
+  /* issue page */
+  .crumb { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+           border-bottom:1px solid var(--rule); font:500 11px/1 system-ui,sans-serif;
+           letter-spacing:.04em; color:var(--mut2); gap:10px; }
+  .crumb a { color:var(--brown); }
+  .crumb .mid { letter-spacing:.16em; text-transform:uppercase; }
+  .issue-mast { padding:34px 44px 22px; text-align:center; border-bottom:2px solid var(--ink); }
+  .issue-kicker { font:500 11px/1 system-ui,sans-serif; letter-spacing:.22em; text-transform:uppercase;
+                  color:var(--brown); margin-bottom:14px; }
+  .issue-date { font-weight:700; font-size:60px; line-height:.98; letter-spacing:-.02em; }
+  .issue-sub { font-style:italic; font-size:18px; color:var(--mut); margin-top:12px; }
+  .tabbar { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); position:sticky; top:0; z-index:5;
+            gap:12px; flex-wrap:wrap; }
+  .tabs { display:flex; gap:8px; font:500 12px/1 system-ui,sans-serif; }
+  .tab { cursor:pointer; padding:6px 12px; border-radius:2px; border:1px solid #c9bfa8; background:transparent; color:var(--ink); }
+  .tab.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .issue-grid { display:grid; grid-template-columns:1.7fr 1fr; }
+  .articles { padding:30px 38px 34px; border-right:1px solid var(--rule); }
+  .article { padding:0 0 22px; margin-bottom:22px; border-bottom:1px solid var(--rule); }
+  .article:last-child { border-bottom:0; margin-bottom:0; }
+  .art-cat { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; margin-bottom:8px; }
+  .art-title { font-weight:700; font-size:25px; line-height:1.1; margin-bottom:9px; }
+  .art-title a:hover { text-decoration:underline; }
+  .art-sum { font-size:15.5px; line-height:1.56; color:var(--body); }
+  .art-kicker { font-style:italic; color:var(--mut); }
+  .sidebar { padding:30px; background:var(--panel); }
+  .sidebar-sticky { position:sticky; top:72px; }
+  .side-h { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase;
+            color:var(--mut2); margin-bottom:14px; }
+  .toc { display:flex; flex-direction:column; gap:9px; margin-bottom:26px; }
+  .toc-item { display:flex; gap:9px; align-items:baseline; border-bottom:1px solid var(--rule2); padding-bottom:8px; }
+  .toc-n { font:600 10px system-ui,sans-serif; width:14px; flex:none; }
+  .toc-t { font-size:14px; line-height:1.25; color:var(--body); flex:1; }
+  .side-threads-h { padding-top:20px; border-top:2px solid var(--ink); }
+  .thread-row { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:11px; }
+  .thread-name { font-style:italic; font-size:16px; border-bottom:1px solid var(--brown); }
+  .thread-days { font:400 11px system-ui,sans-serif; color:var(--faint); }
+  .issue-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:20px 44px;
+                border-top:2px solid var(--ink); background:var(--panel); font:500 12px/1.4 system-ui,sans-serif; }
+  .issue-foot .older { color:var(--brown); }
+  .issue-foot .home { color:var(--faint); }
+
+  @media (max-width:760px) {
+    .mast, .archive { padding-left:20px; padding-right:20px; }
+    .navbar, .crumb, .tabbar, .issue-mast, .issue-foot { padding-left:20px; padding-right:20px; }
+    .mast-title { font-size:38px; } .issue-date { font-size:40px; }
+    .lead-grid, .issue-grid { grid-template-columns:1fr; }
+    .lead, .articles { border-right:0; border-bottom:1px solid var(--rule); }
+    .cell .chead { display:none; } .cell { min-height:44px; }
+    .searchbox { min-width:0; width:100%; }
+  }
+</style>
+</head>
+<body>
+<div class="paper">
+  <div class="crumb">
+    <a href="index.html">← The Archive</a>
+    <span class="mid">The Deep Digest</span>
+    <span><a href="digest-2026-12-28.html">‹ Dec 28</a></span>
+  </div>
+  <header class="issue-mast">
+    <div class="issue-kicker">Tuesday Issue · No. 169</div>
+    <div class="issue-date">December 29, 2026</div>
+    <div class="issue-sub">9 stories across tech, markets &amp; finance — a 6-minute read.</div>
+  </header>
+  <div class="tabbar"><div class="tabs"><span class="tab on" data-key="all">All · 9</span><span class="tab" data-key="tech">Tech · 3</span><span class="tab" data-key="markets">Markets · 6</span></div><form class="searchbox" action="search.html" method="get" role="search"><span>⌕</span><input name="q" placeholder="Search the archive…" aria-label="Search the archive"></form></div>
+  <div class="issue-grid">
+    <div class="articles">
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">AI’s Impact on Jobs Is Becoming Clearer</div>
+        <div class="art-sum">I have solid, reputable sourcing now (CNBC on the Stanford study, plus Challenger Gray &amp; Christmas data on AI-cited layoffs) — enough concrete numbers and dates to write the brief. Stanford Digital Economy Lab research, updated through mid-2026, finds employment for 22-to-25-year-olds in the most AI-exposed occupations—such as software development, customer service, and clerical work—running about 19% below where it would be had it tracked less-exposed peers, up from an earlier 13% estimate reported in August 2025, with the gap traced to reduced hiring of new entrants rather than to layoffs of existing workers; separately, outplacement firm Challenger, Gray &amp; Christmas reported that US employers cited AI in 142,393 job cuts through 2026, about 21% of all announced cuts and up 160% from the roughly 54,700 AI-linked cuts through the same period in 2025, even as the overall US unemployment rate held at 4.1% in October 2026 with no broad-based rise in aggregate joblessness detected to date.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">These Chip Stocks Offer AI Rewards Without All the Risk</div>
+        <div class="art-sum">Analysts and financial outlets this month have pointed to diversified semiconductor names as lower-risk ways to play the AI buildout compared with pure-play GPU makers like Nvidia, whose shares have fallen sharply since their 2026 highs. Taiwan Semiconductor Manufacturing, which now commands roughly 75% of global foundry spending (up from about 66% two years ago), is cited as insulated from any single chip-design winner since it manufactures for virtually all major AI chip designers. Broadcom, which supplies custom AI accelerators to customers including Alphabet and Anthropic, carries a Strong Buy consensus with Citi setting a $515 price target, while Texas Instruments is flagged as a more defensive analog-chip pick with flexibility to cut capital spending if AI demand cools. Broadcom reported fiscal fourth-quarter results on December 9, 2026, and Micron reported fiscal first-quarter 2027 results on December 17, 2026, with Bank of America raising its Micron price target to $1,100 on December 18 even as Bernstein cut its own target to $760 over margin concerns.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Congress Cracks Down on U.S. AI Chips to China: What You Need to Know</div>
+        <div class="art-sum">The U.S. House voted 331-0 on December 21, 2026 to pass a bipartisan export-controls package, sending it to President Trump&#x27;s desk after the Senate had already approved it unanimously; Trump said on December 27, 2026 that he would let the bill become law without his signature. The legislation, built around measures including the AI OVERWATCH Act, bars sales of the most advanced U.S. AI chips — including Nvidia&#x27;s Blackwell processors — to China and other &quot;countries of concern&quot; for at least 18 months, while subjecting other high-performance chips like Nvidia&#x27;s H200 to stricter licensing and new congressional oversight. It also requires location-verification technology on exported chips to prevent diversion and sets penalties reportedly up to $1.2 million per violation. The crackdown followed weeks of bipartisan scrutiny after Nvidia CEO Jensen Huang acknowledged under oath that some of the company&#x27;s advanced chips had ended up in China despite existing export restrictions.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Nasdaq Sent Lower By Cuba Strike, Chip Bill</div>
+        <div class="art-sum">The Nasdaq Composite fell 0.38%-0.9% to close around 25,090-25,093 on December 28, 2026, while the Dow dropped roughly 190 points (0.38%) and the S&amp;P 500 slipped about 0.5%, as two shocks hit sentiment simultaneously: President Trump ordered U.S. military strikes on facilities in Havana, Cuba, and he separately said he would let the Export Controls Modernization Act of 2026 — which restricts advanced AI chip exports to China — become law without his signature. Chipmakers led the tech selloff, with Nvidia down about 0.9-1%, Qualcomm off 1.9%, and Micron Technology falling 2-3%, while rare-earth miners Critical Metals and USA Rare Earth jumped 23.6% and 13.3% respectively on expectations China could retaliate with its own export curbs. Travel-related stocks, including cruise operators, also came under pressure amid the rising geopolitical tensions in the Caribbean.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Profiting From Wild Swings in Asian Markets</div>
+        <div class="art-sum">Chinese hedge funds using data-driven, market-neutral strategies have been drawing fresh capital from global investors seeking shelter from the turmoil roiling Asian equities, with China market-neutral strategies returning about 13.5% so far this year by capturing arbitrage opportunities and profiting from rising volatility. The swings stem largely from a global selloff in AI-related stocks: in October 2026, Hong Kong-based Aspex Management, one of Asia&#x27;s largest hedge funds managing roughly $14 billion, posted an unusual monthly loss of about 16%, while Goldman Sachs prime-brokerage data showed Asia-focused stock pickers losing an average 9.4% that month, cutting their 2026 gains to 14%. Wealthy investors across Taiwan and Hong Kong faced margin calls on leveraged bets, and Chinese quant long-only strategies lost more than 10% in October, erasing their yearly gains, even as some market-neutral and volatility-focused funds benefited from the same swings. In late December 2026, volatility remained elevated across the region, with Taiwan&#x27;s Taiex falling as much as 3.6% on chip-export-curb fears and leveraged yen-short positions being trimmed as hedge funds adjusted to the choppy conditions.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Oil Futures Fall as Market Shrugs Off U.S. Strike on Cuba</div>
+        <div class="art-sum">Oil prices briefly spiked by roughly $1 a barrel after President Trump announced on Truth Social that U.S. warplanes had struck military facilities in Havana, injuring one person, but both benchmarks reversed course and closed lower on Monday, December 28, 2026. Brent crude settled down 65 cents, or 0.7%, at $90.15 a barrel, while U.S. West Texas Intermediate fell $1.04, or 1.3%, to $79.89 a barrel. Analysts attributed the muted reaction to Cuba&#x27;s negligible role in oil markets: the island has no domestic oil production and, according to data firm Kpler, hasn&#x27;t imported any crude since March, after importing roughly 35,000 barrels per day the prior year. Traders were instead focused on the Middle East, where further escalation there — rather than in Cuba — poses the bigger risk to global crude supplies.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Private Credit Wants to Back Cult Movies, Garbage Trucks and Whiskey</div>
+        <div class="art-sum">Private-credit firms are pushing deeper into asset-based lending against unusual collateral — from film libraries and garbage-truck fleets to aging whiskey barrels — as competition compresses returns in traditional corporate lending. The Asylum, the studio behind the Sharknado franchise and over 300 other low-budget titles, borrowed roughly $35 million in two tranches from MEP Capital in a November 2024 deal backed by its film library. Separately, Cordillera Investment Partners, which manages more than $1.5 billion, has built a lending strategy secured by aging inventories of Kentucky bourbon barrels, whose collateral value rises as the whiskey matures, and closed a $62 million Whiskey Opportunities Fund to buy and age barrels directly. Cordillera is also reportedly in talks with traditional banks to buy, at a discount, barrels repossessed from defaulted distilleries.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Hotel Stocks Mostly Up After Cuba Strikes</div>
+        <div class="art-sum">U.S. forces carried out predawn airstrikes on Cuba on December 28, 2026, targeting a military facility and naval shipyard in Havana, after President Trump cited an &quot;imminent threat&quot; from Cuba&#x27;s drone and missile program; Cuba responded by expelling American diplomats and severing remaining ties. The news knocked markets lower at the open, with the S&amp;P 500 down about 0.4%, the Nasdaq off roughly 0.8%, and travel-adjacent stocks like cruise lines and airlines sliding 2-4% (Carnival and Royal Caribbean each near -3%, United Airlines -3%). By contrast, shares of the largest U.S. lodging companies were little changed to modestly higher on the day, with analysts noting the market&#x27;s muted reaction reflected the lack of energy-supply risk and the lopsided military imbalance between the two countries compared with past geopolitical shocks.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Cruise, Airline Stocks Fall After U.S. Strike Against Cuba</div>
+        <div class="art-sum">U.S. airline and cruise line stocks fell in premarket trading on Monday, December 28, 2026, after President Trump announced that the U.S. military had carried out a strike against Cuba; Norwegian Cruise Line Holdings dropped about 4%, Royal Caribbean slipped roughly 3%, and Carnival lost about 2.4%, while United Airlines fell around 3%, American Airlines declined 2.1%, and Delta slid 1.7%. American Airlines canceled all 24 of its scheduled flights to and from Cuba that day, and flights already airborne were diverted away from the restricted airspace. Cruise operators were hit harder than airlines because the Caribbean, where several lines run winter itineraries near Cuban waters, is a peak-season market for them.</div>
+      </article>
+    </div>
+    <aside class="sidebar"><div class="sidebar-sticky">
+      <div class="side-h">In this issue · 9 stories</div>
+      <div class="toc"><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">1</span><span class="toc-t">AI’s Impact on Jobs Is Becoming Clearer</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">2</span><span class="toc-t">These Chip Stocks Offer AI Rewards Without All the Risk</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">3</span><span class="toc-t">Congress Cracks Down on U.S. AI Chips to China: What You Need to Know</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">4</span><span class="toc-t">Nasdaq Sent Lower By Cuba Strike, Chip Bill</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">5</span><span class="toc-t">Profiting From Wild Swings in Asian Markets</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">6</span><span class="toc-t">Oil Futures Fall as Market Shrugs Off U.S. Strike on Cuba</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">7</span><span class="toc-t">Private Credit Wants to Back Cult Movies, Garbage Trucks and Whiskey</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">8</span><span class="toc-t">Hotel Stocks Mostly Up After Cuba Strikes</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">9</span><span class="toc-t">Cruise, Airline Stocks Fall After U.S. Strike Against Cuba</span></div></div>
+      <div class="side-h side-threads-h">Recurring threads</div>
+<div class="thread-row"><span class="thread-name">AI boom</span><span class="thread-days">160 days</span></div><div class="thread-row"><span class="thread-name">Chips</span><span class="thread-days">138 days</span></div><div class="thread-row"><span class="thread-name">Iran &amp; oil</span><span class="thread-days">94 days</span></div>
+    </div></aside>
+  </div>
+  <div class="issue-foot">
+    <span><a class="older" href="digest-2026-12-28.html">← Older · December 28, 2026 · Corporate America’s Pricing Habits Pose a Challenge for the Fed</a></span>
+    <a class="home" href="index.html">Back to The Archive</a>
+  </div>
+</div>
+<script>(function(){var tabs=document.querySelectorAll('.tab'),arts=document.querySelectorAll('.article');tabs.forEach(function(t){t.addEventListener('click',function(){var k=t.dataset.key;tabs.forEach(function(x){x.classList.toggle('on',x===t)});arts.forEach(function(a){a.style.display=(k==='all'||a.dataset.cat===k)?'':'none'})})})})();</script>
+
+</body>
+</html>
