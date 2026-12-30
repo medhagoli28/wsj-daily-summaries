@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Deep Digest — December 30, 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <style>
+  :root { --paper:#f6f1e6; --outer:#e5e1d6; --panel:#efe8d8; --ink:#1c1a15;
+          --body:#413d33; --mut:#5a554a; --mut2:#7c7568; --faint:#a49b86;
+          --rule:#d8cfbd; --rule2:#d3c9b4; --brown:#8a5a2b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--outer); color:var(--ink);
+         font-family:'Newsreader',Georgia,'Times New Roman',serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  ::selection { background:#e9d9bf; }
+  .sans { font-family:system-ui,-apple-system,'Segoe UI',sans-serif; }
+  .paper { max-width:1000px; margin:0 auto; background:var(--paper); min-height:100vh;
+           box-shadow:0 0 40px rgba(0,0,0,.12); }
+
+  /* masthead */
+  .mast { padding:26px 44px 20px; text-align:center; border-bottom:2px solid var(--ink); }
+  .mast-top { display:flex; justify-content:space-between; align-items:center;
+              font:500 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--brown); }
+  .mast-title { font-weight:600; font-size:56px; letter-spacing:-.01em; margin:14px 0 9px; }
+  .mast-sub { font:400 12px/1.5 system-ui,sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--mut); }
+
+  /* nav / search bar */
+  .navbar { display:flex; align-items:center; justify-content:space-between; padding:11px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); gap:12px; flex-wrap:wrap; }
+  .navtabs { display:flex; gap:22px; font:500 12px/1 system-ui,sans-serif; }
+  .navtabs span { color:var(--mut2); }
+  .navtabs .on { color:var(--ink); border-bottom:2px solid var(--ink); padding-bottom:3px; }
+  .searchbox { display:flex; align-items:center; gap:8px; border:1px solid #c9bfa8; border-radius:2px;
+               padding:6px 11px; background:var(--paper); font:400 12px system-ui,sans-serif; color:#8a8375;
+               min-width:210px; }
+  .searchbox input { border:0; background:transparent; font:inherit; color:var(--ink); width:100%; outline:none; }
+
+  /* lead + also-inside */
+  .lead-grid { display:grid; grid-template-columns:1.55fr 1fr; }
+  .lead { padding:30px 38px 32px; border-right:1px solid var(--rule); }
+  .kicker { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--brown); margin-bottom:12px; }
+  .lead-title { font-weight:700; font-size:40px; line-height:1.04; letter-spacing:-.015em; margin-bottom:14px; }
+  .lead-sum { font-size:17px; line-height:1.5; color:var(--body); }
+  .lead-btn { display:inline-flex; gap:8px; margin-top:18px; font:600 10px/1 system-ui,sans-serif;
+              letter-spacing:.1em; text-transform:uppercase; padding:9px 13px; background:var(--ink); color:var(--paper); }
+  .lead-btn:hover { text-decoration:none; opacity:.92; }
+  .also { padding:28px 32px; }
+  .also-h { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--mut); margin-bottom:14px; }
+  .also-item { border-top:1px solid var(--rule); padding-top:11px; margin-bottom:13px; display:block; }
+  .also-cat { font:600 9px/1 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+  .also-title { font-size:17px; line-height:1.2; font-weight:600; margin-top:3px; }
+
+  /* archive calendar */
+  .archive { padding:24px 44px 18px; border-top:2px solid var(--ink); background:var(--panel); }
+  .archive + .archive { border-top:1px solid var(--rule); }
+  .archive-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; }
+  .archive-title { font-weight:600; font-size:23px; }
+  .archive-meta { font:400 11px system-ui,sans-serif; color:var(--mut2); letter-spacing:.04em; }
+  .weekhead { display:grid; grid-template-columns:repeat(7,1fr); gap:2px 8px; text-align:center;
+              font:600 10px/1 system-ui,sans-serif; letter-spacing:.1em; text-transform:uppercase;
+              color:var(--faint); margin-bottom:7px; }
+  .caldays { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+  .cell { min-height:60px; padding-top:5px; }
+  .cell .cnum { font-size:14px; }
+  .cell .chead { font:500 10.5px/1.2 system-ui,sans-serif; color:#4a4638; margin-top:3px; }
+  .cell.blank { border-top:1px solid var(--rule2); color:#c3b9a3; }
+  .cell.has { border-top:1.5px solid var(--ink); }
+  .cell.has .cnum { font-weight:600; }
+  .cell.lead { border-top:2.5px solid var(--brown); background:var(--paper); }
+  .cell.lead .cnum { font-weight:700; color:var(--brown); }
+  .cell.lead .chead { color:var(--ink); font-weight:600; }
+  .cell a { display:block; }
+  .cell a:hover { text-decoration:none; }
+  .cell a:hover .chead { text-decoration:underline; }
+
+  /* recurring threads (landing) */
+  .threads { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:16px 0 6px;
+             border-top:1px solid var(--rule); margin-top:12px; }
+  .threads-label { font:600 10px/1 system-ui,sans-serif; letter-spacing:.12em; text-transform:uppercase;
+                   color:var(--mut2); margin-right:4px; }
+  .thread { font-style:italic; font-size:15px; border-bottom:1px solid var(--brown); }
+
+  /* issue page */
+  .crumb { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+           border-bottom:1px solid var(--rule); font:500 11px/1 system-ui,sans-serif;
+           letter-spacing:.04em; color:var(--mut2); gap:10px; }
+  .crumb a { color:var(--brown); }
+  .crumb .mid { letter-spacing:.16em; text-transform:uppercase; }
+  .issue-mast { padding:34px 44px 22px; text-align:center; border-bottom:2px solid var(--ink); }
+  .issue-kicker { font:500 11px/1 system-ui,sans-serif; letter-spacing:.22em; text-transform:uppercase;
+                  color:var(--brown); margin-bottom:14px; }
+  .issue-date { font-weight:700; font-size:60px; line-height:.98; letter-spacing:-.02em; }
+  .issue-sub { font-style:italic; font-size:18px; color:var(--mut); margin-top:12px; }
+  .tabbar { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); position:sticky; top:0; z-index:5;
+            gap:12px; flex-wrap:wrap; }
+  .tabs { display:flex; gap:8px; font:500 12px/1 system-ui,sans-serif; }
+  .tab { cursor:pointer; padding:6px 12px; border-radius:2px; border:1px solid #c9bfa8; background:transparent; color:var(--ink); }
+  .tab.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .issue-grid { display:grid; grid-template-columns:1.7fr 1fr; }
+  .articles { padding:30px 38px 34px; border-right:1px solid var(--rule); }
+  .article { padding:0 0 22px; margin-bottom:22px; border-bottom:1px solid var(--rule); }
+  .article:last-child { border-bottom:0; margin-bottom:0; }
+  .art-cat { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; margin-bottom:8px; }
+  .art-title { font-weight:700; font-size:25px; line-height:1.1; margin-bottom:9px; }
+  .art-title a:hover { text-decoration:underline; }
+  .art-sum { font-size:15.5px; line-height:1.56; color:var(--body); }
+  .art-kicker { font-style:italic; color:var(--mut); }
+  .sidebar { padding:30px; background:var(--panel); }
+  .sidebar-sticky { position:sticky; top:72px; }
+  .side-h { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase;
+            color:var(--mut2); margin-bottom:14px; }
+  .toc { display:flex; flex-direction:column; gap:9px; margin-bottom:26px; }
+  .toc-item { display:flex; gap:9px; align-items:baseline; border-bottom:1px solid var(--rule2); padding-bottom:8px; }
+  .toc-n { font:600 10px system-ui,sans-serif; width:14px; flex:none; }
+  .toc-t { font-size:14px; line-height:1.25; color:var(--body); flex:1; }
+  .side-threads-h { padding-top:20px; border-top:2px solid var(--ink); }
+  .thread-row { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:11px; }
+  .thread-name { font-style:italic; font-size:16px; border-bottom:1px solid var(--brown); }
+  .thread-days { font:400 11px system-ui,sans-serif; color:var(--faint); }
+  .issue-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:20px 44px;
+                border-top:2px solid var(--ink); background:var(--panel); font:500 12px/1.4 system-ui,sans-serif; }
+  .issue-foot .older { color:var(--brown); }
+  .issue-foot .home { color:var(--faint); }
+
+  @media (max-width:760px) {
+    .mast, .archive { padding-left:20px; padding-right:20px; }
+    .navbar, .crumb, .tabbar, .issue-mast, .issue-foot { padding-left:20px; padding-right:20px; }
+    .mast-title { font-size:38px; } .issue-date { font-size:40px; }
+    .lead-grid, .issue-grid { grid-template-columns:1fr; }
+    .lead, .articles { border-right:0; border-bottom:1px solid var(--rule); }
+    .cell .chead { display:none; } .cell { min-height:44px; }
+    .searchbox { min-width:0; width:100%; }
+  }
+</style>
+</head>
+<body>
+<div class="paper">
+  <div class="crumb">
+    <a href="index.html">← The Archive</a>
+    <span class="mid">The Deep Digest</span>
+    <span><a href="digest-2026-12-29.html">‹ Dec 29</a></span>
+  </div>
+  <header class="issue-mast">
+    <div class="issue-kicker">Wednesday Issue · No. 170</div>
+    <div class="issue-date">December 30, 2026</div>
+    <div class="issue-sub">15 stories across tech, markets &amp; finance — a 9-minute read.</div>
+  </header>
+  <div class="tabbar"><div class="tabs"><span class="tab on" data-key="all">All · 15</span><span class="tab" data-key="tech">Tech · 5</span><span class="tab" data-key="markets">Markets · 8</span><span class="tab" data-key="finance">Finance · 2</span></div><form class="searchbox" action="search.html" method="get" role="search"><span>⌕</span><input name="q" placeholder="Search the archive…" aria-label="Search the archive"></form></div>
+  <div class="issue-grid">
+    <div class="articles">
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">SpaceX Applies to Launch Moon Connectivity Service Lunarlink</div>
+        <div class="art-sum">SpaceX filed an application with the Federal Communications Commission on December 28, 2026, seeking approval for Lunarlink, a previously undisclosed 605-satellite network designed to serve as &quot;the communications backbone for the lunar surface.&quot; The constellation would consist of 288 satellites in low lunar orbit to serve the moon&#x27;s surface and 317 satellites in cislunar space to connect crews aboard Starship and other Earth-moon vehicles, relaying traffic to Earth primarily via optical links to the existing Starlink constellation. Beyond communications, the system would carry cameras for near-real-time lunar imagery and provide positioning, navigation, and timing services; SpaceX requested limited waivers of FCC rules in areas its design doesn&#x27;t neatly fit existing licensing templates and said it would coordinate with NASA on final parameters once approved.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Democrats Turn Up Heat on AI’s Top Executives</div>
+        <div class="art-sum">House Energy and Commerce Committee Chairman-designate Frank Pallone (D-N.J.) announced on December 29, 2026 that executives from OpenAI, Meta, Google/Alphabet, Anthropic, and Elon Musk&#x27;s xAI/SpaceX will testify at a hearing set for February 9, 2027, as Democrats prepare to push AI guardrails after taking control of Congress following November&#x27;s midterms. Separately, Sen. Bernie Sanders (I-Vt.), incoming chair of the Senate HELP Committee, sent letters to Sam Altman, Dario Amodei, Elon Musk, Sundar Pichai, Mark Zuckerberg, and Microsoft&#x27;s Satya Nadella calling them to testify on AI&#x27;s risks to jobs, retirees, schools, and hospitals. Altman has previously called for a dedicated federal AI agency, while Amodei has pushed for mandatory safety testing and slower model development pending adequate safeguards.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Ohio State’s Risky Bet on an ‘AI-First’ Education</div>
+        <div class="art-sum">Ohio State University has launched an &quot;AI-first&quot; education initiative requiring every undergraduate, starting with the incoming class of 2029, to graduate &quot;AI fluent&quot; in their field of study, making it the first major U.S. university to embed AI training across all undergraduate programs. The plan includes mandatory generative-AI instruction through the required General Education Launch Seminar and GenAI workshops folded into the First Year Success Series, plus the new &quot;Unlocking Generative AI&quot; course open to all majors. Ohio State also plans to hire 100 new tenure-track faculty with AI expertise over the next five years to support the push. Faculty and students have raised concerns about unclear classroom expectations and uncertainty over how the policy will affect academic standards in practice.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Pentagon to Remove CXMT From Military-Linked Companies List</div>
+        <div class="art-sum">The Pentagon removed Chinese memory chipmaker ChangXin Memory Technologies (CXMT) from its Section 1260H list of Chinese military-linked companies, with the Deputy Secretary of Defense&#x27;s notice dated December 23, 2026 and published in the Federal Register on December 29, 2026. The move complies with an August 18, 2026 federal appeals court ruling in a case brought by Chinese lidar maker Hesai, which found the Pentagon had violated due-process rights by blacklisting companies without letting them contest the evidence; CXMT itself sued the Pentagon in August, arguing it has no military affiliation and that its DRAM chips are made for commercial, non-military use. The notice does not clear CXMT of the underlying allegations and the Pentagon reserved the right to relist it on other grounds, nor does it reverse separate export-control rules restricting the sharing of controlled technical data with Chinese chipmakers; shares of Micron and other memory makers fell on the news given CXMT&#x27;s growing role (roughly 10% global DRAM share, per Counterpoint) in China&#x27;s push for a homegrown chip supply chain.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Democrats Rework Their Congressional Agenda After Attack on Cuba</div>
+        <div class="art-sum">The U.S. launched airstrikes on a military facility and naval shipyard in Havana Harbor, Cuba on December 28, 2026, at 01:57 EST, using four F-35 jets carrying GBU-39 bombs, after a year-long fuel blockade had already caused a severe economic crisis on the island; President Trump and Secretary of State Marco Rubio called the strike &quot;successful,&quot; while it marks the most direct U.S. military action against Cuba since the 1961 Bay of Pigs invasion. Congressional Democrats, who take majorities in the House and Senate on January 3, are now planning to use that new power to challenge the strikes — Speaker-designate Hakeem Jeffries says Congress was given no evidence justifying the attack and has urged colleagues to &quot;use every single tool available,&quot; including war powers resolutions, cutting Pentagon funding for unauthorized action, and public hearings demanding answers from administration officials.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">U.S. Stocks Fall Amid Higher Treasury Yields, Light Trading</div>
+        <div class="art-sum">U.S. stocks declined on December 29, 2026, as a weak $44 billion Treasury auction pushed yields above 5% and exacerbated moves in thin, light year-end trading. The S&amp;P 500 fell 0.36% to 7,392.43, the Nasdaq Composite dropped 0.37% to 24,996.81, and the Dow Jones Industrial Average slipped 0.10% to 50,433.12. Large-cap technology and travel stocks led the market lower for a second straight session, as AI-related shares came under renewed pressure alongside rising borrowing costs.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">U.S. Stocks Decline Slightly After Cuba Strike</div>
+        <div class="art-sum">The S&amp;P 500 fell about 0.4% and the Nasdaq composite dropped roughly 0.8% in afternoon trading on Monday, December 28, 2026, while the Dow Jones Industrial Average slipped 37 points (0.1%), as US forces carried out a strike on Cuba that President Trump said was aimed at eliminating the country&#x27;s &quot;offensive drone and missile program.&quot; Travel stocks were among the hardest hit, with Carnival down 2.2%, Royal Caribbean off 2.2%, and Norwegian Cruise Line Holdings sliding 3.3%, while airlines American and Delta fell 1.6% and 1%, respectively. Chip stocks also pulled back, with Nvidia down 1.4%, Micron Technology off 2.8%, and Advanced Micro Devices down 2.4%, as the geopolitical shock added to existing chip-sector pressure.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Asian Stocks Rise Amid Hopes U.S. Attack on Cuba Won’t Escalate</div>
+        <div class="art-sum">Asian equities rose on Tuesday, December 30, 2026, after a U.S. military strike on Cuba drew no retaliation, easing fears the incident would escalate; Japan&#x27;s Nikkei climbed 0.8%, South Korean stocks gained 1.1%, and the MSCI Asia-Pacific index outside Japan added 0.2%. The gains came even as U.S. tech stocks had dipped Monday after President Trump ordered strikes on a naval shipyard and military installation in Havana, saying the action was meant to destroy drones and other weapons posing a &quot;direct threat&quot; to the U.S. Investors largely treated the strikes as &quot;geopolitical background noise,&quot; noting Cuba has little influence over global energy supply.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Munis Are Now Offering Stock-Like Returns—at a Fraction of the Risk</div>
+        <div class="art-sum">I have enough from independent coverage (CNBC) plus the Bloomberg Municipal Bond Index data to write a sourced brief. The Bloomberg Municipal Bond Index was yielding around 4.3%-4.6% tax-free in late 2026, which translates to a taxable-equivalent yield of roughly 6.6% to 7.7% for investors in the top federal tax bracket, levels high-grade munis haven&#x27;t offered in close to two decades. CNBC reported in July 2026 that munis were providing &quot;generationally attractive yields&quot; even after a volatile year that included their worst July since 2003 (the index fell about 1.7%-2% that month) before recovering later in the year, with the Bloomberg 1-15 Year Municipal Index returning 3.73% in October alone. The rally reflects a broader 2026 surge in Treasury yields that pushed muni yields up in tandem, while credit quality remains strong: AAA-rated municipal bonds have a historical 10-year default probability of essentially 0%. That combination of near-equity-like taxable-equivalent yields with investment-grade credit risk is what&#x27;s drawing renewed investor interest into a historically &quot;staid&quot; asset class.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">European Stock Markets Open Higher on Energy Sector Boost</div>
+        <div class="art-sum">I have enough concrete detail from the search snippets (Reuters-sourced) to write the brief. The pan-European STOXX 600 opened the final trading week of 2026 higher on Monday, December 29, rising about 0.4% to roughly 661.52 points, a six-week high, as markets shook off chip-sector weakness in the US and lingering geopolitical uncertainty. Energy stocks led the advance, up roughly 0.8%, boosted by higher oil prices amid Middle East tensions, while defensive sectors also contributed, with healthcare up 0.6% and chemicals up 0.4%. Europe&#x27;s technology sector, which had opened lower, recovered during the session to rise about 0.8% as well.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">U.S. Stocks Slip as Treasury Yields Climb</div>
+        <div class="art-sum">I have enough concrete detail across two confirmed outlets now. U.S. stocks closed lower on Tuesday, December 29, 2026, as the S&amp;P 500 fell 0.3% (down 25.57 points to 7,393.40), the Dow Jones Industrial Average slipped 0.1% (down 25.98 points to 50,455.94), and the Nasdaq Composite dropped 0.6% (down 154.30 points to 24,936.33), with tech shares like Micron leading the decline. The pullback came as Treasury yields climbed, with the 10-year note yield rising above 5% for the first time since December 4, adding more than 4 basis points to around 5.085%, while the 30-year bond yield rose to about 5.484%. The yield increase reflects bear-steepening pressure tied to heavy federal borrowing, deficit concerns, and geopolitical tensions following a U.S. airstrike on Havana, which have fueled worries about sustained elevated military spending and sticky inflation into 2027.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Energy &amp; Utilities Roundup: Market Talk</div>
+        <div class="art-sum">This &quot;Energy &amp; Utilities Roundup: Market Talk&quot; is a recurring WSJ compilation column of brief trading notes rather than a single reportable news story, and non-WSJ outlets don&#x27;t republish its specific content; the closest verifiable market facts from the same day show energy outperforming (+0.67%) while utilities lagged (-0.60%) among S&amp;P sector ETFs on December 29, 2026, with Chevron up $1.97 to $215.18 and ExxonMobil having repurchased roughly $15.1 billion in shares through the first nine months of 2026 with $20 billion planned for 2027.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Oil Settles Lower as Oil Flows Continue to Offset Middle East Tensions</div>
+        <div class="art-sum">Brent crude settled 0.9% lower, down 78 cents, at $89.37 a barrel on Tuesday, December 29, 2026, while West Texas Intermediate fell 1.2%, or 96 cents, to settle at $78.93 a barrel, as continued crude flows from the Persian Gulf outweighed renewed Middle East tensions; the Strait of Hormuz, which handles roughly a fifth of global oil shipments, saw total clearance average 11.9 million barrels a day over the seven days to December 22 despite Iran&#x27;s attacks on tanker traffic. Traders said steady tanker movement through the region — with no major export route shut — blunted the price impact of the fighting, even as Iran stepped up strikes on vessels in recent weeks and refused to negotiate without sanctions relief.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">The Premium Card War Is Coming With a Steep Price Tag for American Express</div>
+        <div class="art-sum">American Express raised the annual fee on its flagship Platinum Card from $695 to $895, a 28.8% increase effective for existing cardholders at their next renewal on or after January 2, 2026, making it the highest fee of any major premium credit card. The hike came as issuers escalated a &quot;premium card war&quot;: JPMorgan Chase had already raised its Sapphire Reserve fee to $795 from $550, and Amex responded by piling on new perks — up to $600 in hotel credits, $400 in Resy dining credits, and $300 in digital entertainment and Lululemon credits — while also raising its Business Platinum fee to $895. Industry estimates put the added cost of these benefit wars to issuers at over $1 billion as Amex, Chase, and Citi all revamp their premium offerings to compete for affluent spenders.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Health Costs Are Skyrocketing—and Companies Are Facing Brutal Choices</div>
+        <div class="art-sum">U.S. employers expect health benefit costs to jump 8.2% in 2027, the sharpest projected increase since 2003, according to a Mercer survey of more than 1,700 employers released in late 2026. The rise is driven partly by growing use of GLP-1 weight-loss drugs (about one percentage point of the increase), along with hospital consolidation and rising specialty-drug prices. In response, 59% of employers plan cost-cutting changes such as higher deductibles, and roughly two-thirds of large employers (500+ workers) expect to raise employees&#x27; share of premiums in 2027. Separately, a related survey found some employers facing even steeper hikes this year — one small business owner said premiums jumped 18%, forcing her to cancel employee bonuses, while a manufacturer paused hiring after a 15% increase in its medical insurance costs.</div>
+      </article>
+    </div>
+    <aside class="sidebar"><div class="sidebar-sticky">
+      <div class="side-h">In this issue · 15 stories</div>
+      <div class="toc"><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">1</span><span class="toc-t">SpaceX Applies to Launch Moon Connectivity Service Lunarlink</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">2</span><span class="toc-t">Democrats Turn Up Heat on AI’s Top Executives</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">3</span><span class="toc-t">Ohio State’s Risky Bet on an ‘AI-First’ Education</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">4</span><span class="toc-t">Pentagon to Remove CXMT From Military-Linked Companies List</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">5</span><span class="toc-t">Democrats Rework Their Congressional Agenda After Attack on Cuba</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">6</span><span class="toc-t">U.S. Stocks Fall Amid Higher Treasury Yields, Light Trading</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">7</span><span class="toc-t">U.S. Stocks Decline Slightly After Cuba Strike</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">8</span><span class="toc-t">Asian Stocks Rise Amid Hopes U.S. Attack on Cuba Won’t Escalate</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">9</span><span class="toc-t">Munis Are Now Offering Stock-Like Returns—at a Fraction of the Risk</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">10</span><span class="toc-t">European Stock Markets Open Higher on Energy Sector Boost</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">11</span><span class="toc-t">U.S. Stocks Slip as Treasury Yields Climb</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">12</span><span class="toc-t">Energy &amp; Utilities Roundup: Market Talk</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">13</span><span class="toc-t">Oil Settles Lower as Oil Flows Continue to Offset Middle East Tensions</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">14</span><span class="toc-t">The Premium Card War Is Coming With a Steep Price Tag for American Express</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">15</span><span class="toc-t">Health Costs Are Skyrocketing—and Companies Are Facing Brutal Choices</span></div></div>
+      <div class="side-h side-threads-h">Recurring threads</div>
+<div class="thread-row"><span class="thread-name">AI boom</span><span class="thread-days">161 days</span></div><div class="thread-row"><span class="thread-name">Chips</span><span class="thread-days">139 days</span></div><div class="thread-row"><span class="thread-name">Fed &amp; rates</span><span class="thread-days">96 days</span></div><div class="thread-row"><span class="thread-name">Iran &amp; oil</span><span class="thread-days">95 days</span></div><div class="thread-row"><span class="thread-name">Tariffs &amp; trade</span><span class="thread-days">34 days</span></div>
+    </div></aside>
+  </div>
+  <div class="issue-foot">
+    <span><a class="older" href="digest-2026-12-29.html">← Older · December 29, 2026 · AI’s Impact on Jobs Is Becoming Clearer</a></span>
+    <a class="home" href="index.html">Back to The Archive</a>
+  </div>
+</div>
+<script>(function(){var tabs=document.querySelectorAll('.tab'),arts=document.querySelectorAll('.article');tabs.forEach(function(t){t.addEventListener('click',function(){var k=t.dataset.key;tabs.forEach(function(x){x.classList.toggle('on',x===t)});arts.forEach(function(a){a.style.display=(k==='all'||a.dataset.cat===k)?'':'none'})})})})();</script>
+
+</body>
+</html>
