@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Deep Digest — January 1, 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <style>
+  :root { --paper:#f6f1e6; --outer:#e5e1d6; --panel:#efe8d8; --ink:#1c1a15;
+          --body:#413d33; --mut:#5a554a; --mut2:#7c7568; --faint:#a49b86;
+          --rule:#d8cfbd; --rule2:#d3c9b4; --brown:#8a5a2b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--outer); color:var(--ink);
+         font-family:'Newsreader',Georgia,'Times New Roman',serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  ::selection { background:#e9d9bf; }
+  .sans { font-family:system-ui,-apple-system,'Segoe UI',sans-serif; }
+  .paper { max-width:1000px; margin:0 auto; background:var(--paper); min-height:100vh;
+           box-shadow:0 0 40px rgba(0,0,0,.12); }
+
+  /* masthead */
+  .mast { padding:26px 44px 20px; text-align:center; border-bottom:2px solid var(--ink); }
+  .mast-top { display:flex; justify-content:space-between; align-items:center;
+              font:500 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--brown); }
+  .mast-title { font-weight:600; font-size:56px; letter-spacing:-.01em; margin:14px 0 9px; }
+  .mast-sub { font:400 12px/1.5 system-ui,sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--mut); }
+
+  /* nav / search bar */
+  .navbar { display:flex; align-items:center; justify-content:space-between; padding:11px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); gap:12px; flex-wrap:wrap; }
+  .navtabs { display:flex; gap:22px; font:500 12px/1 system-ui,sans-serif; }
+  .navtabs span { color:var(--mut2); }
+  .navtabs .on { color:var(--ink); border-bottom:2px solid var(--ink); padding-bottom:3px; }
+  .searchbox { display:flex; align-items:center; gap:8px; border:1px solid #c9bfa8; border-radius:2px;
+               padding:6px 11px; background:var(--paper); font:400 12px system-ui,sans-serif; color:#8a8375;
+               min-width:210px; }
+  .searchbox input { border:0; background:transparent; font:inherit; color:var(--ink); width:100%; outline:none; }
+
+  /* lead + also-inside */
+  .lead-grid { display:grid; grid-template-columns:1.55fr 1fr; }
+  .lead { padding:30px 38px 32px; border-right:1px solid var(--rule); }
+  .kicker { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--brown); margin-bottom:12px; }
+  .lead-title { font-weight:700; font-size:40px; line-height:1.04; letter-spacing:-.015em; margin-bottom:14px; }
+  .lead-sum { font-size:17px; line-height:1.5; color:var(--body); }
+  .lead-btn { display:inline-flex; gap:8px; margin-top:18px; font:600 10px/1 system-ui,sans-serif;
+              letter-spacing:.1em; text-transform:uppercase; padding:9px 13px; background:var(--ink); color:var(--paper); }
+  .lead-btn:hover { text-decoration:none; opacity:.92; }
+  .also { padding:28px 32px; }
+  .also-h { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--mut); margin-bottom:14px; }
+  .also-item { border-top:1px solid var(--rule); padding-top:11px; margin-bottom:13px; display:block; }
+  .also-cat { font:600 9px/1 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+  .also-title { font-size:17px; line-height:1.2; font-weight:600; margin-top:3px; }
+
+  /* archive calendar */
+  .archive { padding:24px 44px 18px; border-top:2px solid var(--ink); background:var(--panel); }
+  .archive + .archive { border-top:1px solid var(--rule); }
+  .archive-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; }
+  .archive-title { font-weight:600; font-size:23px; }
+  .archive-meta { font:400 11px system-ui,sans-serif; color:var(--mut2); letter-spacing:.04em; }
+  .weekhead { display:grid; grid-template-columns:repeat(7,1fr); gap:2px 8px; text-align:center;
+              font:600 10px/1 system-ui,sans-serif; letter-spacing:.1em; text-transform:uppercase;
+              color:var(--faint); margin-bottom:7px; }
+  .caldays { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+  .cell { min-height:60px; padding-top:5px; }
+  .cell .cnum { font-size:14px; }
+  .cell .chead { font:500 10.5px/1.2 system-ui,sans-serif; color:#4a4638; margin-top:3px; }
+  .cell.blank { border-top:1px solid var(--rule2); color:#c3b9a3; }
+  .cell.has { border-top:1.5px solid var(--ink); }
+  .cell.has .cnum { font-weight:600; }
+  .cell.lead { border-top:2.5px solid var(--brown); background:var(--paper); }
+  .cell.lead .cnum { font-weight:700; color:var(--brown); }
+  .cell.lead .chead { color:var(--ink); font-weight:600; }
+  .cell a { display:block; }
+  .cell a:hover { text-decoration:none; }
+  .cell a:hover .chead { text-decoration:underline; }
+
+  /* recurring threads (landing) */
+  .threads { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:16px 0 6px;
+             border-top:1px solid var(--rule); margin-top:12px; }
+  .threads-label { font:600 10px/1 system-ui,sans-serif; letter-spacing:.12em; text-transform:uppercase;
+                   color:var(--mut2); margin-right:4px; }
+  .thread { font-style:italic; font-size:15px; border-bottom:1px solid var(--brown); }
+
+  /* issue page */
+  .crumb { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+           border-bottom:1px solid var(--rule); font:500 11px/1 system-ui,sans-serif;
+           letter-spacing:.04em; color:var(--mut2); gap:10px; }
+  .crumb a { color:var(--brown); }
+  .crumb .mid { letter-spacing:.16em; text-transform:uppercase; }
+  .issue-mast { padding:34px 44px 22px; text-align:center; border-bottom:2px solid var(--ink); }
+  .issue-kicker { font:500 11px/1 system-ui,sans-serif; letter-spacing:.22em; text-transform:uppercase;
+                  color:var(--brown); margin-bottom:14px; }
+  .issue-date { font-weight:700; font-size:60px; line-height:.98; letter-spacing:-.02em; }
+  .issue-sub { font-style:italic; font-size:18px; color:var(--mut); margin-top:12px; }
+  .tabbar { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); position:sticky; top:0; z-index:5;
+            gap:12px; flex-wrap:wrap; }
+  .tabs { display:flex; gap:8px; font:500 12px/1 system-ui,sans-serif; }
+  .tab { cursor:pointer; padding:6px 12px; border-radius:2px; border:1px solid #c9bfa8; background:transparent; color:var(--ink); }
+  .tab.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .issue-grid { display:grid; grid-template-columns:1.7fr 1fr; }
+  .articles { padding:30px 38px 34px; border-right:1px solid var(--rule); }
+  .article { padding:0 0 22px; margin-bottom:22px; border-bottom:1px solid var(--rule); }
+  .article:last-child { border-bottom:0; margin-bottom:0; }
+  .art-cat { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; margin-bottom:8px; }
+  .art-title { font-weight:700; font-size:25px; line-height:1.1; margin-bottom:9px; }
+  .art-title a:hover { text-decoration:underline; }
+  .art-sum { font-size:15.5px; line-height:1.56; color:var(--body); }
+  .art-kicker { font-style:italic; color:var(--mut); }
+  .sidebar { padding:30px; background:var(--panel); }
+  .sidebar-sticky { position:sticky; top:72px; }
+  .side-h { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase;
+            color:var(--mut2); margin-bottom:14px; }
+  .toc { display:flex; flex-direction:column; gap:9px; margin-bottom:26px; }
+  .toc-item { display:flex; gap:9px; align-items:baseline; border-bottom:1px solid var(--rule2); padding-bottom:8px; }
+  .toc-n { font:600 10px system-ui,sans-serif; width:14px; flex:none; }
+  .toc-t { font-size:14px; line-height:1.25; color:var(--body); flex:1; }
+  .side-threads-h { padding-top:20px; border-top:2px solid var(--ink); }
+  .thread-row { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:11px; }
+  .thread-name { font-style:italic; font-size:16px; border-bottom:1px solid var(--brown); }
+  .thread-days { font:400 11px system-ui,sans-serif; color:var(--faint); }
+  .issue-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:20px 44px;
+                border-top:2px solid var(--ink); background:var(--panel); font:500 12px/1.4 system-ui,sans-serif; }
+  .issue-foot .older { color:var(--brown); }
+  .issue-foot .home { color:var(--faint); }
+
+  @media (max-width:760px) {
+    .mast, .archive { padding-left:20px; padding-right:20px; }
+    .navbar, .crumb, .tabbar, .issue-mast, .issue-foot { padding-left:20px; padding-right:20px; }
+    .mast-title { font-size:38px; } .issue-date { font-size:40px; }
+    .lead-grid, .issue-grid { grid-template-columns:1fr; }
+    .lead, .articles { border-right:0; border-bottom:1px solid var(--rule); }
+    .cell .chead { display:none; } .cell { min-height:44px; }
+    .searchbox { min-width:0; width:100%; }
+  }
+</style>
+</head>
+<body>
+<div class="paper">
+  <div class="crumb">
+    <a href="index.html">← The Archive</a>
+    <span class="mid">The Deep Digest</span>
+    <span><a href="digest-2026-12-31.html">‹ Dec 31</a></span>
+  </div>
+  <header class="issue-mast">
+    <div class="issue-kicker">Friday Issue · No. 172</div>
+    <div class="issue-date">January 1, 2027</div>
+    <div class="issue-sub">9 stories across tech, markets &amp; finance — a 6-minute read.</div>
+  </header>
+  <div class="tabbar"><div class="tabs"><span class="tab on" data-key="all">All · 9</span><span class="tab" data-key="tech">Tech · 7</span><span class="tab" data-key="markets">Markets · 1</span><span class="tab" data-key="finance">Finance · 1</span></div><form class="searchbox" action="search.html" method="get" role="search"><span>⌕</span><input name="q" placeholder="Search the archive…" aria-label="Search the archive"></form></div>
+  <div class="issue-grid">
+    <div class="articles">
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Meta, Google, TikTok Lose Bid to Block California’s Child Social-Media Law</div>
+        <div class="art-sum">A federal judge in California rejected a request by Meta, Google, and TikTok to block enforcement of California&#x27;s Assembly Bill 1709, a state law that bars social media platforms from offering children under 16 &quot;psychologically exploitative features&quot; such as personalized recommendation feeds and autoplay-driven notifications designed to encourage compulsive use. The judge dismissed the companies&#x27; argument that minors have a constitutional right to receive such personalized content, stating that any reduced convenience in accessing speech &quot;does not amount to an unconstitutional burden.&quot; Google and Meta both said they plan to appeal the ruling, which was issued on December 31, 2026.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Meta’s AI Chief Under Fire for Remarks Disparaging Humans</div>
+        <div class="art-sum">Meta&#x27;s chief AI officer Alexandr Wang apologized on December 30, 2026, after audio leaked of remarks he made over the summer at a private Silicon Valley event in which he called humans &quot;stupid&quot; and used an ableist slur (&quot;retards&quot;) while predicting AI would outperform humans at building businesses. In the roughly 45-minute discussion, first reported by The New York Times after obtaining the recording, Wang described a future where AI giants would &quot;slowly hollow out the entirety of human society and economy, kind of like slurping a bone marrow.&quot; Wang called his language &quot;totally dumb and wrong&quot; but said other excerpts were taken out of context, adding he&#x27;d been specifically asked to explore provocative scenarios about AI&#x27;s future. The episode drew sharp criticism, including from former U.S. Attorney General Eric Holder, who called Wang an &quot;idiot&quot; and said it showed tech leaders can&#x27;t be trusted to self-regulate.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Snap to Pay Up to $500 Million to Settle Teen-Addiction Suits</div>
+        <div class="art-sum">Snap Inc. will pay up to $500 million to resolve lawsuits brought by 38 state attorneys general and the District of Columbia alleging Snapchat was designed to addict teenage users and that the company misled the public about the platform&#x27;s safety; Snap will pay roughly $350 million upfront, with the total rising toward $500 million if additional jurisdictions join. Beyond the payment, Snap agreed to build new teen-safety features, including daily usage limits, a &quot;quiet mode&quot; during school hours, expanded parental controls, and, within 18 months, automatic blurring of photos that may contain nudity sent to or from teen accounts. The settlement still requires court approval and is slated to take effect February 1, 2027, making Snap the latest tech company, after Meta and Google, to settle government claims over alleged teen social-media addiction.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">The Cheap Smartphone Is Dead</div>
+        <div class="art-sum">A global memory-chip shortage driven largely by AI data center demand is squeezing budget smartphones out of the market, with DRAM prices rising more than 50% and NAND prices more than 90% between the fourth quarter of 2025 and the first quarter of 2026, according to CNBC; memory now accounts for nearly 60% of the bill of materials for sub-$400 phones, roughly double the share six months earlier. Research firms Counterpoint, TrendForce, and Canalys expect average smartphone prices to climb 5-10% in 2026, while IDC forecasts a record 16.7% drop in global shipments as manufacturers rethink low-end lineups. Omdia projects the sub-$400 segment could shrink more than 22% in 2026, and sub-$100 phone sales reportedly fell about 64% year-over-year in the second quarter of that year. Analysts tie the squeeze directly to AI infrastructure buildouts diverting memory supply away from consumer electronics.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">U.S. Urges Faster Exit From Older Encryption After AI Finds Flaws</div>
+        <div class="art-sum">On December 30, 2026, five U.S. agencies — the Office of the Director of National Intelligence, the Office of the National Cyber Director, NSA, CISA, and NIST — issued a joint statement urging the private sector and national security operators to accelerate their transition to post-quantum cryptography after frontier AI labs uncovered mathematical weaknesses in traditional public-key encryption. The agencies specifically flagged DSA, deprecated Diffie-Hellman groups, pairing-based cryptography, and prime-field elliptic curves other than P-384 and P-521 — including the widely used P-256 curve — as at risk, while stressing the threat is not yet &quot;immediate and widespread.&quot; The guidance builds on an earlier December 2, 2026 disclosure that frontier AI research, including new findings from Anthropic on module-lattice problems, had implications for standard encryption methods. Separately, major browsers including Chrome and Firefox are preparing to drop support for P-256 certificates by March 2027.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Three Trends That Defined Tech in 2026</div>
+        <div class="art-sum">This is a WSJ year-end personal-tech columnist retrospective (published 2026-12-31, covering price hikes, 2027 predictions, a music-identification feature, and reader feedback on smart-home devices), not a hard-news story — no independent outlet (Reuters, AP, Bloomberg, CNBC) has reported on it separately; the one other site referencing it (GoKawiil) merely paraphrases the WSJ column itself rather than adding independent reporting, so there&#x27;s no non-WSJ source to cite for its actual content. SOURCES: none</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Bitcoin Is Almost 18. It’s Having a Midlife Crisis. | What’s News for Dec. 30</div>
+        <div class="art-sum">Bitcoin is on pace for its first back-to-back annual losing years since the cryptocurrency launched nearly 18 years ago, having already fallen roughly 43.7% in 2026 after a 6.3% decline in 2025, according to Reuters reporting carried by Kitco and Investing.com. The rout deepened sharply in early December, when bitcoin plunged about 30% in roughly 45 hours, falling from near $60,000 on December 3 to about $41,500 by December 5, driven by forced liquidations, heavy ETF outflows and a December 2 U.S. advisory flagging quantum-computing risks to crypto&#x27;s cryptographic security. Measured from its October 2025 record high of $126,080, bitcoin has now lost roughly 64-65% of its value, and analysts cited by Reuters expect prices to stay subdued heading into 2027 as the crypto-friendly policy tailwinds from the Trump administration have failed to offset the selloff.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Stocks Fall as Oil, Treasury Yields Jump on Prospect of Attack on Iran</div>
+        <div class="art-sum">U.S. stocks fell on the last trading day of 2026, with the S&amp;P 500 closing down 0.90% at 7,265.61 and the Nasdaq Composite down 0.96% at 24,493.17, after a New York Times report said the White House is weighing fresh strikes on Iran. Brent crude jumped roughly 7% to near $90 a barrel, while the 10-year Treasury yield rose 0.1436 percentage points to 5.200%, its highest year-end close in 27 years. Copper also surged after Trump&#x27;s 15% tariff on refined copper compounded inflation worries alongside the oil spike. The combination of war jitters, rising energy costs, and tariff-driven inflation fears drove the broad risk-off move across equities, commodities, and bonds.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">U.S. Stocks Slide as Rising Iran Tensions End Year on Dour Note</div>
+        <div class="art-sum">U.S. stocks fell on the final trading day of 2026 as Brent crude jumped roughly 6-7% to near $90 a barrel following a New York Times report that President Trump was weighing renewed military strikes on Iran amid attacks on shipping in the Strait of Hormuz. The S&amp;P 500 dropped about 0.9-1.1% to close near 7,265, marking its fourth straight monthly decline, while the Dow fell roughly 1% and the Nasdaq lost about 1.4%; the 10-year Treasury yield rose to around 5.2%, its highest year-end level since 1999. Despite the weak finish, all three major indexes still ended 2026 with gains, with the S&amp;P 500 up 6.1% for the year, the Nasdaq up 5.3%, and the Dow up 3%, while oil posted its biggest annual gain since 2021 on the back of the broader U.S.-Israel-Iran conflict.</div>
+      </article>
+    </div>
+    <aside class="sidebar"><div class="sidebar-sticky">
+      <div class="side-h">In this issue · 9 stories</div>
+      <div class="toc"><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">1</span><span class="toc-t">Meta, Google, TikTok Lose Bid to Block California’s Child Social-Media Law</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">2</span><span class="toc-t">Meta’s AI Chief Under Fire for Remarks Disparaging Humans</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">3</span><span class="toc-t">Snap to Pay Up to $500 Million to Settle Teen-Addiction Suits</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">4</span><span class="toc-t">The Cheap Smartphone Is Dead</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">5</span><span class="toc-t">U.S. Urges Faster Exit From Older Encryption After AI Finds Flaws</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">6</span><span class="toc-t">Three Trends That Defined Tech in 2026</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">7</span><span class="toc-t">Bitcoin Is Almost 18. It’s Having a Midlife Crisis. | What’s News for Dec. 30</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">8</span><span class="toc-t">Stocks Fall as Oil, Treasury Yields Jump on Prospect of Attack on Iran</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">9</span><span class="toc-t">U.S. Stocks Slide as Rising Iran Tensions End Year on Dour Note</span></div></div>
+      <div class="side-h side-threads-h">Recurring threads</div>
+<div class="thread-row"><span class="thread-name">AI boom</span><span class="thread-days">163 days</span></div><div class="thread-row"><span class="thread-name">Chips</span><span class="thread-days">141 days</span></div><div class="thread-row"><span class="thread-name">Fed &amp; rates</span><span class="thread-days">98 days</span></div><div class="thread-row"><span class="thread-name">Iran &amp; oil</span><span class="thread-days">96 days</span></div><div class="thread-row"><span class="thread-name">Crypto</span><span class="thread-days">64 days</span></div><div class="thread-row"><span class="thread-name">Tariffs &amp; trade</span><span class="thread-days">36 days</span></div>
+    </div></aside>
+  </div>
+  <div class="issue-foot">
+    <span><a class="older" href="digest-2026-12-31.html">← Older · December 31, 2026 · How Ukraine Became a Testing Ground for AI Therapists</a></span>
+    <a class="home" href="index.html">Back to The Archive</a>
+  </div>
+</div>
+<script>(function(){var tabs=document.querySelectorAll('.tab'),arts=document.querySelectorAll('.article');tabs.forEach(function(t){t.addEventListener('click',function(){var k=t.dataset.key;tabs.forEach(function(x){x.classList.toggle('on',x===t)});arts.forEach(function(a){a.style.display=(k==='all'||a.dataset.cat===k)?'':'none'})})})})();</script>
+
+</body>
+</html>
