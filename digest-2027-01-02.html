@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Deep Digest — January 2, 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <style>
+  :root { --paper:#f6f1e6; --outer:#e5e1d6; --panel:#efe8d8; --ink:#1c1a15;
+          --body:#413d33; --mut:#5a554a; --mut2:#7c7568; --faint:#a49b86;
+          --rule:#d8cfbd; --rule2:#d3c9b4; --brown:#8a5a2b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--outer); color:var(--ink);
+         font-family:'Newsreader',Georgia,'Times New Roman',serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  ::selection { background:#e9d9bf; }
+  .sans { font-family:system-ui,-apple-system,'Segoe UI',sans-serif; }
+  .paper { max-width:1000px; margin:0 auto; background:var(--paper); min-height:100vh;
+           box-shadow:0 0 40px rgba(0,0,0,.12); }
+
+  /* masthead */
+  .mast { padding:26px 44px 20px; text-align:center; border-bottom:2px solid var(--ink); }
+  .mast-top { display:flex; justify-content:space-between; align-items:center;
+              font:500 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--brown); }
+  .mast-title { font-weight:600; font-size:56px; letter-spacing:-.01em; margin:14px 0 9px; }
+  .mast-sub { font:400 12px/1.5 system-ui,sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--mut); }
+
+  /* nav / search bar */
+  .navbar { display:flex; align-items:center; justify-content:space-between; padding:11px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); gap:12px; flex-wrap:wrap; }
+  .navtabs { display:flex; gap:22px; font:500 12px/1 system-ui,sans-serif; }
+  .navtabs span { color:var(--mut2); }
+  .navtabs .on { color:var(--ink); border-bottom:2px solid var(--ink); padding-bottom:3px; }
+  .searchbox { display:flex; align-items:center; gap:8px; border:1px solid #c9bfa8; border-radius:2px;
+               padding:6px 11px; background:var(--paper); font:400 12px system-ui,sans-serif; color:#8a8375;
+               min-width:210px; }
+  .searchbox input { border:0; background:transparent; font:inherit; color:var(--ink); width:100%; outline:none; }
+
+  /* lead + also-inside */
+  .lead-grid { display:grid; grid-template-columns:1.55fr 1fr; }
+  .lead { padding:30px 38px 32px; border-right:1px solid var(--rule); }
+  .kicker { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--brown); margin-bottom:12px; }
+  .lead-title { font-weight:700; font-size:40px; line-height:1.04; letter-spacing:-.015em; margin-bottom:14px; }
+  .lead-sum { font-size:17px; line-height:1.5; color:var(--body); }
+  .lead-btn { display:inline-flex; gap:8px; margin-top:18px; font:600 10px/1 system-ui,sans-serif;
+              letter-spacing:.1em; text-transform:uppercase; padding:9px 13px; background:var(--ink); color:var(--paper); }
+  .lead-btn:hover { text-decoration:none; opacity:.92; }
+  .also { padding:28px 32px; }
+  .also-h { font:600 10.5px/1 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--mut); margin-bottom:14px; }
+  .also-item { border-top:1px solid var(--rule); padding-top:11px; margin-bottom:13px; display:block; }
+  .also-cat { font:600 9px/1 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+  .also-title { font-size:17px; line-height:1.2; font-weight:600; margin-top:3px; }
+
+  /* archive calendar */
+  .archive { padding:24px 44px 18px; border-top:2px solid var(--ink); background:var(--panel); }
+  .archive + .archive { border-top:1px solid var(--rule); }
+  .archive-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; }
+  .archive-title { font-weight:600; font-size:23px; }
+  .archive-meta { font:400 11px system-ui,sans-serif; color:var(--mut2); letter-spacing:.04em; }
+  .weekhead { display:grid; grid-template-columns:repeat(7,1fr); gap:2px 8px; text-align:center;
+              font:600 10px/1 system-ui,sans-serif; letter-spacing:.1em; text-transform:uppercase;
+              color:var(--faint); margin-bottom:7px; }
+  .caldays { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+  .cell { min-height:60px; padding-top:5px; }
+  .cell .cnum { font-size:14px; }
+  .cell .chead { font:500 10.5px/1.2 system-ui,sans-serif; color:#4a4638; margin-top:3px; }
+  .cell.blank { border-top:1px solid var(--rule2); color:#c3b9a3; }
+  .cell.has { border-top:1.5px solid var(--ink); }
+  .cell.has .cnum { font-weight:600; }
+  .cell.lead { border-top:2.5px solid var(--brown); background:var(--paper); }
+  .cell.lead .cnum { font-weight:700; color:var(--brown); }
+  .cell.lead .chead { color:var(--ink); font-weight:600; }
+  .cell a { display:block; }
+  .cell a:hover { text-decoration:none; }
+  .cell a:hover .chead { text-decoration:underline; }
+
+  /* recurring threads (landing) */
+  .threads { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:16px 0 6px;
+             border-top:1px solid var(--rule); margin-top:12px; }
+  .threads-label { font:600 10px/1 system-ui,sans-serif; letter-spacing:.12em; text-transform:uppercase;
+                   color:var(--mut2); margin-right:4px; }
+  .thread { font-style:italic; font-size:15px; border-bottom:1px solid var(--brown); }
+
+  /* issue page */
+  .crumb { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+           border-bottom:1px solid var(--rule); font:500 11px/1 system-ui,sans-serif;
+           letter-spacing:.04em; color:var(--mut2); gap:10px; }
+  .crumb a { color:var(--brown); }
+  .crumb .mid { letter-spacing:.16em; text-transform:uppercase; }
+  .issue-mast { padding:34px 44px 22px; text-align:center; border-bottom:2px solid var(--ink); }
+  .issue-kicker { font:500 11px/1 system-ui,sans-serif; letter-spacing:.22em; text-transform:uppercase;
+                  color:var(--brown); margin-bottom:14px; }
+  .issue-date { font-weight:700; font-size:60px; line-height:.98; letter-spacing:-.02em; }
+  .issue-sub { font-style:italic; font-size:18px; color:var(--mut); margin-top:12px; }
+  .tabbar { display:flex; align-items:center; justify-content:space-between; padding:12px 44px;
+            border-bottom:1px solid var(--rule); background:var(--panel); position:sticky; top:0; z-index:5;
+            gap:12px; flex-wrap:wrap; }
+  .tabs { display:flex; gap:8px; font:500 12px/1 system-ui,sans-serif; }
+  .tab { cursor:pointer; padding:6px 12px; border-radius:2px; border:1px solid #c9bfa8; background:transparent; color:var(--ink); }
+  .tab.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .issue-grid { display:grid; grid-template-columns:1.7fr 1fr; }
+  .articles { padding:30px 38px 34px; border-right:1px solid var(--rule); }
+  .article { padding:0 0 22px; margin-bottom:22px; border-bottom:1px solid var(--rule); }
+  .article:last-child { border-bottom:0; margin-bottom:0; }
+  .art-cat { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; margin-bottom:8px; }
+  .art-title { font-weight:700; font-size:25px; line-height:1.1; margin-bottom:9px; }
+  .art-title a:hover { text-decoration:underline; }
+  .art-sum { font-size:15.5px; line-height:1.56; color:var(--body); }
+  .art-kicker { font-style:italic; color:var(--mut); }
+  .sidebar { padding:30px; background:var(--panel); }
+  .sidebar-sticky { position:sticky; top:72px; }
+  .side-h { font:600 10px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase;
+            color:var(--mut2); margin-bottom:14px; }
+  .toc { display:flex; flex-direction:column; gap:9px; margin-bottom:26px; }
+  .toc-item { display:flex; gap:9px; align-items:baseline; border-bottom:1px solid var(--rule2); padding-bottom:8px; }
+  .toc-n { font:600 10px system-ui,sans-serif; width:14px; flex:none; }
+  .toc-t { font-size:14px; line-height:1.25; color:var(--body); flex:1; }
+  .side-threads-h { padding-top:20px; border-top:2px solid var(--ink); }
+  .thread-row { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:11px; }
+  .thread-name { font-style:italic; font-size:16px; border-bottom:1px solid var(--brown); }
+  .thread-days { font:400 11px system-ui,sans-serif; color:var(--faint); }
+  .issue-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:20px 44px;
+                border-top:2px solid var(--ink); background:var(--panel); font:500 12px/1.4 system-ui,sans-serif; }
+  .issue-foot .older { color:var(--brown); }
+  .issue-foot .home { color:var(--faint); }
+
+  @media (max-width:760px) {
+    .mast, .archive { padding-left:20px; padding-right:20px; }
+    .navbar, .crumb, .tabbar, .issue-mast, .issue-foot { padding-left:20px; padding-right:20px; }
+    .mast-title { font-size:38px; } .issue-date { font-size:40px; }
+    .lead-grid, .issue-grid { grid-template-columns:1fr; }
+    .lead, .articles { border-right:0; border-bottom:1px solid var(--rule); }
+    .cell .chead { display:none; } .cell { min-height:44px; }
+    .searchbox { min-width:0; width:100%; }
+  }
+</style>
+</head>
+<body>
+<div class="paper">
+  <div class="crumb">
+    <a href="index.html">← The Archive</a>
+    <span class="mid">The Deep Digest</span>
+    <span><a href="digest-2027-01-01.html">‹ Jan 1</a></span>
+  </div>
+  <header class="issue-mast">
+    <div class="issue-kicker">Saturday Issue · No. 173</div>
+    <div class="issue-date">January 2, 2027</div>
+    <div class="issue-sub">9 stories across tech, markets &amp; finance — a 6-minute read.</div>
+  </header>
+  <div class="tabbar"><div class="tabs"><span class="tab on" data-key="all">All · 9</span><span class="tab" data-key="tech">Tech · 3</span><span class="tab" data-key="markets">Markets · 4</span><span class="tab" data-key="finance">Finance · 2</span></div><form class="searchbox" action="search.html" method="get" role="search"><span>⌕</span><input name="q" placeholder="Search the archive…" aria-label="Search the archive"></form></div>
+  <div class="issue-grid">
+    <div class="articles">
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Law Firms Feared an AI Bust. Instead They Got a Boom.</div>
+        <div class="art-sum">Large law firms posted some of their strongest growth in decades in 2026, even as AI adoption surged among lawyers, confounding earlier predictions that generative AI would gut billable-hour revenue; revenue rose nearly 12% and billable hours climbed more than 4% in the first half of 2026, with hours billed up nearly 5% year-over-year through the first nine months, roughly double the prior year&#x27;s pace, according to Wells Fargo data. Worked rates also rose 7.3% in the third quarter of 2026 versus a year earlier, per the Thomson Reuters Law Firm Financial Index. Some firms have restructured how associates bill time around AI use — for instance, Ropes &amp; Gray now lets its more than 1,000 associates and counsels credit up to 100 hours of AI experimentation and training toward required billable hours, after associates logged over 35,000 hours on AI-related work in 2026.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">Tech That Will Change Your Life in 2027 From AI Agents to Humanoid Robots</div>
+        <div class="art-sum">Industry forecasters offered sharply differing 2027 humanoid-robot projections as the year begins: Forrester expects roughly 10,000 humanoid robots doing useful work by year-end, about 75% of them in China, while Microsoft AI chief Mustafa Suleyman has predicted over 100,000 units will ship in 2027, also led by Chinese manufacturers. Gartner separately forecasts global AI infrastructure spending will rise 53% to $2.4 trillion in 2027, even as it predicts more than 40% of agentic AI projects will be canceled by year-end due to unclear ROI. At CES 2027 in Las Vegas, Samsung is showing its first humanoid robot aimed at factory assembly lines, LG is debuting a bipedal humanoid, and Agility Robotics is showcasing its Digit 5 model, alongside agentic-AI features built into PCs, TVs, and wearables. Analysts caution that while humanoids are becoming more common in industrial settings, broad adoption in homes will take considerably longer.</div>
+      </article>
+      <article class="article" data-cat="tech">
+        <div class="art-cat" style="color:#8a5a2b">TECH</div>
+        <div class="art-title">How Big Is Texas’ Data-Center Plan? We’ll Show You</div>
+        <div class="art-sum">ERCOT data shows more than 400 proposed data-center projects across Texas have applied to connect to the state&#x27;s grid, with combined power needs that could hit 25.8 gigawatts in 2027—a 28% jump over the grid&#x27;s current record peak demand—and balloon to roughly 180-184 gigawatts by 2032, nearly triple that record. Collectively, the facilities would occupy about 150,000 acres, an area close to the size of Austin. ERCOT cautioned the figures rely on self-reported developer data that haven&#x27;t been independently verified, and noted about two-thirds of the proposed projects don&#x27;t yet have customers lined up, so actual buildout could fall well short of the estimates. The findings were detailed in a December 2026 ERCOT report on the state&#x27;s grid-interconnection queue.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Markets Cap a Tumultuous Year With a New Bout of Uncertainty</div>
+        <div class="art-sum">The S&amp;P 500 closed out 2026 at 7,265.61 on December 31, down 0.9% on the final session and capping its weakest annual gain since 2022 at just 6.1%, while the Nasdaq rose 5.4% and the Dow added roughly 3% for the year. Stocks fell in each of the last four months of 2026 — the first such streak since 1941 — as geopolitical shocks including the U.S.-Israel conflict with Iran, a Nvidia chip-smuggling scandal, and a Fed rate hike in the fall repeatedly jolted sentiment; Nvidia alone lost about $2.52 trillion in market value, falling 27.7% on the year, while Bitcoin dropped 44.5%. The year-end &quot;Santa Claus rally&quot; investors hoped for failed to materialize for a fourth straight year, with the Dow and S&amp;P 500 each losing more than 2% in the final week and the Nasdaq falling 2.8%, leaving Wall Street closing a volatile year on a distinctly uncertain note.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Turbulence in the AI Trade Has Barely Dented Wall Street’s Optimistic Outlook</div>
+        <div class="art-sum">Wall Street strategists surveyed by CNBC in December 2026 set an average S&amp;P 500 target of roughly 8,423–8,638 for 2027, implying gains of about 16% to 23% from current levels, even after a late-2026 selloff exposed cracks in the AI trade. Deutsche Bank holds the most bullish call at 9,000 (about 23-29% upside) and UBS targets 8,900, while JPMorgan is the outlier on the low end at 7,700. AI-linked companies now account for roughly 44% of the S&amp;P 500&#x27;s market value and as much as 92% of its volatility, with strategists citing risks like overinvestment in AI infrastructure, elevated government debt, and potential Fed rate hikes as threats to the otherwise bullish consensus. Despite a rocky stretch to close out 2026, most banks expect the AI rally to reaccelerate in 2027, betting that companies monetizing AI — particularly hyperscalers — will lead the next leg higher.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Oura Removes Pricing, Size from IPO Filing</div>
+        <div class="art-sum">Oura filed an amended S-1 with the SEC on December 30, 2026, leaving both the offering price range and the number of shares to be offered blank after potential investors balked at its roughly $15.6 billion target valuation. The company had originally launched its IPO in September 2026 seeking up to $2.2 billion at $40–$44 a share before postponing the listing amid market uncertainty. The refreshed filing disclosed that fiscal 2026 revenue nearly doubled to $1.747 billion (from $908 million), ring sales rose to 4.36 million units, paid members reached 5.85 million, and net income came in at $136.5 million, up from just $12,000 a year earlier. Oura still plans to list on Nasdaq under the ticker &quot;OURA,&quot; though no new pricing timetable has been set.</div>
+      </article>
+      <article class="article" data-cat="markets">
+        <div class="art-cat" style="color:#2f5d3a">MARKETS</div>
+        <div class="art-title">Basic Materials Roundup: Market Talk</div>
+        <div class="art-sum">I have enough concrete detail now to write the brief. President Trump announced a 15% tariff on refined copper imports taking effect January 1, 2027, rising to 30% a year later, sending copper futures up as much as 19% overnight before settling roughly 9% higher near $5.98 per pound on December 31, 2026. U.S. copper miners rallied on the news, with Freeport-McMoRan jumping about 12-13% and Southern Copper up 4.53%, while Hudbay Minerals and Ero Copper also surged in premarket trading. Gold and silver rose too, up about 0.9% and 4% respectively, even as gold headed toward its worst annual performance since 2013. Separately, Citi cut price targets on Rio Tinto (to 6,400 pence from 6,700) and Glencore (to 730 pence from 750), pressuring Teck Resources (-5.95%) and BHP (-1.11%), even as Rio Tinto agreed to buy Stellantis&#x27;s 18.2% stake in McEwen Copper for $228 million, raising its holding to 35.4%.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">This Simple Step Can Help You Avoid IRA and 401(k) Catastrophes</div>
+        <div class="art-sum">Roughly one-third of all IRA death claims submitted for processing arrive with no named beneficiary, according to data from retirement-plan administrator Ascensus, which financial advisers say forces those accounts into probate and triggers faster, higher-rate taxation instead of preserving tax-deferred growth for heirs. Advisers cite real cases illustrating the stakes: one divorced retiree&#x27;s failure to update a decades-old form left a $1.4 million IRA headed to an ex-spouse instead of current heirs, while another case saw a $750,000 401(k) mistake cost beneficiaries roughly $120,000 in excess taxes. The recommended fix is a simple, recurring beneficiary-designation audit — checking primary and contingent beneficiaries on every IRA, 401(k), and 403(b) after marriage, divorce, a death, or a birth, and at minimum every few years even absent a life event, since federal law holds that beneficiary forms — not wills or divorce decrees — control who inherits these accounts.</div>
+      </article>
+      <article class="article" data-cat="finance">
+        <div class="art-cat" style="color:#5a4a8a">FINANCE</div>
+        <div class="art-title">Weil Gotshal Was the Bankruptcy Expert. Its Own Wind-Down Is Getting Messy.</div>
+        <div class="art-sum">Weil, Gotshal &amp; Manges — the 95-year-old firm that handled bankruptcies for Lehman Brothers, Enron, and GM — announced in late October 2026 that it would wind down out-of-court rather than merge or restructure, after failed merger talks with Willkie Farr and a partner exodus that included nearly 60 partners leaving or announcing departures since January, including corporate chairman Michael Aiello to Cravath and bankruptcy leader Ray Schrock to Latham &amp; Watkins. Partners formally voted to dissolve about two weeks later, with 97% approval; the firm has engaged restructuring advisory firm AlixPartners to manage the wind-down, and a three-person dissolution committee is overseeing the process while executive chair Barry Wolf stays on as a special consultant. By the time of the vote, Weil employed roughly 1,200 lawyers, and a Bloomberg Law analysis found more than 500 former Weil attorneys had already found new jobs elsewhere since the collapse began.</div>
+      </article>
+    </div>
+    <aside class="sidebar"><div class="sidebar-sticky">
+      <div class="side-h">In this issue · 9 stories</div>
+      <div class="toc"><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">1</span><span class="toc-t">Law Firms Feared an AI Bust. Instead They Got a Boom.</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">2</span><span class="toc-t">Tech That Will Change Your Life in 2027 From AI Agents to Humanoid Robots</span></div><div class="toc-item"><span class="toc-n" style="color:#8a5a2b">3</span><span class="toc-t">How Big Is Texas’ Data-Center Plan? We’ll Show You</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">4</span><span class="toc-t">Markets Cap a Tumultuous Year With a New Bout of Uncertainty</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">5</span><span class="toc-t">Turbulence in the AI Trade Has Barely Dented Wall Street’s Optimistic Outlook</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">6</span><span class="toc-t">Oura Removes Pricing, Size from IPO Filing</span></div><div class="toc-item"><span class="toc-n" style="color:#2f5d3a">7</span><span class="toc-t">Basic Materials Roundup: Market Talk</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">8</span><span class="toc-t">This Simple Step Can Help You Avoid IRA and 401(k) Catastrophes</span></div><div class="toc-item"><span class="toc-n" style="color:#5a4a8a">9</span><span class="toc-t">Weil Gotshal Was the Bankruptcy Expert. Its Own Wind-Down Is Getting Messy.</span></div></div>
+      <div class="side-h side-threads-h">Recurring threads</div>
+<div class="thread-row"><span class="thread-name">AI boom</span><span class="thread-days">164 days</span></div><div class="thread-row"><span class="thread-name">Chips</span><span class="thread-days">142 days</span></div><div class="thread-row"><span class="thread-name">IPOs &amp; listings</span><span class="thread-days">98 days</span></div><div class="thread-row"><span class="thread-name">Iran &amp; oil</span><span class="thread-days">97 days</span></div><div class="thread-row"><span class="thread-name">Deals &amp; M&amp;A</span><span class="thread-days">71 days</span></div><div class="thread-row"><span class="thread-name">Crypto</span><span class="thread-days">65 days</span></div><div class="thread-row"><span class="thread-name">Tariffs &amp; trade</span><span class="thread-days">37 days</span></div>
+    </div></aside>
+  </div>
+  <div class="issue-foot">
+    <span><a class="older" href="digest-2027-01-01.html">← Older · January 1, 2027 · Meta, Google, TikTok Lose Bid to Block California’s Child Social-Media Law</a></span>
+    <a class="home" href="index.html">Back to The Archive</a>
+  </div>
+</div>
+<script>(function(){var tabs=document.querySelectorAll('.tab'),arts=document.querySelectorAll('.article');tabs.forEach(function(t){t.addEventListener('click',function(){var k=t.dataset.key;tabs.forEach(function(x){x.classList.toggle('on',x===t)});arts.forEach(function(a){a.style.display=(k==='all'||a.dataset.cat===k)?'':'none'})})})})();</script>
+
+</body>
+</html>
